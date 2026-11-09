@@ -88,60 +88,67 @@ mkdir -p data/addons data/odoo_config data/odoo/filestore data/odoo/sessions dat
 
 Crea un archivo llamado `docker-compose.yml` en la raíz del proyecto con el siguiente contenido:
 
-```yaml
+
+```yml
 services:
-  # Servicio principal: Odoo
+  #Definimos el servicio Web, en este caso Odoo
   odoo_dev_dam:
-    image: odoo:19                    # Versión de Odoo a utilizar
+    #Indicamos que imagen de Docker Hub utilizaremos
+    image: odoo:19
     container_name: odoo_dev_dam
+    #Indicamos que depende de "db", por lo cual debe ser procesada primero "db"
     depends_on:
-      - postgres_dev_dam              # Espera a que PostgreSQL esté listo
-    
+        - postgres_dev_dam
+
+    # Port Mapping: indicamos que el puerto 8069 del contenedor se mapeara con el mismo puerto en el anfritrion
+    # Permitiendo acceder a Odoo mediante http://localhost:8069
     ports:
-      - "8069:8069"                   # Puerto para acceder: http://localhost:8069
-    
+      - 8069:8069
+
+    # Mapeamos el directorio de los contenedores (como por ejemplo" /mnt/extra-addons" )
+    # en un directorio local (como por ejemplo en un directorio "./volumesOdoo/addons")
+    # situado en el lugar donde ejecutemos "Docker compose"
     volumes:
-      # Carpetas locales mapeadas al contenedor
       - ./data/addons:/mnt/extra-addons
       - ./data/odoo_config:/etc/odoo
       - ./data/odoo/filestore:/var/lib/odoo/filestore
       - ./data/odoo/sessions:/var/lib/odoo/sessions
-    
-    user: root                        # Necesario para desarrollo
-    
+    #Indicamos que el contenedor funcionara con usuario root y no con usuario odoo
+    user: root
+    # Definimos variables de entorno de Odoo
     environment:
-      - HOST=postgres_dev_dam         # Nombre del servicio de base de datos
+      - HOST=postgres_dev_dam
       - USER=odoo
       - PASSWORD=odoo
-    
-    # Modo desarrollo: recarga automática de cambios
-    command: -c /etc/odoo/odoo.conf --dev=all
-    
+    # Indica que pasa ese parametro al arrancar el servicio Odoo
+    command: -c /etc/odoo/odoo.conf --dev=all  
     networks:
       - network_dev_dam
 
-  # Servicio de base de datos: PostgreSQL
+  #Definimos el servicio de la base de datos
   postgres_dev_dam:
     image: postgres:15
     container_name: postgres_dev_dam
-    
+    # Permitiendo acceder a la base de datos desde el host
+    ports:
+      - 5432:5432
+    # Definimos variables de entorno de PostgreSQL
     environment:
-      - POSTGRES_USER=odoo
       - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
       - POSTGRES_DB=postgres
-    
+    # Mapeamos el directorio del contenedor "var/lib/postgresql/data" en una carpeta "./dataPostgreSQL"
+    # situado en el lugar donde ejecutemos "Docker compose"
     volumes:
-      - postgres_data_volume:/var/lib/postgresql/data
-      - ./data/backups:/backups       # Para copias de seguridad
-    
+      #  - postgres_data_volume:/var/lib/postgresql/data    
+      - ./data/dataPostgreSQL:/var/lib/postgresql/data
+      - ./data/backups:/backups                                    # Para guardar backups de la base de datos directamente
     networks:
       - network_dev_dam
 
-# Definición de volúmenes persistentes
 volumes:
-  postgres_data_volume:               # Volumen para los datos de PostgreSQL
+  postgres_data_volume:
 
-# Definición de red interna
 networks:
   network_dev_dam:
     driver: bridge

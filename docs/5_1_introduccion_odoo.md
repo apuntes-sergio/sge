@@ -243,8 +243,6 @@ Gestión completa de proyectos:
   ![Image title](./imgs/odoo/ProyectoKanban.png){ width="85%"  }
   <figcaption>Vista kanban de un proyecto con diferentes etapas y tareas.</figcaption>
 </figure>
-
-!!! tip "Imagen sugerida"
     
 
 #### **Partes de Horas (Timesheet)**
@@ -326,12 +324,12 @@ Gestión de agenda:
               ↕
 ┌─────────────────────────────────┐
 │      Capa de Negocio            │
-│      (Servidor - Python)         │
+│      (Servidor - Python)        │
 └─────────────────────────────────┘
               ↕
 ┌─────────────────────────────────┐
 │      Capa de Datos              │
-│     (PostgreSQL Database)        │
+│     (PostgreSQL Database)       │
 └─────────────────────────────────┘
 ```
 

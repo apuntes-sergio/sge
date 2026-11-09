@@ -227,12 +227,14 @@ Los **Business Objects** son los modelos que contienen tanto datos como lógica 
 Los **Wizards** son formularios temporales que guían al usuario en procesos complejos paso a paso.
 
 **Características**:
+
 - Heredan de `models.TransientModel`
 - No persisten permanentemente en la BD (se auto-eliminan)
 - Simplifican tareas complejas dividiéndolas en pasos
 - Suelen tener botones de "Siguiente", "Anterior", "Finalizar"
 
 **Ejemplos de uso**:
+
 - Asistente de facturación masiva
 - Importador de datos CSV
 - Configurador de productos con múltiples opciones
@@ -349,10 +351,12 @@ CREATE TABLE sale_order (
 Odoo permite **descubrir el nombre técnico** de modelos y campos desde la interfaz:
 
 1. **Activar Modo Desarrollador**: 
+
     - Configuración → Activar modo desarrollador
     - O añadir `?debug=1` a la URL
 
 2. **Ver información técnica**:
+
     - Al pasar el ratón sobre campos, aparece el nombre técnico
     - Menú "Ver metadatos" muestra modelo y campos
     - Vista de formulario muestra la estructura XML
