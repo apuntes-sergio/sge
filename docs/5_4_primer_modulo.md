@@ -1,11 +1,14 @@
 ---
 title: Primer Módulo en Odoo
-description: Creación del primer módulo en Odoo - Tres versiones del Hola Mundo
+description: Creación del primer módulo en Odoo 20 - Tres versiones del Hola Mundo
 ---
 
 Una vez instalado Odoo y comprendida su arquitectura, el siguiente objetivo será desarrollar nuestro primer módulo: el típico "Hola Mundo".
 
 Vamos a crear **tres versiones diferentes** del módulo, cada una más completa que la anterior, para ir profundizando progresivamente en los elementos básicos de un módulo en Odoo.
+
+!!! info "Nombres de los módulos"
+    El nombre de la carpeta es el **nombre técnico** del módulo. Por convención se escribe en minúsculas y con guiones bajos (*snake_case*): `hola_mundo_v1`, `ventas_extra`, `biblioteca`... Evita mayúsculas, espacios y guiones medios.
 
 ## Hola Mundo - Versión 1: Módulo Mínimo
 
@@ -16,13 +19,13 @@ El objetivo es aprender la estructura mínima necesaria para que Odoo reconozca 
 El primer paso siempre será crear una carpeta en el directorio `addons/` con el nombre del módulo:
 
 ```bash
-mkdir ./data/addons/HolaMundo_V1
+mkdir ./data/addons/hola_mundo_v1
 ```
 
 Dentro de esta carpeta crearemos **solo dos archivos**: `__init__.py` y `__manifest__.py`
 
 ```
-data/addons/HolaMundo_V1/
+data/addons/hola_mundo_v1/
 ├── __init__.py
 └── __manifest__.py
 ```
@@ -32,7 +35,7 @@ data/addons/HolaMundo_V1/
 Este archivo le indica a Python que esta carpeta es un paquete. En esta versión estará **vacío** porque no tenemos modelos ni controladores que cargar.
 
 ```python
-# HolaMundo_V1/__init__.py
+# hola_mundo_v1/__init__.py
 # Archivo vacío - solo indica que esto es un paquete Python
 ```
 
@@ -46,7 +49,7 @@ Este archivo contiene la descripción del módulo. Es la **ficha técnica** que 
 - Qué archivos debe cargar
 
 ```python
-# HolaMundo_V1/__manifest__.py
+# hola_mundo_v1/__manifest__.py
 
 {
     'name': 'Hola Mundo V1',
@@ -55,7 +58,8 @@ Este archivo contiene la descripción del módulo. Es la **ficha técnica** que 
     'description': 'Este es un módulo de ejemplo que no hace nada, solo sirve como plantilla.',
     'author': 'Tu Nombre',
     'category': 'Tools',
-    'depends': [],
+    'license': 'LGPL-3',
+    'depends': ['base'],
     'data': [],
     'installable': True,
     'application': False,
@@ -63,7 +67,7 @@ Este archivo contiene la descripción del módulo. Es la **ficha técnica** que 
 }
 ```
 
-Explicación de los Campos del Manifest: 
+Explicación de los Campos del Manifest:
 
 | Campo | Descripción |
 |-------|-------------|
@@ -73,15 +77,19 @@ Explicación de los Campos del Manifest:
 | `description` | Descripción larga y detallada del módulo |
 | `author` | Quién lo ha creado |
 | `category` | Categoría en Odoo ("Tools", "Sales", "Inventory", etc.) |
+| `license` | Licencia del módulo. Si no la indicas, Odoo usa `LGPL-3` pero muestra un aviso en el log cada vez que arranca |
 | `depends` | Lista de módulos necesarios (casi todos dependen de `base`) |
 | `data` | Archivos XML/CSV a cargar (vistas, menús, datos, seguridad) |
-| `demo` | Archivos que se cargan solo en modo demo |
+| `demo` | Archivos que se cargan solo si la base de datos tiene datos de demostración |
 | `installable` | Si es `True`, el módulo se puede instalar |
 | `application` | Si es `True`, se muestra como aplicación en el panel principal |
 | `auto_install` | Si es `True`, se instala automáticamente si sus dependencias están instaladas |
 
 !!! info "Campos opcionales"
-    Existen más campos opcionales, pero con estos tienes lo básico para que el módulo funcione correctamente.
+    Existen más campos opcionales (`website`, `images`, `assets`...), pero con estos tienes lo básico para que el módulo funcione correctamente.
+
+!!! tip "Formato de la versión"
+    En los módulos profesionales es habitual que la versión empiece por la de Odoo: `20.0.1.0.0` (versión de Odoo + versión del módulo). Para nuestros ejemplos basta con `1.0`.
 
 ### Proceso de Instalación
 
@@ -93,7 +101,10 @@ Para que el servidor reconozca el nuevo módulo:
 docker compose restart odoo_dev_dam
 ```
 
-O pulsa el botón que configuramos en VSCode con **Action Buttons**.
+O pulsa el botón que configuramos en VSCode con **Action Buttons** (ver más abajo).
+
+!!! note "¿Siempre hay que reiniciar?"
+    La primera vez sí: mientras `data/addons` estaba vacía, Odoo ignoró esa carpeta al arrancar (recuerda el aviso `invalid addons directory` del apartado de instalación). Una vez que la carpeta contiene algún módulo, para que Odoo descubra un módulo nuevo suele bastar con **Actualizar lista de aplicaciones** (Paso 4).
 
 #### Paso 2: Ver los Logs
 
@@ -132,7 +143,7 @@ http://localhost:8069/web?debug=1
 Variantes de la URL:
 
 - `?debug=1` - Modo desarrollador normal
-- `?debug=assets` - Ver archivos fuente (útil para frontend)
+- `?debug=assets` - Ver archivos fuente sin comprimir (útil para frontend)
 - `?debug=tests` - Para pruebas automatizadas
 
 **Opción C: Extensión del navegador**
@@ -144,7 +155,7 @@ Puedes usar la extensión [Odoo Debug](https://addons.mozilla.org/es-ES/firefox/
   <figcaption>Extensión para activar modo desarrollador</figcaption>
 </figure>
 
-Una vez en modo desarrollo, aparecerán nuevas opciones en la interfaz, como un menú con forma de cucaracha que permite acceder a funcionalidades de desarrollador.
+Una vez en modo desarrollo, aparecerán nuevas opciones en la interfaz, como un menú con forma de insecto que permite acceder a funcionalidades de desarrollador.
 
 <figure markdown="span" align="center">
   ![Image title](./imgs/desarrollo/OdooDebug_Menus.png){ width="75%" }
@@ -157,7 +168,7 @@ Una vez en modo desarrollo, aparecerán nuevas opciones en la interfaz, como un 
 2. Pulsa el botón **Actualizar lista de aplicaciones**
 3. Busca "Hola Mundo V1" en el buscador
 4. Quita el filtro "Aplicaciones" si no aparece (porque `application: False`)
-5. Haz clic en **Instalar**
+5. Haz clic en **Activar** (instalar)
 
 <figure markdown="span" align="center">
   ![Image title](./imgs/desarrollo/OdooActivar_Modulo.png){ width="75%" }
@@ -171,10 +182,25 @@ Si todo ha ido bien, el módulo se instalará correctamente. Como no tiene funci
   <figcaption>Información del módulo instalado</figcaption>
 </figure>
 
+!!! tip "Instalar y actualizar desde el terminal"
+    Todo lo anterior también se puede hacer desde la línea de comandos, sin pasar por la interfaz. Sustituye `nombre_bd` por el nombre de tu base de datos:
+
+    ```bash
+    # Instalar un módulo (-i)
+    docker exec odoo_dev_dam odoo -d nombre_bd -i hola_mundo_v1 --stop-after-init --no-http
+
+    # Actualizar un módulo ya instalado (-u)
+    docker exec odoo_dev_dam odoo -d nombre_bd -u hola_mundo_v1 --stop-after-init --no-http
+    ```
+
+    - `--stop-after-init`: el proceso termina al acabar la instalación o actualización.
+    - `--no-http`: no intenta abrir el puerto 8069, que ya está usando el servidor en marcha.
+
+    El servidor que está en marcha detecta el cambio automáticamente; basta con recargar la página del navegador.
 
 !!! tip "Configuración de VSCode"
 
-     Para no tener que estar reiniciando `docker` desde la línea de comando, podemos añadir a `Visual Studio Code` una extensión como **VS Code Action Buttons**. Una vez instalada esta extensión, vamos la configuración de la extensión y completamos el `json`  de configuración así:
+     Para no tener que estar reiniciando `docker` desde la línea de comandos, podemos añadir a `Visual Studio Code` una extensión como **VS Code Action Buttons**. Una vez instalada, vamos a la configuración de la extensión y completamos el `json` de configuración así:
 
      ```json
      "commands": [
@@ -182,31 +208,32 @@ Si todo ha ido bien, el módulo se instalará correctamente. Como no tiene funci
           "name": "$(triangle-right) Run Odoo",
           "color": "purple",
           "singleInstance": true,
-          "command": "docker-compose down && docker-compose up -d && docker logs odoo -f"
+          "command": "docker compose down && docker compose up -d && docker logs odoo_dev_dam -f"
      },
      {
           "name": "$(triangle-right) Rerun Odoo",
           "color": "purple",
           "singleInstance": true,
-          "command": "docker-compose restart odoo && docker logs odoo -f"
+          "command": "docker compose restart odoo_dev_dam && docker logs odoo_dev_dam -f"
      }
      ],
      ```
 
-     El primer comando lo reinicia todo, tanto la base de datos como Odoo y elimina los contenedores para recrearlos. Esto puede solucionar algunos problemas. 
-     
-     El segundo reinicia solo el contenedor Odoo sin recrearlo. Es más rápido y también actualiza la base de datos en caso de haber modificado algún modelo. 
-     
-     El comando se puede utilizar en una terminal si no queremos hacer los botones o estamos en un entorno sin interfaz gráfica.
+     El primer comando elimina los contenedores y los vuelve a crear (Odoo y base de datos). Los datos se conservan porque están en los volúmenes. Puede solucionar algunos problemas.
 
+     El segundo reinicia solo el contenedor de Odoo sin recrearlo. Es más rápido y recarga el código Python.
+
+     Ninguno de los dos **actualiza** los módulos: si has añadido modelos, campos, vistas nuevas o permisos, tendrás que actualizar el módulo (desde **Aplicaciones** o desde el terminal con `-u`).
+
+     Los comandos se pueden utilizar en una terminal si no queremos hacer los botones o estamos en un entorno sin interfaz gráfica.
 
 ### Resumen de Pasos
 
 !!! note "Proceso estándar de instalación"
-    Estos pasos se repetirán cada vez que añadas o modifiques un módulo:
-    
-    1. Crear o modificar los archivos necesarios del módulo
-    2. Reiniciar el servidor de Odoo
+    Estos pasos se repetirán cada vez que añadas un módulo nuevo:
+
+    1. Crear los archivos necesarios del módulo
+    2. Reiniciar el servidor de Odoo (si es el primer módulo de la carpeta)
     3. Activar el modo desarrollador (si no está activo)
     4. Ir a **Aplicaciones** → **Actualizar lista de aplicaciones**
     5. Buscar e instalar el módulo
@@ -226,7 +253,7 @@ La versión anterior fue muy básica pero útil para entender el proceso. Ahora 
 ### Estructura del Módulo
 
 ```
-data/addons/HolaMundo_V2/
+data/addons/hola_mundo_v2/
 ├── __init__.py
 ├── __manifest__.py
 ├── models/
@@ -235,7 +262,7 @@ data/addons/HolaMundo_V2/
 ├── views/
 │   └── hola_view.xml
 └── security/
-    └── ir.model.access.csv
+    └── ir.access.csv
 ```
 
 Como puedes ver, ahora incluimos:
@@ -249,7 +276,7 @@ Como puedes ver, ahora incluimos:
 Ahora el archivo raíz debe importar la carpeta `models`:
 
 ```python
-# HolaMundo_V2/__init__.py
+# hola_mundo_v2/__init__.py
 
 from . import models
 ```
@@ -259,7 +286,7 @@ from . import models
 El manifest ahora incluye dependencias y archivos a cargar:
 
 ```python
-# HolaMundo_V2/__manifest__.py
+# hola_mundo_v2/__manifest__.py
 
 {
     'name': 'Hola Mundo V2',
@@ -268,9 +295,10 @@ El manifest ahora incluye dependencias y archivos a cargar:
     'description': 'Este módulo muestra un mensaje básico en Odoo con interfaz completa.',
     'author': 'Tu Nombre',
     'category': 'Tools',
+    'license': 'LGPL-3',
     'depends': ['base'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/hola_view.xml',
     ],
     'installable': True,
@@ -279,14 +307,14 @@ El manifest ahora incluye dependencias y archivos a cargar:
 ```
 
 !!! warning "Orden de carga"
-    El orden de los archivos en `data` es importante. Los archivos de seguridad (`security/`) deben cargarse **antes** que las vistas, ya que si no, Odoo podría denegar el acceso a las vistas por falta de permisos.
+    Odoo carga los archivos de `data` **en el orden en que aparecen**, y cada archivo solo puede hacer referencia a registros que ya se hayan cargado antes (por ejemplo, un menú que usa una acción, o una vista que restringe un botón a un grupo de usuarios). Por convención, los archivos de seguridad (`security/`) se ponen **primero**, luego las vistas y por último los menús.
 
 ### Archivo `models/__init__.py`
 
 Este archivo permite a Python reconocer `models` como un paquete e importa el archivo del modelo:
 
 ```python
-# HolaMundo_V2/models/__init__.py
+# hola_mundo_v2/models/__init__.py
 
 from . import hola
 ```
@@ -299,7 +327,7 @@ from . import hola
 Aquí se define el modelo de datos, que representa una tabla en la base de datos:
 
 ```python
-# HolaMundo_V2/models/hola.py
+# hola_mundo_v2/models/hola.py
 
 from odoo import models, fields
 
@@ -310,12 +338,12 @@ class HolaMundo(models.Model):
     mensaje = fields.Char(string='Mensaje', default='¡Hola Mundo V2 desde Odoo!')
 ```
 
-Explicación del Modelo: 
+Explicación del Modelo:
 
 | Elemento | Descripción |
 |----------|-------------|
 | `_name` | Nombre técnico del modelo (obligatorio). Define el nombre de la tabla en PostgreSQL |
-| `_description` | Descripción del modelo (recomendado) |
+| `_description` | Descripción del modelo (recomendado; si falta, Odoo muestra un aviso en el log) |
 | `mensaje` | Campo de tipo texto que se mostrará en las vistas |
 | `default` | Valor por defecto del campo |
 
@@ -326,14 +354,13 @@ La tabla en PostgreSQL se llamará `hola_mundo_v2` (los puntos se convierten en 
 Este archivo define cómo se visualizan los datos y cómo se accede al módulo:
 
 ```xml
-<!-- HolaMundo_V2/views/hola_view.xml -->
+<!-- hola_mundo_v2/views/hola_view.xml -->
 
 <odoo>
     <!-- Vista de Lista -->
     <record id="view_hola_mundo_v2_list" model="ir.ui.view">
         <field name="name">hola.mundo.v2.list</field>
         <field name="model">hola.mundo.v2</field>
-        <field name="type">list</field>
         <field name="arch" type="xml">
             <list>
                 <field name="mensaje"/>
@@ -345,7 +372,6 @@ Este archivo define cómo se visualizan los datos y cómo se accede al módulo:
     <record id="view_hola_mundo_v2_form" model="ir.ui.view">
         <field name="name">hola.mundo.v2.form</field>
         <field name="model">hola.mundo.v2</field>
-        <field name="type">form</field>
         <field name="arch" type="xml">
             <form>
                 <sheet>
@@ -369,8 +395,11 @@ Este archivo define cómo se visualizan los datos y cómo se accede al módulo:
 </odoo>
 ```
 
-!!! warning "Cambio en Odoo 18"
-    En **Odoo 18.0 y posteriores**, el tipo de vista que antes se llamaba `tree` ahora se llama `list`. Si usas versiones anteriores de Odoo, debes cambiar `type="list"` por `type="tree"` y la etiqueta `<list>` por `<tree>`.
+!!! info "Tipo de vista"
+    Odoo deduce el tipo de vista a partir de la etiqueta raíz del `arch` (`<list>`, `<form>`...), por eso no hace falta indicarlo. Si quieres hacerlo explícito, puedes añadir `<field name="type">list</field>`.
+
+!!! note "Nota histórica: `tree` → `list`"
+    Hasta Odoo 17 la vista de lista se llamaba `tree` (etiqueta `<tree>`). Si encuentras ejemplos con `<tree>` o `view_mode` = `tree,form`, son de versiones antiguas: en Odoo 20 debes usar `list`.
 
 Estructura de las Vistas. El archivo XML define:
 
@@ -379,13 +408,13 @@ Estructura de las Vistas. El archivo XML define:
 3. **Acción**: Conecta el modelo con las vistas
 4. **Menús**: Estructura de navegación para acceder al módulo
 
-### Archivo `security/ir.model.access.csv`
+### Archivo `security/ir.access.csv`
 
-Este archivo define los permisos de acceso al modelo:
+Este archivo define quién puede acceder al modelo y qué puede hacer con él:
 
 ```csv
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_hola_mundo_v2,hola.mundo.v2,model_hola_mundo_v2,,1,1,1,1
+id,name,model_id,group_id/id,operation,domain
+access_hola_mundo_v2,hola.mundo.v2,hola.mundo.v2,base.group_user,crud,
 ```
 
 Descripción del fichero de permisos:
@@ -394,28 +423,37 @@ Descripción del fichero de permisos:
 |---------|-------------|
 | `id` | Identificador único del permiso |
 | `name` | Nombre descriptivo |
-| `model_id:id` | Referencia al modelo (formato: `model_<nombre_modelo>`) |
-| `group_id:id` | Grupo al que se aplica (vacío = todos los usuarios) |
-| `perm_read` | Permiso de lectura (1 = sí, 0 = no) |
-| `perm_write` | Permiso de escritura |
-| `perm_create` | Permiso de creación |
-| `perm_unlink` | Permiso de eliminación |
+| `model_id` | Modelo al que se aplica, escrito con su `_name` (`hola.mundo.v2`) |
+| `group_id/id` | Grupo de usuarios al que se concede el permiso. `base.group_user` = todos los usuarios internos |
+| `operation` | Operaciones permitidas, como letras de `crud`: **c**reate (crear), **r**ead (leer), **u**pdate (modificar), **d**elete (borrar). Ejemplos: `crud` = todo, `r` = solo lectura, `cru` = todo menos borrar |
+| `domain` | Opcional. Condición que deben cumplir los registros (lo veremos más adelante). Vacío = todos los registros |
 
 !!! danger "Sin permisos, sin acceso"
-    Si no incluyes este archivo, **ningún usuario podrá acceder al módulo**, aunque esté instalado. Odoo denegará el acceso por defecto por razones de seguridad.
+    Si no incluyes este archivo, **ningún usuario podrá acceder al módulo**, aunque esté instalado. Odoo deniega el acceso por defecto por razones de seguridad.
+
+!!! danger "No dejes `group_id` vacío"
+    En Odoo 20, una línea **sin grupo** no da permiso a todo el mundo: es una **restricción** que se aplica a todos los usuarios. Si dejas el grupo vacío, el módulo se instala sin errores pero nadie puede ver los datos. Indica siempre un grupo, normalmente `base.group_user`.
+
+!!! warning "Novedad de Odoo 20: adiós a `ir.model.access.csv`"
+    Hasta Odoo 19 los permisos se definían en `security/ir.model.access.csv`, con otras columnas:
+
+    ```csv
+    id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+    access_hola_mundo_v2,hola.mundo.v2,model_hola_mundo_v2,base.group_user,1,1,1,1
+    ```
+
+    En Odoo 20 ese modelo ya no existe. Si cargas un fichero con ese nombre, la instalación falla con el error `KeyError: 'ir.model.access'`. Lo verás en muchos tutoriales de internet: recuerda que son de versiones anteriores.
 
 ### Instalación de la Versión 2
 
 Sigue el mismo proceso que en la Versión 1:
 
 1. Crea todos los archivos en las ubicaciones indicadas
-2. Reinicia el servidor de Odoo
-3. Activa el modo desarrollador (si no lo está)
-4. Ve a **Aplicaciones** → **Actualizar lista de aplicaciones**
-5. Busca **Hola Mundo V2**
-6. Haz clic en **Instalar**
+2. Ve a **Aplicaciones** → **Actualizar lista de aplicaciones**
+3. Busca **Hola Mundo V2**
+4. Haz clic en **Activar** (instalar)
 
-Esta vez, al instalar el módulo, aparecerá un nuevo menú en la barra superior llamado "Hola Mundo V2", y podrás acceder a las vistas y crear registros.
+Esta vez, al instalar el módulo, aparecerá una nueva aplicación llamada "Hola Mundo V2", y podrás acceder a las vistas y crear registros.
 
 !!! tip "Diferencia con la V1"
     Si buscas módulos sin quitar el filtro "Aplicaciones", solo verás la V2 porque en su manifest tiene `'application': True`. La V1 solo aparecerá si quitas ese filtro.
@@ -433,107 +471,71 @@ En lugar de crear manualmente cada archivo y carpeta, Odoo puede hacerlo por nos
 Para crear un módulo con scaffold, ejecutamos:
 
 ```bash
-docker exec -it odoo_dev_dam odoo scaffold HolaMundo_V3 /mnt/extra-addons
+docker compose exec --user "$(id -u):$(id -g)" odoo_dev_dam odoo scaffold hola_mundo_v3 /mnt/extra-addons
 ```
 
 Este comando:
 
 - Ejecuta `odoo scaffold` dentro del contenedor
-- Crea un módulo llamado `HolaMundo_V3`
+- Crea un módulo llamado `hola_mundo_v3`
 - Lo ubica en `/mnt/extra-addons` (que está mapeado a `./data/addons/`)
+- Con `--user "$(id -u):$(id -g)"` los ficheros se crean con **tu usuario** como propietario, así podrás editarlos desde VSCode (en Windows con Docker Desktop no hace falta: quita esa opción)
+
+!!! warning "Escribe el nombre en snake_case"
+    El scaffold convierte el nombre que le des a minúsculas con guiones bajos, añadiendo un `_` delante de cada mayúscula. Si escribes `HolaMundo_V3` obtendrás la carpeta `hola_mundo__v3` (con dos guiones bajos). Escríbelo directamente como `hola_mundo_v3`.
 
 <figure markdown="span" align="center">
   ![Image title](./imgs/desarrollo/Scaffold_HolaMundoV3.png){ width="75%" }
   <figcaption>Estructura creada por el comando scaffold</figcaption>
 </figure>
 
-### Ajustar Permisos
+!!! tip "No puedo editar los ficheros"
+    Si creaste el módulo sin `--user`, los ficheros pertenecerán al usuario interno del contenedor. Recupera la propiedad desde tu equipo con:
 
-Después de crear el módulo, ajusta los permisos para poder editarlo:
-
-Para dar permisos podemos hacer que el módulo sea propiedad del desarrollador, tal vez así evitaremos problemas en el futuro de acceso o copias de seguridad. Para ello:
-
-```bash
-sudo chown -R sergio:sergio hola_mundo__v3/
-```
-
-También se puede hacer desde el propio contenedor dando permisos a todos:
-
-```bash
-docker exec -it odoo_dev_dam chmod 777 -R /mnt/extra-addons/HolaMundo_V3
-```
-
-Esto permite que tanto el proceso Docker (que corre como `root`) como tu usuario local puedan modificar los archivos.
+    ```bash
+    sudo chown -R $(id -u):$(id -g) data/addons/hola_mundo_v3
+    ```
 
 ### Estructura Generada
 
 Scaffold crea automáticamente:
 
 ```
-HolaMundo_V3/
+hola_mundo_v3/
 ├── __init__.py
 ├── __manifest__.py
 ├── models/
 │   ├── __init__.py
-│   └── models.py           # Modelo de ejemplo (comentado)
+│   └── models.py               # Modelo de ejemplo (comentado)
 ├── views/
-│   ├── views.xml           # Vistas de ejemplo (comentadas)
-│   └── templates.xml       # Templates web (comentadas)
+│   ├── views.xml               # Vistas de ejemplo (comentadas)
+│   └── templates.xml           # Templates web (comentadas)
 ├── controllers/
 │   ├── __init__.py
-│   └── controllers.py      # Controladores web (comentados)
+│   └── controllers.py          # Controladores web (comentados)
 ├── security/
-│   └── ir.model.access.csv
-├── demo/
-│   └── demo.xml            # Datos de demostración (comentados)
-└── static/
-    └── description/
-        └── icon.png        # Icono del módulo
+│   └── ir.model.access.csv     # ¡Formato antiguo! Lo cambiaremos
+└── demo/
+    └── demo.xml                # Datos de demostración (comentados)
 ```
-
 
 **Instalación inicial**: En este estado, el módulo ya es instalable pero no hace nada (similar a la Versión 1):
 
-1. Reinicia el servidor
-2. Actualiza la lista de aplicaciones
-3. Busca "HolaMundo_V3"
-4. Instálalo
+1. Actualiza la lista de aplicaciones
+2. Busca "hola_mundo_v3"
+3. Instálalo
 
 Para que el módulo funcione como la Versión 2, debes:
 
-1. **Revisar `__manifest__.py`**: Actualiza la información del módulo y descomenta las líneas de `data` que necesites:
-
-    ```python
-    # __manifest__.py
-    {
-        'name': "HolaMundo_V3",
-        'summary': "Módulo creado con scaffold",
-        'description': """
-            Módulo de ejemplo creado automáticamente con scaffold
-        """,
-        'author': "Tu Nombre",
-        'category': 'Tools',
-        'version': '3.0',
-        'depends': ['base'],
-        'data': [
-            'security/ir.model.access.csv',
-            'views/views.xml',
-            # 'views/templates.xml',
-        ],
-        # 'demo': [
-        #     'demo/demo.xml',
-        # ],
-    }
-    ```
-
-2. **Descomentar `models/models.py`**: Este archivo contiene un modelo de ejemplo. Descomenta el código y personalízalo:
+1. **Descomentar `models/models.py`**: Este archivo contiene un modelo de ejemplo. Descomenta el código y personalízalo:
 
     ```python
     # models/models.py
     from odoo import models, fields, api
 
-    class HolaMundo_V3(models.Model):
-        _name = 'holamundo_v3.holamundo_v3'
+
+    class HolaMundoV3(models.Model):
+        _name = 'hola_mundo_v3.hola_mundo_v3'
         _description = 'Ejemplo con Scaffold'
 
         name = fields.Char()
@@ -547,16 +549,18 @@ Para que el módulo funcione como la Versión 2, debes:
                 record.value2 = float(record.value) / 100
     ```
 
-3. **Descomentar `views/views.xml`**: Contiene las vistas de ejemplo:
+    El scaffold nombra el modelo como `<modulo>.<modulo>`. Puedes cambiarlo por un nombre más descriptivo, pero recuerda usar el mismo en las vistas y en la seguridad.
+
+2. **Descomentar `views/views.xml`**: Contiene las vistas, la acción y los menús de ejemplo. Basta con quitar las líneas `<!--` y `-->` que rodean cada bloque:
 
     ```xml
     <!-- views/views.xml -->
     <odoo>
       <data>
-        <!-- Vista de lista -->
-        <record model="ir.ui.view" id="holamundo_v3.list">
-          <field name="name">HolaMundo_V3 list</field>
-          <field name="model">holamundo_v3.holamundo_v3</field>
+        <!-- explicit list view definition -->
+        <record model="ir.ui.view" id="hola_mundo_v3.list">
+          <field name="name">hola_mundo_v3 list</field>
+          <field name="model">hola_mundo_v3.hola_mundo_v3</field>
           <field name="arch" type="xml">
             <list>
               <field name="name"/>
@@ -566,51 +570,93 @@ Para que el módulo funcione como la Versión 2, debes:
           </field>
         </record>
 
-        <!-- Acción -->
-        <record model="ir.actions.act_window" id="holamundo_v3.action_window">
-          <field name="name">HolaMundo_V3 window</field>
-          <field name="res_model">holamundo_v3.holamundo_v3</field>
+        <!-- actions opening views on models -->
+        <record model="ir.actions.act_window" id="hola_mundo_v3.action_window">
+          <field name="name">hola_mundo_v3 window</field>
+          <field name="res_model">hola_mundo_v3.hola_mundo_v3</field>
           <field name="view_mode">list,form</field>
         </record>
 
-        <!-- Menús -->
-        <menuitem name="HolaMundo_V3" id="holamundo_v3.menu_root"/>
-        <menuitem name="Menu 1" id="holamundo_v3.menu_1" parent="holamundo_v3.menu_root"/>
-        <menuitem name="List" id="holamundo_v3.menu_1_list" parent="holamundo_v3.menu_1"
-                  action="holamundo_v3.action_window"/>
+        <!-- Top menu item -->
+        <menuitem name="hola_mundo_v3" id="hola_mundo_v3.menu_root"/>
+        <!-- menu categories -->
+        <menuitem name="Menu 1" id="hola_mundo_v3.menu_1" parent="hola_mundo_v3.menu_root"/>
+        <!-- actions -->
+        <menuitem name="List" id="hola_mundo_v3.menu_1_list" parent="hola_mundo_v3.menu_1"
+                  action="hola_mundo_v3.action_window"/>
       </data>
     </odoo>
     ```
 
-4. **Archivo de seguridad**: Ya está creado por defecto, solo verifica que el contenido es correcto:
+    El archivo generado incluye además una acción de servidor y un segundo menú de ejemplo; puedes dejarlos o borrarlos.
+
+    !!! warning "Cuidado al descomentar XML"
+        Los comentarios en línea como `<!-- explicit list view definition -->` hay que dejarlos tal cual: borra solo las líneas que contienen únicamente `<!--` o `-->`. Si borras uno de los extremos de un comentario de una línea, el XML queda mal formado y Odoo mostrará un error `XMLSyntaxError`.
+
+3. **Sustituir el archivo de seguridad**: El scaffold de Odoo 20 todavía genera el fichero antiguo `ir.model.access.csv`, que **ya no funciona**. Bórralo y crea en su lugar `security/ir.access.csv`:
 
     ```csv
-    id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-    access_holamundo_v3_holamundo_v3,holamundo_v3.holamundo_v3,model_holamundo_v3_holamundo_v3,base.group_user,1,1,1,1
+    id,name,model_id,group_id/id,operation,domain
+    access_hola_mundo_v3,hola_mundo_v3.hola_mundo_v3,hola_mundo_v3.hola_mundo_v3,base.group_user,crud,
+    ```
+
+    !!! info "Las herramientas también se quedan desfasadas"
+        Es un buen ejemplo de algo habitual en desarrollo: cuando cambia una versión, no todas las herramientas ni toda la documentación se actualizan a la vez. Ante un error, revisa siempre la documentación de **tu** versión.
+
+4. **Revisar `__manifest__.py`**: Actualiza la información del módulo y deja en `data` los ficheros que vas a usar, con la seguridad apuntando al nuevo fichero:
+
+    ```python
+    # __manifest__.py
+    {
+        'name': "Hola Mundo V3",
+        'summary': "Módulo creado con scaffold",
+        'description': """
+            Módulo de ejemplo creado automáticamente con scaffold
+        """,
+        'author': "Tu Nombre",
+        'category': 'Tools',
+        'version': '3.0',
+        'license': 'LGPL-3',
+        'depends': ['base'],
+        'data': [
+            'security/ir.access.csv',
+            'views/views.xml',
+            'views/templates.xml',
+        ],
+        'demo': [
+            'demo/demo.xml',
+        ],
+        'application': True,
+    }
     ```
 
 5. **Controladores (opcional)**: El archivo `controllers/controllers.py` contiene ejemplos de controladores web. Puedes descomentarlo si quieres crear páginas web personalizadas.
 
 ### Actualizar el Módulo
 
-Una vez descomentado el código:
+Una vez descomentado el código, como hemos añadido un modelo, vistas y permisos nuevos, hay que **actualizar** el módulo:
 
-1. Reinicia el servidor Odoo
-2. Ve a **Aplicaciones**
-3. Busca "HolaMundo_V3"
-4. Haz clic en los tres puntos del módulo
-5. Selecciona **Actualizar**
+1. Ve a **Aplicaciones**
+2. Busca "hola_mundo_v3"
+3. Haz clic en los tres puntos del módulo
+4. Selecciona **Actualizar**
+
+O desde el terminal:
+
+```bash
+docker exec odoo_dev_dam odoo -d nombre_bd -u hola_mundo_v3 --stop-after-init --no-http
+```
 
 Ahora el módulo tendrá funcionalidad completa con vistas, modelos y menús.
 
 <figure markdown="span" align="center">
   ![Image title](./imgs/desarrollo/HolaMundoV3_funcionando.png){ width="75%" }
-  <figcaption>Módulo HolaMundo V3 funcionando con scaffold</figcaption>
+  <figcaption>Módulo Hola Mundo V3 funcionando con scaffold</figcaption>
 </figure>
 
 ### Archivos Opcionales
 
-- **`demo/demo.xml`**: Contiene datos de demostración que se cargan automáticamente si instalas el módulo con datos de prueba. Es útil para desarrollo pero generalmente se desactiva en producción.
+- **`demo/demo.xml`**: Contiene datos de demostración que se cargan automáticamente si la base de datos se creó con datos de prueba. Es útil para desarrollo pero no se usa en producción.
 
 - **`controllers/controllers.py`**: Permite crear rutas web personalizadas (páginas accesibles desde el navegador). No lo necesitamos para un módulo básico.
 
@@ -620,11 +666,11 @@ Ahora el módulo tendrá funcionalidad completa con vistas, modelos y menús.
 
 - Genera toda la estructura automáticamente
 - Incluye ejemplos de código comentados
-- Asegura que sigues las convenciones de Odoo
+- Sigue las convenciones de nombres de Odoo
 - Ahorra tiempo en la creación inicial
 - Incluye archivos que podrías olvidar (como `__init__.py`)
 
-También debemos tener en cuenta que hay ocasiones en que es aconsejable o no utilizar Scaffold
+También debemos tener en cuenta que hay ocasiones en que es aconsejable o no utilizar Scaffold:
 
 **Usa scaffold cuando**:
 
@@ -648,10 +694,10 @@ También debemos tener en cuenta que hay ocasiones en que es aconsejable o no ut
 | **V2** | V1 + models + views + security | Completa con interfaz | Módulo funcional completo |
 | **V3** | Generado con scaffold | Similar a V2 | Uso de herramientas de Odoo |
 
-
-
 ## Recursos Adicionales
 
-- [Documentación oficial: Scaffolding](https://www.odoo.com/documentation/18.0/developer/reference/cli.html#scaffolding)
-- [Documentación oficial: Module Manifest](https://www.odoo.com/documentation/18.0/developer/reference/backend/module.html)
-- [Documentación oficial: Models](https://www.odoo.com/documentation/18.0/developer/reference/backend/orm.html)
+- [Documentación oficial: Scaffolding](https://www.odoo.com/documentation/20.0/developer/reference/cli.html#reference-cmdline-scaffold)
+- [Documentación oficial: Module Manifest](https://www.odoo.com/documentation/20.0/developer/reference/backend/module.html)
+- [Documentación oficial: Models (ORM)](https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html)
+- [Documentación oficial: Security (`ir.access`)](https://www.odoo.com/documentation/20.0/developer/reference/backend/security.html)
+- [Tutorial oficial: Server Framework 101](https://www.odoo.com/documentation/20.0/developer/tutorials/server_framework_101.html) — el tutorial oficial de Odoo para aprender a crear módulos paso a paso
