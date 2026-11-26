@@ -112,7 +112,7 @@ nav:
     - 5_2_instalacion_odoo.md
     - 5_3_arquitectura_odoo.md
     - 5_4_primer_modulo.md
-  - 6 Desarrollo módulo ejemplo:
+  - 6 Desarrollo módulos paso a paso:
     - 6_1_creacion_modelo_basico.md
     - 6_2_campos_basico_relacionales.md
     - 6_3_campos_computados.md
@@ -122,13 +122,10 @@ nav:
     - 6_7_herencias_modelos_vistas.md
     - 6_8_mejorando_vistas.md
     - 6_9_datos_demo.md
-  - 7 Desarrollo con Odoo:
-    - 7_1_introduccion_odoo.md
-    - 7_2_desarrollo_de_modelos.md
-    - 7_3_desarrollo_de_vistas.md
-    - 7_4_navegacion_e_interaccion.md
-    - 7_5_logica_negocio.md
-    - 7_6_herencia_extensibilidad.md
-    - 7_7_seguridad.md 
+  - Referencia Odoo 20:
+    - r1_campos_modelos.md
+    - r2_vistas_widgets.md
+    - r3_dominios_contexto_orm.md
+    - r4_odoo20_vs_anteriores.md
 
   # - 8_2026_proyecto_odoo.md
