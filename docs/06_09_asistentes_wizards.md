@@ -285,17 +285,17 @@ El botón del sprint usa `%(move_tasks_wizard_action)d`, así que la acción tie
 Actualiza el módulo (modelo nuevo, vistas nuevas y seguridad) y pruébalo en un sprint en curso con tareas sin terminar.
 
 <figure markdown="span" align="center">
-  ![Sprint con el botón del asistente](./imgs/ejemploT/43_SprintBotonAsistente.png){ width="80%" }
+  ![Sprint con el botón del asistente](./imgs/ejemploT/42_SprintBotonAsistente.png){ width="80%" }
   <figcaption>El botón «Mover tareas pendientes» en la cabecera del sprint</figcaption>
 </figure>
 
 <figure markdown="span" align="center">
-  ![Asistente para mover tareas](./imgs/ejemploT/44_AsistenteMoverTareas.png){ width="80%" }
+  ![Asistente para mover tareas](./imgs/ejemploT/43_AsistenteMoverTareas.png){ width="80%" }
   <figcaption>El asistente propone el siguiente sprint y muestra las tareas que va a mover</figcaption>
 </figure>
 
 <figure markdown="span" align="center">
-  ![Sprint tras mover las tareas](./imgs/ejemploT/45_SprintTrasMover.png){ width="80%" }
+  ![Sprint tras mover las tareas](./imgs/ejemploT/44_SprintTrasMover.png){ width="80%" }
   <figcaption>Tras pulsar «Mover tareas», en el sprint solo queda la tarea hecha</figcaption>
 </figure>
 
@@ -585,12 +585,12 @@ Vas a crear un asistente **«Aplicar descuento»** para las comandas: el camarer
 | Instalar el módulo en una base de datos nueva | Se instala sin errores (comprueba el orden del manifest) |
 
 <figure markdown="span" align="center">
-  ![Asistente de descuento](./imgs/ejemploT/46_AsistenteDescuento.png){ width="80%" }
+  ![Asistente de descuento](./imgs/ejemploT/45_AsistenteDescuento.png){ width="80%" }
   <figcaption>El asistente «Aplicar descuento» abierto desde una comanda servida</figcaption>
 </figure>
 
 <figure markdown="span" align="center">
-  ![Comanda con descuento](./imgs/ejemploT/47_ComandaConDescuento.png){ width="80%" }
+  ![Comanda con descuento](./imgs/ejemploT/46_ComandaConDescuento.png){ width="80%" }
   <figcaption>La comanda con el descuento aplicado y el total recalculado</figcaption>
 </figure>
 

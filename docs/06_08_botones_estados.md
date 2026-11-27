@@ -189,12 +189,12 @@ Con el mismo patrón añadimos el resto del flujo. La cabecera completa queda as
 - `confirm`: antes de ejecutar el método, Odoo pide confirmación con ese texto. Úsalo en acciones delicadas, como cancelar
 
 <figure markdown="span" align="center">
-  ![Cabecera de una tarea en revisión](./imgs/ejemploT/34_BotonesEstadoTarea.png){ width="80%" }
+  ![Cabecera de una tarea en revisión](./imgs/ejemploT/33_BotonesEstadoTarea.png){ width="80%" }
   <figcaption>Tarea en revisión: solo se ven los botones que tienen sentido en ese estado</figcaption>
 </figure>
 
 <figure markdown="span" align="center">
-  ![Confirmación al cancelar](./imgs/ejemploT/36_ConfirmarCancelarTarea.png){ width="80%" }
+  ![Confirmación al cancelar](./imgs/ejemploT/34_ConfirmarCancelarTarea.png){ width="80%" }
   <figcaption>El atributo confirm pide confirmación antes de llamar al método</figcaption>
 </figure>
 
@@ -273,7 +273,7 @@ Pruébalo: crea una tarea **sin desarrollador** y pulsa «Empezar».
 </figure>
 
 <figure markdown="span" align="center">
-  ![Lista de tareas con estados](./imgs/ejemploT/37_ListaTareasEstados.png){ width="80%" }
+  ![Lista de tareas con estados](./imgs/ejemploT/36_ListaTareasEstados.png){ width="80%" }
   <figcaption>La lista con el estado como etiqueta de color</figcaption>
 </figure>
 
@@ -346,12 +346,12 @@ Los botones inteligentes van en un `<div>` con `name="button_box"`, **al princip
 Aunque lo escribimos dentro de `<sheet>`, en Odoo 20 los botones inteligentes se muestran **en la barra superior**, junto a la ruta de navegación.
 
 <figure markdown="span" align="center">
-  ![Botón inteligente en el proyecto](./imgs/ejemploT/38_BotonInteligenteProyecto.png){ width="80%" }
+  ![Botón inteligente en el proyecto](./imgs/ejemploT/37_BotonInteligenteProyecto.png){ width="80%" }
   <figcaption>El botón inteligente «Tareas» en el formulario del proyecto</figcaption>
 </figure>
 
 <figure markdown="span" align="center">
-  ![Tareas abiertas desde el proyecto](./imgs/ejemploT/39_TareasDesdeProyecto.png){ width="80%" }
+  ![Tareas abiertas desde el proyecto](./imgs/ejemploT/38_TareasDesdeProyecto.png){ width="80%" }
   <figcaption>Al pulsarlo se abren solo las tareas de ese proyecto</figcaption>
 </figure>
 
@@ -936,17 +936,17 @@ Crea estas comandas y llévalas a su estado con los botones:
 | 2 | Jorge | Croquetas | Cancelada |
 
 <figure markdown="span" align="center">
-  ![Lista de comandas](./imgs/ejemploT/40_ListaComandas.png){ width="80%" }
+  ![Lista de comandas](./imgs/ejemploT/39_ListaComandas.png){ width="80%" }
   <figcaption>Lista de comandas con el estado y el total</figcaption>
 </figure>
 
 <figure markdown="span" align="center">
-  ![Formulario de comanda](./imgs/ejemploT/41_FormularioComanda.png){ width="80%" }
+  ![Formulario de comanda](./imgs/ejemploT/40_FormularioComanda.png){ width="80%" }
   <figcaption>Comanda confirmada: el siguiente paso es Servir</figcaption>
 </figure>
 
 <figure markdown="span" align="center">
-  ![Botón inteligente del camarero](./imgs/ejemploT/42_CamareroComandas.png){ width="80%" }
+  ![Botón inteligente del camarero](./imgs/ejemploT/41_CamareroComandas.png){ width="80%" }
   <figcaption>Botón inteligente «Comandas» en el formulario del camarero</figcaption>
 </figure>
 

@@ -94,7 +94,7 @@ Fíjate en tres cosas nuevas:
 Añade también `status` al formulario del sprint y actualiza el módulo (campo nuevo).
 
 <figure markdown="span" align="center">
-  ![Lista de sprints con decoraciones](./imgs/ejemploT/29_ListaSprintsDecoraciones.png){ width="75%" }
+  ![Lista de sprints con decoraciones](./imgs/ejemploT/27_ListaSprintsDecoraciones.png){ width="75%" }
   <figcaption>Sprints en curso en azul, terminados en gris, y el estado como badge</figcaption>
 </figure>
 
@@ -137,7 +137,7 @@ Ahora mejoramos la lista de tareas en `views/task_views.xml`:
 - **`widget="boolean_toggle"`**: un interruptor en lugar de la casilla, también se puede pulsar desde la lista
 
 <figure markdown="span" align="center">
-  ![Lista de tareas](./imgs/ejemploT/30_ListaTareasWidgets.png){ width="75%" }
+  ![Lista de tareas](./imgs/ejemploT/28_ListaTareasWidgets.png){ width="75%" }
   <figcaption>Lista de tareas con decoraciones, prioridad en estrellas e interruptor</figcaption>
 </figure>
 
@@ -238,7 +238,7 @@ Hasta ahora, nuestros formularios tienen todos los campos en un solo `<group>`. 
     Dentro de un `<group>` cada campo lleva su etiqueta a la izquierda. Fuera (como `description` en su pestaña), el campo ocupa todo el ancho y no muestra etiqueta: perfecto para textos largos y listas.
 
 <figure markdown="span" align="center">
-  ![Formulario de tarea](./imgs/ejemploT/31_FormularioTarea.png){ width="75%" }
+  ![Formulario de tarea](./imgs/ejemploT/29_FormularioTarea.png){ width="75%" }
   <figcaption>Formulario de tarea con título, dos columnas y pestañas</figcaption>
 </figure>
 
@@ -301,7 +301,7 @@ Normalmente no nos interesan las tareas ya terminadas. Podemos hacer que la acci
 Es la misma idea que `default_` del apartado de herencia, pero para los filtros. El usuario puede quitarlo con la ✕.
 
 <figure markdown="span" align="center">
-  ![Búsqueda de tareas](./imgs/ejemploT/32_BusquedaTareas.png){ width="75%" }
+  ![Búsqueda de tareas](./imgs/ejemploT/30_BusquedaTareas.png){ width="75%" }
   <figcaption>Filtros y agrupaciones propios; «Pendientes» activado por defecto</figcaption>
 </figure>
 
@@ -344,7 +344,7 @@ Y añadimos `kanban` al `view_mode` de la acción (ya lo has visto arriba): `lis
     En apuntes y ejemplos de versiones anteriores verás `<t t-name="kanban-box">` con `<div>`, `oe_kanban_global_click`, etc. **En Odoo 20 ya no funciona**: el módulo se instala, pero al abrir la vista kanban aparece un error que dice que falta la plantilla `card`. Usa siempre `<t t-name="card">`.
 
 <figure markdown="span" align="center">
-  ![Kanban de tareas](./imgs/ejemploT/33_KanbanTareas.png){ width="75%" }
+  ![Kanban de tareas](./imgs/ejemploT/31_KanbanTareas.png){ width="75%" }
   <figcaption>Tareas agrupadas por sprint en la vista kanban</figcaption>
 </figure>
 
@@ -433,7 +433,7 @@ docker exec odoo_sergio odoo module force-demo -d nombre_bd
     La desarrolladora de ejemplo se crea con `is_developer` marcado, pero **sin** la etiqueta «Desarrollador»: el `@api.onchange` del apartado de herencia solo se ejecuta en el formulario, no al cargar datos. Si la queremos, hay que ponerla en el XML (`category_id`).
 
 <figure markdown="span" align="center">
-  ![Crear base de datos con datos de demostración](./imgs/ejemploT/24_EjemploCreacionNuevaBBDD.png){ width="60%" }
+  ![Crear base de datos con datos de demostración](./imgs/ejemploT/32_EjemploCreacionNuevaBBDD.png){ width="60%" }
   <figcaption>Base de datos nueva con la casilla Demo Data marcada</figcaption>
 </figure>
 

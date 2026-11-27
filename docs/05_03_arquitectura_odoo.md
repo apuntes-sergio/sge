@@ -423,7 +423,7 @@ mi_modulo/
 - **Desinstalar**: elimina las tablas y los datos del módulo.
 
 !!! tip "Paso a paso en el siguiente apartado"
-    No hace falta memorizar este mapa. En el apartado [Primer Módulo](5_4_primer_modulo.md) lo construiremos poco a poco con tres versiones de un "Hola Mundo":
+    No hace falta memorizar este mapa. En el apartado [Primer Módulo](05_04_primer_modulo.md) lo construiremos poco a poco con tres versiones de un "Hola Mundo":
 
     - **V1**: solo `__init__.py` y `__manifest__.py` → el mínimo para que Odoo reconozca un módulo
     - **V2**: añadimos `models/`, `views/` y `security/` → un módulo con datos e interfaz
@@ -431,7 +431,7 @@ mi_modulo/
 
 ## Dónde está cada cosa en nuestro entorno
 
-En nuestro entorno Docker (ver [Instalación de Odoo](5_2_instalacion_odoo.md)) las piezas de Odoo están repartidas así:
+En nuestro entorno Docker (ver [Instalación de Odoo](05_02_instalacion_odoo.md)) las piezas de Odoo están repartidas así:
 
 | Qué | Ruta dentro del contenedor | Dónde está en nuestro equipo |
 |-----|----------------------------|------------------------------|

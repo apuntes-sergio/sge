@@ -23,7 +23,7 @@ Odoo ofrece tres formas de herencia de modelos:
 | **Por delegación** | `_inherits = {'res.partner': 'partner_id'}` | El modelo nuevo **contiene** un registro del original y usa sus campos como si fueran propios | Sí (y cada registro tiene su contacto asociado) |
 
 <figure markdown="span" align="center">
-  ![Tipos de herencia](./imgs/ejemploT/23_TiposHerenciaOdoo.png){ width="60%" }
+  ![Tipos de herencia](./imgs/ejemploT/22_TiposHerenciaOdoo.png){ width="60%" }
   <figcaption>Tipos de herencia en Odoo (fuente: documentación oficial de Odoo)</figcaption>
 </figure>
 
@@ -114,7 +114,7 @@ En modo desarrollador, ve a **Ajustes → Técnico → Estructura de la base de 
 También aparece en el modelo **Usuario** (`res.users`): los usuarios de Odoo heredan de los contactos **por delegación** (cada usuario tiene su contacto), así que ven sus campos, incluidos los nuevos.
 
 <figure markdown="span" align="center">
-  ![Herencia de modelo](./imgs/ejemploT/19_EjemploHerenciaModeo.png){ width="85%" }
+  ![Herencia de modelo](./imgs/ejemploT/23_EjemploHerenciaModeo.png){ width="85%" }
   <figcaption>Campo nuevo añadido por herencia al modelo res.partner</figcaption>
 </figure>
 
@@ -161,7 +161,7 @@ Igual que con el modelo, **nunca modificamos la vista original** de Odoo: creamo
 Para heredar una vista necesitamos su **ID externo**. Con el **modo desarrollador** activado, abre un contacto desde el menú Desarrolladores, pulsa el icono del **bicho** 🐞 de la barra superior y elige **Vista: Form**.
 
 <figure markdown="span" align="center">
-  ![Acceso a información de vista](./imgs/ejemploT/20_EjemploHerenciaAccesoVistaForm.png){ width="60%" }
+  ![Acceso a información de vista](./imgs/ejemploT/24_EjemploHerenciaAccesoVistaForm.png){ width="60%" }
   <figcaption>Menú de depuración: acceso a la vista del formulario</figcaption>
 </figure>
 
@@ -171,7 +171,7 @@ Se abre la ficha de la vista. Nos interesan dos cosas:
 2. La pestaña **Arquitectura**: el XML completo de la vista. Aquí buscaremos los nombres (`name`) de los elementos que queremos modificar, por ejemplo `<page name='internal_notes'>` (la pestaña Notas)
 
 <figure markdown="span" align="center">
-  ![ID externo de la vista](./imgs/ejemploT/21_EjemploHerenciaNombreVistaHeredada.png){ width="60%" }
+  ![ID externo de la vista](./imgs/ejemploT/25_EjemploHerenciaNombreVistaHeredada.png){ width="60%" }
   <figcaption>ID externo de la vista a heredar: base.view_partner_form</figcaption>
 </figure>
 
@@ -459,7 +459,7 @@ Actualiza el módulo (fichero de datos nuevo).
 2. Añádele otra etiqueta y guarda: conserva las dos
 
 <figure markdown="span" align="center">
-  ![Nueva pestaña en contactos](./imgs/ejemploT/22_EjemploHerenciaNuevaPestanya.png){ width="75%" }
+  ![Nueva pestaña en contactos](./imgs/ejemploT/26_EjemploHerenciaNuevaPestanya.png){ width="75%" }
   <figcaption>Formulario de desarrollador: contacto ampliado con herencia</figcaption>
 </figure>
 

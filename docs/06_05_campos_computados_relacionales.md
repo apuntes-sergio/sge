@@ -397,7 +397,7 @@ Actualiza el módulo (campo nuevo).
 2. Cambia la duración de ese sprint y vuelve a la tarea: la fecha de fin ha cambiado
 
 <figure markdown="span" align="center">
-  ![Image title](./imgs/ejemploT/17_EjemploTarelaRelatedProyecto.png){ width="75%" }
+  ![Image title](./imgs/ejemploT/21_EjemploTarelaRelatedProyecto.png){ width="75%" }
   <figcaption>Campo related mostrando la fecha de fin del sprint</figcaption>
 </figure>
 

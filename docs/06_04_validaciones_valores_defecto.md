@@ -105,7 +105,7 @@ Como solo hemos añadido métodos (no campos nuevos), con `--dev=all` basta con 
     `15_EjemploExcpecionValidacion.png`: formulario de una tarea con la fecha de fin anterior a la de inicio y la ventana de error «La fecha de fin de la tarea no puede ser anterior a la de inicio».
 
 <figure markdown="span" align="center">
-  ![Image title](./imgs/ejemploT/15_EjemploExcpecionValidacion.png){ width="75%" }
+  ![Image title](./imgs/ejemploT/16_EjemploExcpecionValidacion.png){ width="75%" }
   <figcaption>Mensaje de error de validación</figcaption>
 </figure>
 
@@ -306,7 +306,7 @@ En `models/task.py`, el método debe ir **antes** del campo que lo usa:
     `18_EjemploValoresDefecto.png`: formulario de una tarea nueva, sin tocar, con la fecha de inicio, la prioridad Media, el Responsable y el Sprint ya rellenos.
 
 <figure markdown="span" align="center">
-  ![Image title](./imgs/ejemploT/18_EjemploValoresDefecto.png){ width="75%" }
+  ![Image title](./imgs/ejemploT/17_EjemploValoresDefecto.png){ width="75%" }
   <figcaption>Campos con valores por defecto pre-rellenados</figcaption>
 </figure>
 
@@ -369,7 +369,7 @@ docker logs -f odoo_sergio 2>&1 | grep tasks_sergio
 (`Ctrl + C` para salir.) Crea una tarea nueva cuando no haya ningún sprint en curso y verás:
 
 <figure markdown="span" align="center">
-  ![Image title](./imgs/ejemploT/30_salida_log_warning.png){ width="95%" }
+  ![Image title](./imgs/ejemploT/18_salida_log_warning.png){ width="95%" }
   <figcaption>Salida de log con el Warning provocado en el código</figcaption>
 </figure>
 

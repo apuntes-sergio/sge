@@ -233,19 +233,19 @@ Crea un usuario de prueba en **Ajustes → Usuarios y compañías → Usuarios �
 - Guarda y, en el menú ⚙ (Acción), **Cambiar contraseña** para ponerle una contraseña
 
 <figure markdown="span" align="center">
-  ![Usuario con el grupo Usuario](./imgs/ejemploT/48_UsuarioGrupos.png){ width="80%" }
+  ![Usuario con el grupo Usuario](./imgs/ejemploT/47_UsuarioGrupos.png){ width="80%" }
   <figcaption>El privilegio «Tareas Sergio» aparece como desplegable en la ficha del usuario</figcaption>
 </figure>
 
 Como administrador, pon a Laura como **Responsable** de un par de tareas (una de ellas en revisión). Después cierra la sesión y entra como Laura (mejor en una ventana de incógnito, así tienes las dos sesiones abiertas a la vez).
 
 <figure markdown="span" align="center">
-  ![Lista de tareas de Laura](./imgs/ejemploT/49_TareasUsuario.png){ width="80%" }
+  ![Lista de tareas de Laura](./imgs/ejemploT/48_TareasUsuario.png){ width="80%" }
   <figcaption>Laura solo ve las tareas de las que es responsable</figcaption>
 </figure>
 
 <figure markdown="span" align="center">
-  ![Tarea en revisión vista por Laura](./imgs/ejemploT/50_TareaRevisionUsuario.png){ width="80%" }
+  ![Tarea en revisión vista por Laura](./imgs/ejemploT/49_TareaRevisionUsuario.png){ width="80%" }
   <figcaption>Ni «Aprobar» ni «Rechazar», y en el menú faltan Tecnologías y Desarrolladores</figcaption>
 </figure>
 
@@ -254,7 +254,7 @@ Como administrador, pon a Laura como **Responsable** de un par de tareas (una de
 Con el **modo desarrollador** activado, en **Ajustes → Técnico → Seguridad → Permisos de acceso** están todas las líneas de `ir.access` de todos los módulos. Busca `tasks_sergio` para ver las nuestras:
 
 <figure markdown="span" align="center">
-  ![Permisos de acceso del módulo](./imgs/ejemploT/51_PermisosAcceso.png){ width="80%" }
+  ![Permisos de acceso del módulo](./imgs/ejemploT/50_PermisosAcceso.png){ width="80%" }
   <figcaption>Las líneas de ir.access.csv: operaciones, dominio y tipo (permiso o restricción)</figcaption>
 </figure>
 
@@ -802,12 +802,12 @@ Con el **administrador** (Encargado):
 | Ajustes → Técnico → Seguridad → Permisos de acceso, buscando `kitchen_tunombre` | Tus líneas, con el dominio en la de comandas del Camarero |
 
 <figure markdown="span" align="center">
-  ![Comandas del camarero](./imgs/ejemploT/52_ComandasCamarero.png){ width="80%" }
+  ![Comandas del camarero](./imgs/ejemploT/51_ComandasCamarero.png){ width="80%" }
   <figcaption>El camarero solo ve sus comandas y no tiene el menú Personal</figcaption>
 </figure>
 
 <figure markdown="span" align="center">
-  ![Comanda servida vista por el camarero](./imgs/ejemploT/53_ComandaCamareroSinCobrar.png){ width="80%" }
+  ![Comanda servida vista por el camarero](./imgs/ejemploT/52_ComandaCamareroSinCobrar.png){ width="80%" }
   <figcaption>Comanda servida: el camarero no puede cobrar ni aplicar descuentos</figcaption>
 </figure>
 

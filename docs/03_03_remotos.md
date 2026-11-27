@@ -329,7 +329,7 @@ Cuando trabajamos con GitHub, el conflicto no siempre aparece al hacer un `merge
 
 !!!note "Repaso previo"
 
-    La resolución del conflicto en sí (marcadores `<<<<<<<`, `=======`, `>>>>>>>`, `git add`, `git commit`) es **exactamente la misma** que vimos en el apartado [Resolución de conflictos en un merge](3_2_ramas.md#resolucion-de-conflictos-en-un-merge). Aquí nos centramos en lo que cambia: cómo se llega al conflicto y cómo se sincroniza después con GitHub.
+    La resolución del conflicto en sí (marcadores `<<<<<<<`, `=======`, `>>>>>>>`, `git add`, `git commit`) es **exactamente la misma** que vimos en el apartado [Resolución de conflictos en un merge](03_02_ramas.md#resolucion-de-conflictos-en-un-merge). Aquí nos centramos en lo que cambia: cómo se llega al conflicto y cómo se sincroniza después con GitHub.
 
 ### ¿Por qué se rechaza mi `git push`?
 
@@ -555,7 +555,7 @@ A — B — C' ← main, origin/main
 
 ## El archivo `.gitignore` en repositorios remotos
 
-El archivo `.gitignore` (explicado en [Introducción a Git](3_1_introduccion.md#el-archivo-gitignore)) cobra especial importancia cuando trabajamos con un remoto: todo lo que se sube con `git push` queda en el servidor y, aunque se borre después, **permanece en el historial**. Por eso conviene crearlo **antes del primer `push`**.
+El archivo `.gitignore` (explicado en [Introducción a Git](03_01_introduccion.md#el-archivo-gitignore)) cobra especial importancia cuando trabajamos con un remoto: todo lo que se sube con `git push` queda en el servidor y, aunque se borre después, **permanece en el historial**. Por eso conviene crearlo **antes del primer `push`**.
 
 - Al crear el repositorio en GitHub puedes elegir una plantilla de `.gitignore` por lenguaje (también disponibles en [github.com/github/gitignore](https://github.com/github/gitignore)).
 - Si un fichero ya está versionado, añadirlo a `.gitignore` no basta: hay que ejecutar `git rm --cached nombre-del-archivo.ext`.

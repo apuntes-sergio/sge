@@ -91,7 +91,7 @@ Si probamos esta versión en Odoo 20, aparecen **dos problemas**:
 2. **Si cambias el sprint de una tarea**, el código **no se actualiza** en el formulario hasta que guardas. Odoo no sabe que el código depende del sprint.
 
 <figure markdown="span" align="center">
-  ![Image title](./imgs/ejemploT/15_CodigoNewId.png){ width="75%" }
+  ![Image title](./imgs/ejemploT/14_CodigoNewId.png){ width="75%" }
   <figcaption>Ejemplo de formulario de una tarea nueva (sin guardar) en el que el campo Código muestra "TSK_NewId_0x..."</figcaption>
 </figure>
 
@@ -277,7 +277,7 @@ Al crear o editar un sprint:
 Comprueba en **Ajustes → Técnico → Estructura de la base de datos → Campos** que ahora el campo `end_date` del modelo `tasks_sergio.sprint` tiene la casilla **Almacenado** marcada.
 
 <figure markdown="span" align="center">
-  ![Image title](./imgs/ejemploT/14_EjemploCampoCalculado.png){ width="75%" }
+  ![Image title](./imgs/ejemploT/15_EjemploCampoCalculado.png){ width="75%" }
   <figcaption>Ejemplo de funcionamiento de campo calculado con almacenamiento</figcaption>
 </figure>
 

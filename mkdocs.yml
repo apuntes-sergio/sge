@@ -76,53 +76,53 @@ nav:
     - index.md
 
   - 1 ERP:
-    - 1_1_IntroduccionERP.md
-    - 1_2_Sistemas_Informacion.md
-    - 1_3_Sistemas_Clave.md
-    - 1_4_ERP_CRM.md
-    - 1_5_ERP_actuales.md
-    - 1_6_ERP_Libres_Privativos.md
-    - 1_7_CRM_Actuales.md
-    - 1_8_Modelos_Servicio.md
-    - 1_9_Terminología.md
+    - 01_01_IntroduccionERP.md
+    - 01_02_Sistemas_Informacion.md
+    - 01_03_Sistemas_Clave.md
+    - 01_04_ERP_CRM.md
+    - 01_05_ERP_actuales.md
+    - 01_06_ERP_Libres_Privativos.md
+    - 01_07_CRM_Actuales.md
+    - 01_08_Modelos_Servicio.md
+    - 01_09_Terminología.md
   
   - 2 Python:
-    - 2_1_IntroduccionPython.md
+    - 02_01_IntroduccionPython.md
   #  - 2_2_PrimerosPasosPython.md
-    - 2_2_ControlFlujo.md
-    - 2_3_EstructurasDatos.md
-    - 2_4_FuncionesExcepciones.md
-    - 2_5_ModulosPaquetes.md
-    - 2_6_ProgramacionOrientadaObjetos.md
+    - 02_02_ControlFlujo.md
+    - 02_03_EstructurasDatos.md
+    - 02_04_FuncionesExcepciones.md
+    - 02_05_ModulosPaquetes.md
+    - 02_06_ProgramacionOrientadaObjetos.md
 
   - 3 Git:  
-    - 3_1_introduccion.md
-    - 3_2_ramas.md
-    - 3_3_remotos.md    
+    - 03_01_introduccion.md
+    - 03_02_ramas.md
+    - 03_03_remotos.md    
 
   - 4 Docker:
-    - 4_1_introduccion.md
-    - 4_2_docker_basico.md
-    - 4_3_imagenes_docker.md
-    - 4_4_redes_volumenes_docker.md
-    - 4_5_docker_compose.md
+    - 04_01_introduccion.md
+    - 04_02_docker_basico.md
+    - 04_03_imagenes_docker.md
+    - 04_04_redes_volumenes_docker.md
+    - 04_05_docker_compose.md
 
   - 5 Introducción a Odoo: 
-    - 5_1_introduccion_odoo.md
-    - 5_2_instalacion_odoo.md
-    - 5_3_arquitectura_odoo.md
-    - 5_4_primer_modulo.md
+    - 05_01_introduccion_odoo.md
+    - 05_02_instalacion_odoo.md
+    - 05_03_arquitectura_odoo.md
+    - 05_04_primer_modulo.md
   - 6 Desarrollo módulos paso a paso:
-    - 6_1_creacion_modelo_basico.md
-    - 6_2_campos_basico_relacionales.md
-    - 6_3_campos_computados.md
-    - 6_4_validaciones_valores_defecto.md
-    - 6_5_campos_computados_relacionales.md
-    - 6_6_herencia_modelos_vistas.md
-    - 6_7_mejorando_vistas.md
-    - 6_8_botones_estados.md
-    - 6_9_asistentes_wizards.md
-    - 6_10_grupos_seguridad.md
+    - 06_01_creacion_modelo_basico.md
+    - 06_02_campos_basico_relacionales.md
+    - 06_03_campos_computados.md
+    - 06_04_validaciones_valores_defecto.md
+    - 06_05_campos_computados_relacionales.md
+    - 06_06_herencia_modelos_vistas.md
+    - 06_07_mejorando_vistas.md
+    - 06_08_botones_estados.md
+    - 06_09_asistentes_wizards.md
+    - 06_10_grupos_seguridad.md
   - Referencia Odoo 20:
     - r1_campos_modelos.md
     - r2_vistas_widgets.md
