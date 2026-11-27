@@ -116,12 +116,13 @@ nav:
     - 6_1_creacion_modelo_basico.md
     - 6_2_campos_basico_relacionales.md
     - 6_3_campos_computados.md
-    - 6_4_excepciones_logs.md
+    - 6_4_validaciones_valores_defecto.md
     - 6_5_campos_computados_relacionales.md
-    - 6_6_campos_valores_defecto.md
-    - 6_7_herencias_modelos_vistas.md
-    - 6_8_mejorando_vistas.md
-    - 6_9_datos_demo.md
+    - 6_6_herencia_modelos_vistas.md
+    - 6_7_mejorando_vistas.md
+    - 6_8_botones_estados.md
+    - 6_9_asistentes_wizards.md
+    - 6_10_grupos_seguridad.md
   - Referencia Odoo 20:
     - r1_campos_modelos.md
     - r2_vistas_widgets.md
