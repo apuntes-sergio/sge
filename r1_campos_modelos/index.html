@@ -1,0 +1,2588 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Chuleta de consulta rápida de modelos y campos en Odoo 20">
+      
+      
+        <meta name="author" content="Sergio Rey Martínez">
+      
+      
+        <link rel="canonical" href="https://sergio-apuntes.github.io/sge/r1_campos_modelos/">
+      
+      
+        <link rel="prev" href="../06_10_grupos_seguridad/">
+      
+      
+        <link rel="next" href="../r2_vistas_widgets/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.42">
+    
+    
+      
+        <title>R1. Campos y modelos - Apuntes Sistemas de Gestión Empresarial</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CDejaVu+Sans+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"DejaVu Sans Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#r1-campos-y-modelos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Apuntes Sistemas de Gestión Empresarial" class="md-header__button md-logo" aria-label="Apuntes Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Apuntes Sistemas de Gestión Empresarial
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              R1. Campos y modelos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange" aria-label="Cambiar a modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange" aria-label="Cambiar a modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Apuntes Sistemas de Gestión Empresarial" class="md-nav__button md-logo" aria-label="Apuntes Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    Apuntes Sistemas de Gestión Empresarial
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1">
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href=".." class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Presentación
+  </span>
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            Presentación
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1 ERP
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            1 ERP
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_01_IntroduccionERP/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1. Introducción a la Gestión Empresarial
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_02_Sistemas_Informacion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2. Informática en la Gestión Empresarial
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_03_Sistemas_Clave/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.3. Sistemas Clave en la Empresa
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_04_ERP_CRM/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.4. ERP-CRM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_05_ERP_actuales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.5. Historia y características de los ERP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_06_ERP_Libres_Privativos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.6. Elección de ERP. Aspectos a tener en cuenta.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_07_CRM_Actuales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.7. CRM Actual
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_08_Modelos_Servicio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.8. Modelos de Servicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_09_Terminolog%C3%ADa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.8. Terminología ERP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2 Python
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            2 Python
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_01_IntroduccionPython/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Python
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_02_ControlFlujo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Estructuras condicionales y control de flujo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_03_EstructurasDatos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Estructuras de datos o colecciones en Python
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_04_FuncionesExcepciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Funciones y manejo de excepciones
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_05_ModulosPaquetes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gestión de módulos, paquetes y entornos virtuales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_06_ProgramacionOrientadaObjetos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programación Orientada a Objetos (POO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3 Git
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            3 Git
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_01_introduccion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Git
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_02_ramas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ramas en Git
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_03_remotos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Repositorios remotos. Github.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4 Docker
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            4 Docker
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_01_introduccion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_02_docker_basico/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Docker básico
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_03_imagenes_docker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Imágenes Docker
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_04_redes_volumenes_docker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Redes y Volúmenes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_05_docker_compose/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Orquestación de contenedores con Docker Compose
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    5 Introducción a Odoo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            5 Introducción a Odoo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_01_introduccion_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Odoo.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_02_instalacion_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Instalación de Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_03_arquitectura_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Arquitectura de Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_04_primer_modulo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Primer Módulo en Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    6 Desarrollo módulos paso a paso
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            6 Desarrollo módulos paso a paso
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_01_creacion_modelo_basico/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Creación de un modelo básico, vistas, menús y acciones
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_02_campos_basico_relacionales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos básicos y relacionales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_03_campos_computados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos computados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_04_validaciones_valores_defecto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validaciones y valores por defecto
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_05_campos_computados_relacionales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos computados relacionales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_06_herencia_modelos_vistas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Herencia de modelos y vistas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_07_mejorando_vistas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mejorando las vistas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_08_botones_estados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Botones y Estados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_09_asistentes_wizards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asistentes (Wizards)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_10_grupos_seguridad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grupos y Seguridad
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Referencia Odoo 20
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Referencia Odoo 20
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    R1. Campos y modelos
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    R1. Campos y modelos
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tipos-de-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tipos de modelo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atributos-del-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Atributos del modelo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-automaticos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos automáticos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos básicos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parametros-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parámetros comunes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-relacionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos relacionales
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos relacionales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#many2one-y-ondelete" class="md-nav__link">
+    <span class="md-ellipsis">
+      Many2one y ondelete
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      One2many
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#many2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Many2many
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#campos-related" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos related
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escribir-en-relaciones-x2many-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      Escribir en relaciones X2many: Command
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-computados" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos computados
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#valores-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Valores por defecto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restricciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restricciones
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restricciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#en-python-apiconstrains" class="md-nav__link">
+    <span class="md-ellipsis">
+      En Python: @api.constrains
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#en-la-base-de-datos-modelsconstraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      En la base de datos: models.Constraint
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metodos-que-se-sobrescriben-a-menudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Métodos que se sobrescriben a menudo
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r2_vistas_widgets/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R2. Vistas y widgets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r3_dominios_contexto_orm/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R3. Dominios, contexto y ORM rápido
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r4_odoo20_vs_anteriores/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R4. Odoo 20 frente a versiones anteriores
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tipos-de-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tipos de modelo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atributos-del-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Atributos del modelo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-automaticos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos automáticos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos básicos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parametros-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parámetros comunes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-relacionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos relacionales
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos relacionales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#many2one-y-ondelete" class="md-nav__link">
+    <span class="md-ellipsis">
+      Many2one y ondelete
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      One2many
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#many2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Many2many
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#campos-related" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos related
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escribir-en-relaciones-x2many-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      Escribir en relaciones X2many: Command
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-computados" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos computados
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#valores-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Valores por defecto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restricciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restricciones
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restricciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#en-python-apiconstrains" class="md-nav__link">
+    <span class="md-ellipsis">
+      En Python: @api.constrains
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#en-la-base-de-datos-modelsconstraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      En la base de datos: models.Constraint
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metodos-que-se-sobrescriben-a-menudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Métodos que se sobrescriben a menudo
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="r1-campos-y-modelos">R1. Campos y modelos</h1>
+<p>Página de <strong>consulta rápida</strong>. No hay que estudiarla: vuelve aquí cuando el tutorial te mande o cuando necesites recordar un parámetro. Todo el código está probado en Odoo 20.</p>
+<div class="admonition note">
+<p class="admonition-title">Documentación oficial</p>
+<p>Referencia completa: <a href="https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html">ORM API de Odoo 20</a>.</p>
+</div>
+<h2 id="tipos-de-modelo">Tipos de modelo</h2>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Guarda en BD</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models.Model</code></td>
+<td>Sí, permanente</td>
+<td>Datos de negocio (tareas, platos, pedidos)</td>
+</tr>
+<tr>
+<td><code>models.TransientModel</code></td>
+<td>Sí, pero se borra periódicamente</td>
+<td>Asistentes (<em>wizards</em>)</td>
+</tr>
+<tr>
+<td><code>models.AbstractModel</code></td>
+<td>No tiene tabla</td>
+<td>Comportamiento reutilizable que heredan otros modelos (por ejemplo <code>mail.thread</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="atributos-del-modelo">Atributos del modelo</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Product</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'ref_demo.product'</span>          <span class="c1"># Nombre técnico (tabla ref_demo_product)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Producto'</span>           <span class="c1"># Obligatorio en la práctica: sin él, aviso en el log</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">_order</span> <span class="o">=</span> <span class="s1">'date_release desc, name'</span>  <span class="c1"># Orden por defecto en listas y búsquedas</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">_rec_name</span> <span class="o">=</span> <span class="s1">'name'</span>                  <span class="c1"># Campo que se muestra en los Many2one (por defecto 'name')</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">_inherit</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'mail.thread'</span><span class="p">]</span>          <span class="c1"># Herencia (aquí: añade el chatter)</span>
+</span></code></pre></div>
+<h2 id="campos-automaticos">Campos automáticos</h2>
+<p>Odoo los crea en todos los modelos, no hace falta declararlos:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Identificador numérico</td>
+</tr>
+<tr>
+<td><code>create_date</code> / <code>create_uid</code></td>
+<td>Cuándo y quién creó el registro</td>
+</tr>
+<tr>
+<td><code>write_date</code> / <code>write_uid</code></td>
+<td>Cuándo y quién lo modificó por última vez</td>
+</tr>
+<tr>
+<td><code>display_name</code></td>
+<td>Texto con el que se muestra el registro (calculado a partir de <code>_rec_name</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Campos con <strong>nombre especial</strong>: si los declaras, Odoo les da un comportamiento extra.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Se usa por defecto como <code>_rec_name</code></td>
+</tr>
+<tr>
+<td><code>active</code> (Boolean)</td>
+<td>Si es <code>False</code>, el registro queda <strong>archivado</strong> y desaparece de las búsquedas</td>
+</tr>
+<tr>
+<td><code>sequence</code> (Integer)</td>
+<td>Permite ordenar arrastrando con el widget <code>handle</code></td>
+</tr>
+<tr>
+<td><code>state</code> (Selection)</td>
+<td>Convención para el estado; se combina con el widget <code>statusbar</code></td>
+</tr>
+<tr>
+<td><code>company_id</code></td>
+<td>Multiempresa</td>
+</tr>
+</tbody>
+</table>
+<h2 id="campos-basicos">Campos básicos</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ejemplo</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Char</code></td>
+<td><code>fields.Char(string='Nombre', size=100)</code></td>
+<td>Texto de una línea</td>
+</tr>
+<tr>
+<td><code>Text</code></td>
+<td><code>fields.Text(string='Descripción')</code></td>
+<td>Texto multilínea, sin formato</td>
+</tr>
+<tr>
+<td><code>Html</code></td>
+<td><code>fields.Html(string='Notas')</code></td>
+<td>Texto con formato (editor)</td>
+</tr>
+<tr>
+<td><code>Integer</code></td>
+<td><code>fields.Integer(string='Cantidad', default=1)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Float</code></td>
+<td><code>fields.Float(string='Precio', digits=(10, 2))</code></td>
+<td><code>digits=(total, decimales)</code></td>
+</tr>
+<tr>
+<td><code>Monetary</code></td>
+<td><code>fields.Monetary(currency_field='currency_id')</code></td>
+<td>Necesita un Many2one a <code>res.currency</code></td>
+</tr>
+<tr>
+<td><code>Boolean</code></td>
+<td><code>fields.Boolean(string='Destacado')</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Date</code></td>
+<td><code>fields.Date(string='Fecha de alta')</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Datetime</code></td>
+<td><code>fields.Datetime(string='Última revisión')</code></td>
+<td>Se guarda en UTC</td>
+</tr>
+<tr>
+<td><code>Selection</code></td>
+<td>ver abajo</td>
+<td>Lista cerrada de opciones</td>
+</tr>
+<tr>
+<td><code>Binary</code></td>
+<td><code>fields.Binary(attachment=True)</code></td>
+<td>Fichero; añade un <code>Char</code> para guardar el nombre</td>
+</tr>
+<tr>
+<td><code>Image</code></td>
+<td><code>fields.Image(max_width=256, max_height=256)</code></td>
+<td>Redimensiona automáticamente</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">state</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Selection</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="p">[(</span><span class="s1">'draft'</span><span class="p">,</span> <span class="s1">'Borrador'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'confirmed'</span><span class="p">,</span> <span class="s1">'Confirmado'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'done'</span><span class="p">,</span> <span class="s1">'Hecho'</span><span class="p">)],</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">string</span><span class="o">=</span><span class="s1">'Estado'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">'draft'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>En una <code>Selection</code> se guarda la <strong>clave</strong> (<code>'draft'</code>) y se muestra la <strong>etiqueta</strong> (<code>'Borrador'</code>).</p>
+<h2 id="parametros-comunes">Parámetros comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td>Etiqueta visible. <strong>Ponla siempre</strong>: si no, Odoo genera una en inglés a partir del nombre (<code>price_with_tax</code> → «Price With Tax»)</td>
+</tr>
+<tr>
+<td><code>required=True</code></td>
+<td>Obligatorio (también <code>NOT NULL</code> en la BD)</td>
+</tr>
+<tr>
+<td><code>readonly=True</code></td>
+<td>Solo lectura en la interfaz</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>Valor inicial (ver <a href="#valores-por-defecto">Valores por defecto</a>)</td>
+</tr>
+<tr>
+<td><code>help</code></td>
+<td>Texto de ayuda al pasar el ratón</td>
+</tr>
+<tr>
+<td><code>index=True</code></td>
+<td>Crea un índice en la BD (búsquedas más rápidas)</td>
+</tr>
+<tr>
+<td><code>copy=False</code></td>
+<td>No se copia al <strong>duplicar</strong> el registro</td>
+</tr>
+<tr>
+<td><code>groups='base.group_system'</code></td>
+<td>Solo visible para ese grupo</td>
+</tr>
+<tr>
+<td><code>tracking=True</code></td>
+<td>Registra los cambios en el chatter (requiere <code>_inherit = ['mail.thread']</code>)</td>
+</tr>
+<tr>
+<td><code>aggregator='sum'</code></td>
+<td>Cómo se agrega al agrupar: <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>, <code>count</code>...</td>
+</tr>
+<tr>
+<td><code>translate=True</code></td>
+<td>Texto traducible (Char, Text, Html)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="campos-relacionales">Campos relacionales</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Relación</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Many2one</code></td>
+<td>Muchos de este → uno de otro</td>
+<td><code>category_id = fields.Many2one('ref_demo.category')</code></td>
+</tr>
+<tr>
+<td><code>One2many</code></td>
+<td>Inversa de un Many2one</td>
+<td><code>product_ids = fields.One2many('ref_demo.product', 'category_id')</code></td>
+</tr>
+<tr>
+<td><code>Many2many</code></td>
+<td>Muchos ↔ muchos</td>
+<td><code>tag_ids = fields.Many2many('ref_demo.tag')</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Convención de nombres</p>
+<p>Many2one terminado en <code>_id</code>; One2many y Many2many terminados en <code>_ids</code>.</p>
+</div>
+<h3 id="many2one-y-ondelete">Many2one y <code>ondelete</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">category_id</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2one</span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="s1">'ref_demo.category'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="s1">'Categoría'</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">ondelete</span><span class="o">=</span><span class="s1">'restrict'</span><span class="p">,</span>   <span class="c1"># Qué pasa al borrar la categoría</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th><code>ondelete</code></th>
+<th>Al borrar el registro relacionado...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set null</code></td>
+<td>El campo se queda vacío. <strong>Es el valor por defecto</strong></td>
+</tr>
+<tr>
+<td><code>restrict</code></td>
+<td>Se impide el borrado (es el valor por defecto si el campo es <code>required=True</code>)</td>
+</tr>
+<tr>
+<td><code>cascade</code></td>
+<td>Se borran también los registros que apuntan a él</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Combinación prohibida</p>
+<p><code>required=True</code> con <code>ondelete='set null'</code> da error al instalar: un campo obligatorio no puede quedarse vacío.</p>
+</div>
+<h3 id="one2many">One2many</h3>
+<p>Necesita que exista el Many2one en el otro modelo. El segundo parámetro es el <strong>nombre de ese Many2one</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># En ref_demo.category</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">product_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">One2many</span><span class="p">(</span><span class="s1">'ref_demo.product'</span><span class="p">,</span> <span class="s1">'category_id'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="s1">'Productos'</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="many2many">Many2many</h3>
+<p>Forma corta (Odoo crea la tabla intermedia):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">tag_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2many</span><span class="p">(</span><span class="s1">'ref_demo.tag'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="s1">'Etiquetas'</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Forma explícita, <strong>obligatoria</strong> cuando un modelo se relaciona consigo mismo o hay dos Many2many entre los mismos modelos:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">related_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2many</span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s1">'ref_demo.product'</span><span class="p">,</span>               <span class="c1"># Modelo destino</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s1">'ref_demo_product_related_rel'</span><span class="p">,</span>   <span class="c1"># Tabla intermedia</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="s1">'product_id'</span><span class="p">,</span>                     <span class="c1"># Columna que apunta a este modelo</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="s1">'related_id'</span><span class="p">,</span>                     <span class="c1"># Columna que apunta al otro</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">string</span><span class="o">=</span><span class="s1">'Relacionados'</span><span class="p">,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="campos-related">Campos <code>related</code></h3>
+<p>Muestran un campo de un registro relacionado. No se guardan en la BD (salvo <code>store=True</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">category_name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span><span class="n">related</span><span class="o">=</span><span class="s1">'category_id.name'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="s1">'Nombre categoría'</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="escribir-en-relaciones-x2many-command">Escribir en relaciones X2many: <code>Command</code></h3>
+<p>Para modificar un One2many o Many2many desde Python o en datos XML:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Command</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">record</span><span class="o">.</span><span class="n">write</span><span class="p">({</span><span class="s1">'tag_ids'</span><span class="p">:</span> <span class="p">[</span><span class="n">Command</span><span class="o">.</span><span class="n">set</span><span class="p">([</span><span class="n">tag1</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">tag2</span><span class="o">.</span><span class="n">id</span><span class="p">])]})</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efecto</th>
+<th>Tupla antigua equivalente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Command.create({...})</code></td>
+<td>Crea un registro nuevo y lo vincula</td>
+<td><code>(0, 0, {...})</code></td>
+</tr>
+<tr>
+<td><code>Command.update(id, {...})</code></td>
+<td>Modifica un registro vinculado</td>
+<td><code>(1, id, {...})</code></td>
+</tr>
+<tr>
+<td><code>Command.delete(id)</code></td>
+<td>Borra el registro de la BD</td>
+<td><code>(2, id, 0)</code></td>
+</tr>
+<tr>
+<td><code>Command.unlink(id)</code></td>
+<td>Lo desvincula (no lo borra)</td>
+<td><code>(3, id, 0)</code></td>
+</tr>
+<tr>
+<td><code>Command.link(id)</code></td>
+<td>Vincula un registro existente</td>
+<td><code>(4, id, 0)</code></td>
+</tr>
+<tr>
+<td><code>Command.clear()</code></td>
+<td>Desvincula todos</td>
+<td><code>(5, 0, 0)</code></td>
+</tr>
+<tr>
+<td><code>Command.set([ids])</code></td>
+<td>Sustituye todos por esa lista</td>
+<td><code>(6, 0, [ids])</code></td>
+</tr>
+</tbody>
+</table>
+<p>Las tuplas siguen funcionando en Odoo 20 y las verás en mucho código, pero <code>Command</code> se lee mejor.</p>
+<h2 id="campos-computados">Campos computados</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">total</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Float</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="s1">'_compute_total'</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nd">@api</span><span class="o">.</span><span class="n">depends</span><span class="p">(</span><span class="s1">'quantity'</span><span class="p">,</span> <span class="s1">'price'</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">_compute_total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>                      <span class="c1"># Siempre recorrer self</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="n">record</span><span class="o">.</span><span class="n">total</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">quantity</span> <span class="o">*</span> <span class="n">record</span><span class="o">.</span><span class="n">price</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compute='_metodo'</code></td>
+<td>Método que calcula el valor. <strong>Debe asignar valor a todos los registros</strong></td>
+</tr>
+<tr>
+<td><code>store=True</code></td>
+<td>Se guarda en la BD: se puede buscar, agrupar y ordenar. Se recalcula solo cuando cambian los campos de <code>@api.depends</code></td>
+</tr>
+<tr>
+<td><code>inverse='_metodo'</code></td>
+<td>Permite <strong>editar</strong> el campo computado; el método actualiza los campos de origen</td>
+</tr>
+<tr>
+<td><code>search='_metodo'</code></td>
+<td>Permite <strong>buscar</strong> por un campo computado no almacenado</td>
+</tr>
+</tbody>
+</table>
+<p><code>@api.depends</code> admite campos de relaciones: <code>@api.depends('tag_ids')</code>, <code>@api.depends('category_id.name')</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Computado almacenado que depende de la fecha de hoy</p>
+<p>Si un campo <code>store=True</code> usa <code>fields.Date.today()</code>, <strong>no</strong> se recalcula al cambiar de día (solo cuando cambian sus dependencias). Para eso, déjalo sin almacenar y añade un método <code>search</code> si necesitas filtrar por él.</p>
+</div>
+<p>Ejemplo de <code>inverse</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">price_with_tax</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Float</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="s1">'_compute_price_with_tax'</span><span class="p">,</span> <span class="n">inverse</span><span class="o">=</span><span class="s1">'_inverse_price_with_tax'</span><span class="p">)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nd">@api</span><span class="o">.</span><span class="n">depends</span><span class="p">(</span><span class="s1">'price'</span><span class="p">)</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">_compute_price_with_tax</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="n">record</span><span class="o">.</span><span class="n">price_with_tax</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">price</span> <span class="o">*</span> <span class="mf">1.21</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">_inverse_price_with_tax</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="n">record</span><span class="o">.</span><span class="n">price</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">price_with_tax</span> <span class="o">/</span> <span class="mf">1.21</span>
+</span></code></pre></div>
+<details class="example">
+<summary>Ampliación: método <code>search</code> para un computado no almacenado</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">is_expired</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Boolean</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="s1">'_compute_is_expired'</span><span class="p">,</span> <span class="n">search</span><span class="o">=</span><span class="s1">'_search_is_expired'</span><span class="p">)</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nd">@api</span><span class="o">.</span><span class="n">depends</span><span class="p">(</span><span class="s1">'date_expiry'</span><span class="p">)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">_compute_is_expired</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">today</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Date</span><span class="o">.</span><span class="n">context_today</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="n">record</span><span class="o">.</span><span class="n">is_expired</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">date_expiry</span><span class="p">)</span> <span class="ow">and</span> <span class="n">record</span><span class="o">.</span><span class="n">date_expiry</span> <span class="o">&lt;</span> <span class="n">today</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">_search_is_expired</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operator</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">today</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Date</span><span class="o">.</span><span class="n">context_today</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="k">if</span> <span class="n">operator</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'in'</span><span class="p">,</span> <span class="s1">'not in'</span><span class="p">):</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>        <span class="k">return</span> <span class="bp">NotImplemented</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="k">if</span> <span class="p">(</span><span class="n">operator</span> <span class="o">==</span> <span class="s1">'in'</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="kc">True</span> <span class="ow">in</span> <span class="n">value</span><span class="p">):</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="k">return</span> <span class="p">[(</span><span class="s1">'date_expiry'</span><span class="p">,</span> <span class="s1">'&lt;'</span><span class="p">,</span> <span class="n">today</span><span class="p">)]</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>    <span class="k">return</span> <span class="p">[</span><span class="s1">'|'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'date_expiry'</span><span class="p">,</span> <span class="s1">'='</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="p">(</span><span class="s1">'date_expiry'</span><span class="p">,</span> <span class="s1">'&gt;='</span><span class="p">,</span> <span class="n">today</span><span class="p">)]</span>
+</span></code></pre></div>
+<p>En Odoo 20 el método recibe las búsquedas ya normalizadas: <code>('is_expired', '=', True)</code> llega como <code>operator='in'</code> y <code>value={True}</code>.</p>
+</details>
+<h2 id="valores-por-defecto">Valores por defecto</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">quantity</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Integer</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>                                     <span class="c1"># Valor fijo</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">date_release</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Date</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">fields</span><span class="o">.</span><span class="n">Date</span><span class="o">.</span><span class="n">context_today</span><span class="p">)</span>            <span class="c1"># Función sin paréntesis</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">last_check</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">user_id</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2one</span><span class="p">(</span><span class="s1">'res.users'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="k">lambda</span> <span class="bp">self</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">date_expiry</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Date</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="k">lambda</span> <span class="bp">self</span><span class="p">:</span> <span class="n">fields</span><span class="o">.</span><span class="n">Date</span><span class="o">.</span><span class="n">context_today</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">))</span>
+</span></code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Sin paréntesis</p>
+<p><code>default=fields.Date.today()</code> (con paréntesis) se evalúa <strong>una sola vez</strong>, al arrancar Odoo: todos los registros tendrían la fecha del día en que se arrancó el servidor. Pasa la función (<code>fields.Date.context_today</code>) o usa <code>lambda</code>.</p>
+</div>
+<p>También se pueden dar valores por defecto desde el <strong>contexto</strong> de una acción (<code>default_quantity</code>): ver <a href="../r3_dominios_contexto_orm/#contexto">R3</a>.</p>
+<h2 id="restricciones">Restricciones</h2>
+<h3 id="en-python-apiconstrains">En Python: <code>@api.constrains</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nd">@api</span><span class="o">.</span><span class="n">constrains</span><span class="p">(</span><span class="s1">'date_release'</span><span class="p">,</span> <span class="s1">'date_expiry'</span><span class="p">)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">_check_dates</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>        <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">date_release</span> <span class="ow">and</span> <span class="n">record</span><span class="o">.</span><span class="n">date_expiry</span> <span class="ow">and</span> <span class="n">record</span><span class="o">.</span><span class="n">date_expiry</span> <span class="o">&lt;</span> <span class="n">record</span><span class="o">.</span><span class="n">date_release</span><span class="p">:</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s1">'La caducidad no puede ser anterior al alta.'</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Se comprueba al crear o modificar alguno de los campos indicados. Solo admite campos del propio modelo (no <code>category_id.name</code>).</p>
+<h3 id="en-la-base-de-datos-modelsconstraint">En la base de datos: <code>models.Constraint</code></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Tag</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'ref_demo.tag'</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="o">...</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">_name_unique</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">Constraint</span><span class="p">(</span><span class="s1">'UNIQUE(name)'</span><span class="p">,</span> <span class="s1">'Ya existe una etiqueta con ese nombre.'</span><span class="p">)</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">_color_positive</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">Constraint</span><span class="p">(</span><span class="s1">'CHECK(color &gt;= 0)'</span><span class="p">,</span> <span class="s1">'El color no puede ser negativo.'</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>@api.constrains</code></th>
+<th><code>models.Constraint</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dónde se comprueba</td>
+<td>Python</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>Lógica</td>
+<td>Cualquiera</td>
+<td><code>UNIQUE</code>, <code>CHECK</code></td>
+</tr>
+<tr>
+<td>Ideal para</td>
+<td>Reglas de negocio</td>
+<td>Unicidad y límites simples</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title"><code>_sql_constraints</code> ya no funciona</p>
+<p>En Odoo 20 la forma antigua <code>_sql_constraints = [...]</code> <strong>se ignora</strong>: solo aparece un aviso en el log y la restricción no se crea. Ver <a href="../r4_odoo20_vs_anteriores/">R4</a>.</p>
+</div>
+<h2 id="metodos-que-se-sobrescriben-a-menudo">Métodos que se sobrescriben a menudo</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nd">@api</span><span class="o">.</span><span class="n">model_create_multi</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vals_list</span><span class="p">):</span>                 <span class="c1"># Recibe una LISTA de diccionarios</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="k">for</span> <span class="n">vals</span> <span class="ow">in</span> <span class="n">vals_list</span><span class="p">:</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">vals</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'code'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">vals</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'name'</span><span class="p">):</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>            <span class="n">vals</span><span class="p">[</span><span class="s1">'code'</span><span class="p">]</span> <span class="o">=</span> <span class="n">vals</span><span class="p">[</span><span class="s1">'name'</span><span class="p">][:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">vals_list</span><span class="p">)</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vals</span><span class="p">):</span>                       <span class="c1"># Un diccionario, se aplica a todo self</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    <span class="k">if</span> <span class="s1">'price'</span> <span class="ow">in</span> <span class="n">vals</span><span class="p">:</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>        <span class="n">vals</span><span class="p">[</span><span class="s1">'last_check'</span><span class="p">]</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>    <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="nd">@api</span><span class="o">.</span><span class="n">ondelete</span><span class="p">(</span><span class="n">at_uninstall</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>            <span class="c1"># Validar antes de borrar</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="k">def</span><span class="w"> </span><span class="nf">_unlink_except_done</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="s1">'done'</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s1">'No se puede borrar un producto hecho.'</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Siempre <code>super()</code></p>
+<p>Llama siempre a <code>super()</code> y devuelve su resultado. Para impedir borrados, Odoo recomienda <code>@api.ondelete</code> en lugar de sobrescribir <code>unlink()</code>.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie">
+        
+          
+          <a href="../06_10_grupos_seguridad/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Grupos y Seguridad">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Grupos y Seguridad
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../r2_vistas_widgets/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: R2. Vistas y widgets">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                R2. Vistas y widgets
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sergio Rey Martínez - DAM - SGE - 2025/26
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.indexes", "navigation.footer", "navigation.instant", "navigation.instant.progress", "toc.follow", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

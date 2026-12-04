@@ -1,0 +1,2928 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Excepciones, restricciones (@api.constrains y models.Constraint), valores por defecto y mensajes de log en Odoo 20">
+      
+      
+        <meta name="author" content="Sergio Rey Martínez">
+      
+      
+        <link rel="canonical" href="https://sergio-apuntes.github.io/sge/06_04_validaciones_valores_defecto/">
+      
+      
+        <link rel="prev" href="../06_03_campos_computados/">
+      
+      
+        <link rel="next" href="../06_05_campos_computados_relacionales/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.42">
+    
+    
+      
+        <title>Validaciones y valores por defecto - Apuntes Sistemas de Gestión Empresarial</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CDejaVu+Sans+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"DejaVu Sans Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#validaciones-y-valores-por-defecto" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Apuntes Sistemas de Gestión Empresarial" class="md-header__button md-logo" aria-label="Apuntes Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Apuntes Sistemas de Gestión Empresarial
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Validaciones y valores por defecto
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange" aria-label="Cambiar a modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange" aria-label="Cambiar a modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Apuntes Sistemas de Gestión Empresarial" class="md-nav__button md-logo" aria-label="Apuntes Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    Apuntes Sistemas de Gestión Empresarial
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1">
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href=".." class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Presentación
+  </span>
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            Presentación
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1 ERP
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            1 ERP
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_01_IntroduccionERP/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1. Introducción a la Gestión Empresarial
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_02_Sistemas_Informacion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2. Informática en la Gestión Empresarial
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_03_Sistemas_Clave/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.3. Sistemas Clave en la Empresa
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_04_ERP_CRM/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.4. ERP-CRM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_05_ERP_actuales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.5. Historia y características de los ERP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_06_ERP_Libres_Privativos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.6. Elección de ERP. Aspectos a tener en cuenta.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_07_CRM_Actuales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.7. CRM Actual
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_08_Modelos_Servicio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.8. Modelos de Servicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_09_Terminolog%C3%ADa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.8. Terminología ERP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2 Python
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            2 Python
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_01_IntroduccionPython/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Python
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_02_ControlFlujo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Estructuras condicionales y control de flujo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_03_EstructurasDatos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Estructuras de datos o colecciones en Python
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_04_FuncionesExcepciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Funciones y manejo de excepciones
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_05_ModulosPaquetes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gestión de módulos, paquetes y entornos virtuales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_06_ProgramacionOrientadaObjetos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programación Orientada a Objetos (POO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3 Git
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            3 Git
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_01_introduccion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Git
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_02_ramas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ramas en Git
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_03_remotos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Repositorios remotos. Github.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4 Docker
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            4 Docker
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_01_introduccion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_02_docker_basico/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Docker básico
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_03_imagenes_docker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Imágenes Docker
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_04_redes_volumenes_docker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Redes y Volúmenes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_05_docker_compose/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Orquestación de contenedores con Docker Compose
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    5 Introducción a Odoo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            5 Introducción a Odoo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_01_introduccion_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Odoo.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_02_instalacion_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Instalación de Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_03_arquitectura_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Arquitectura de Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_04_primer_modulo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Primer Módulo en Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    6 Desarrollo módulos paso a paso
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            6 Desarrollo módulos paso a paso
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_01_creacion_modelo_basico/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Creación de un modelo básico, vistas, menús y acciones
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_02_campos_basico_relacionales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos básicos y relacionales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_03_campos_computados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos computados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Validaciones y valores por defecto
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Validaciones y valores por defecto
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#excepciones-en-odoo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Excepciones en Odoo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validaciones-con-apiconstrains" class="md-nav__link">
+    <span class="md-ellipsis">
+      Validaciones con @api.constrains
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validaciones con @api.constrains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-1-fechas-de-la-tarea" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejemplo 1: Fechas de la Tarea
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-2-duracion-del-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejemplo 2: Duración del Sprint
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificación
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restricciones-en-la-base-de-datos-modelsconstraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restricciones en la Base de Datos: models.Constraint
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#valores-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Valores por Defecto
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Valores por Defecto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-un-valor-fijo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Un Valor Fijo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-una-funcion-sin-parentesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Una Función (sin Paréntesis)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-una-funcion-lambda" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Una Función lambda
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-una-funcion-con-busqueda" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Una Función con Búsqueda
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificación
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mensajes-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mensajes de Log
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mensajes de Log">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configurar-el-logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurar el Logger
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#niveles-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      Niveles de Log
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usar-el-logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      Usar el Logger
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ver-los-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ver los Logs
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-turno-gestor-de-cocina" class="md-nav__link">
+    <span class="md-ellipsis">
+      🧩 Tu Turno: Gestor de Cocina
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Tu Turno: Gestor de Cocina">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivos-y-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objetivos y Contexto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pasos-a-realizar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pasos a Realizar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificaciones-y-resultado-esperado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificaciones y Resultado Esperado
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enlaces-de-interes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enlaces de interés
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_05_campos_computados_relacionales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos computados relacionales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_06_herencia_modelos_vistas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Herencia de modelos y vistas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_07_mejorando_vistas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mejorando las vistas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_08_botones_estados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Botones y Estados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_09_asistentes_wizards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asistentes (Wizards)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_10_grupos_seguridad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grupos y Seguridad
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Referencia Odoo 20
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Referencia Odoo 20
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r1_campos_modelos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R1. Campos y modelos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r2_vistas_widgets/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R2. Vistas y widgets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r3_dominios_contexto_orm/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R3. Dominios, contexto y ORM rápido
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r4_odoo20_vs_anteriores/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R4. Odoo 20 frente a versiones anteriores
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#excepciones-en-odoo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Excepciones en Odoo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validaciones-con-apiconstrains" class="md-nav__link">
+    <span class="md-ellipsis">
+      Validaciones con @api.constrains
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validaciones con @api.constrains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-1-fechas-de-la-tarea" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejemplo 1: Fechas de la Tarea
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-2-duracion-del-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejemplo 2: Duración del Sprint
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificación
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restricciones-en-la-base-de-datos-modelsconstraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restricciones en la Base de Datos: models.Constraint
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#valores-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Valores por Defecto
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Valores por Defecto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-un-valor-fijo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Un Valor Fijo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-una-funcion-sin-parentesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Una Función (sin Paréntesis)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-una-funcion-lambda" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Una Función lambda
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-una-funcion-con-busqueda" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Una Función con Búsqueda
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificación
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mensajes-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mensajes de Log
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mensajes de Log">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configurar-el-logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurar el Logger
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#niveles-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      Niveles de Log
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usar-el-logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      Usar el Logger
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ver-los-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ver los Logs
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-turno-gestor-de-cocina" class="md-nav__link">
+    <span class="md-ellipsis">
+      🧩 Tu Turno: Gestor de Cocina
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Tu Turno: Gestor de Cocina">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivos-y-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objetivos y Contexto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pasos-a-realizar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pasos a Realizar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificaciones-y-resultado-esperado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificaciones y Resultado Esperado
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enlaces-de-interes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enlaces de interés
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="validaciones-y-valores-por-defecto">Validaciones y Valores por Defecto</h1>
+<p>Seguimos con el módulo <code>tasks_sergio</code>, ya organizado en <strong>un fichero por modelo</strong> (apartado anterior). En este apartado vamos a hacer que nuestros datos sean más <strong>fiables</strong> y más <strong>cómodos de introducir</strong>:</p>
+<ul>
+<li><strong>Validaciones</strong>: impedir que se guarden datos incorrectos (una tarea que termina antes de empezar, un sprint repetido...)</li>
+<li><strong>Valores por defecto</strong>: que los formularios aparezcan ya rellenos con valores razonables</li>
+<li><strong>Mensajes de log</strong>: dejar constancia de lo que pasa para poder depurar</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Consulta rápida</p>
+<p>Tienes un resumen de restricciones y valores por defecto en la chuleta <a href="../r1_campos_modelos/">R1. Campos y modelos</a>.</p>
+</div>
+<h2 id="excepciones-en-odoo">Excepciones en Odoo</h2>
+<p>Cuando algo no es correcto, el código <strong>lanza una excepción</strong>. Odoo tiene sus propias excepciones en <code>odoo.exceptions</code>, y cuando se lanza una de ellas:</p>
+<ul>
+<li><strong>Deshace</strong> todos los cambios de la operación en la base de datos (<em>rollback</em>): no se guarda nada a medias</li>
+<li>Muestra al usuario una <strong>ventana con el mensaje</strong> que hayamos escrito, en lugar de un error técnico</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Excepción</th>
+<th>Cuándo usarla</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>ValidationError</code></strong></td>
+<td>Los <strong>datos</strong> no cumplen una regla de negocio. Es la que usaremos con <code>@api.constrains</code></td>
+<td>"La fecha de fin no puede ser anterior a la de inicio"</td>
+</tr>
+<tr>
+<td><strong><code>UserError</code></strong></td>
+<td>El usuario intenta una <strong>acción</strong> que no tiene sentido. La usaremos en los botones</td>
+<td>"No puedes cancelar un pedido ya servido"</td>
+</tr>
+<tr>
+<td><strong><code>AccessError</code></strong></td>
+<td>Lo lanza Odoo cuando el usuario <strong>no tiene permiso</strong></td>
+<td>Un usuario sin permisos intenta borrar un registro</td>
+</tr>
+<tr>
+<td><strong><code>MissingError</code></strong></td>
+<td>Lo lanza Odoo cuando el registro <strong>ya no existe</strong></td>
+<td>Abrir una tarea que otro usuario acaba de borrar</td>
+</tr>
+</tbody>
+</table>
+<p>Para usarlas, se importan al principio del fichero:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">La excepción <code>Warning</code> ya no existe</p>
+<p>En apuntes y ejemplos antiguos verás <code>from odoo.exceptions import Warning</code>. En Odoo 20 <strong>no existe</strong> y el módulo no cargará. Usa <code>UserError</code> o <code>ValidationError</code>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Los errores de programación no se capturan</p>
+<p>Las excepciones de Odoo son para <strong>avisar al usuario</strong> de que sus datos o sus acciones no son correctos. Si el fallo es del código (un campo mal escrito, una variable vacía...), <strong>no lo escondas</strong> con un <code>try/except</code> convirtiéndolo en un mensaje al usuario: lee el error en el log y <strong>arregla el código</strong>.</p>
+</div>
+<h2 id="validaciones-con-apiconstrains">Validaciones con <code>@api.constrains</code></h2>
+<p>El decorador <code>@api.constrains</code> marca un método que Odoo ejecuta <strong>automáticamente al guardar</strong>, cada vez que se crean o modifican los campos indicados. Si el método lanza un <code>ValidationError</code>, el registro <strong>no se guarda</strong> y el usuario ve el mensaje.</p>
+<h3 id="ejemplo-1-fechas-de-la-tarea">Ejemplo 1: Fechas de la Tarea</h3>
+<p>Una tarea no puede terminar antes de empezar. En <code>models/task.py</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">models</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="o">...</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="nd">@api</span><span class="o">.</span><span class="n">constrains</span><span class="p">(</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="s1">'end_date'</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_check_dates</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>            <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">end_date</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">end_date</span> <span class="o">&lt;</span> <span class="n">task</span><span class="o">.</span><span class="n">start_date</span><span class="p">:</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>                <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>                    <span class="s2">"La fecha de fin de la tarea no puede ser anterior a la de inicio."</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Explicación</strong>:</p>
+<ul>
+<li><code>@api.constrains('start_date', 'end_date')</code>: el método se ejecuta al guardar si se ha creado la tarea o se ha cambiado alguna de las dos fechas</li>
+<li><code>for task in self</code>: como en los computados, <code>self</code> puede tener varios registros</li>
+<li><code>if task.end_date and ...</code>: la fecha de fin no es obligatoria; si está vacía no hay nada que comprobar</li>
+<li><code>raise ValidationError(...)</code>: cancela el guardado y muestra el mensaje</li>
+<li>Por convención, estos métodos se llaman <code>_check_&lt;lo que comprueban&gt;</code></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">¿Y las fechas del sprint?</p>
+<p>En el sprint no hace falta esta validación: desde el apartado anterior, la fecha de fin <strong>se calcula</strong> a partir de la de inicio y la duración, así que nunca puede ser anterior.</p>
+</div>
+<h3 id="ejemplo-2-duracion-del-sprint">Ejemplo 2: Duración del Sprint</h3>
+<p>Lo que sí hay que controlar en el sprint es la <strong>duración</strong>. En <code>models/sprint.py</code>, la cabecera queda así (<strong>conserva</strong> el <code>import</code> de <code>timedelta</code> del 6.3, lo sigue usando <code>_compute_end_date</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">models</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="o">...</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="nd">@api</span><span class="o">.</span><span class="n">constrains</span><span class="p">(</span><span class="s1">'duration'</span><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_check_duration</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">for</span> <span class="n">sprint</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>            <span class="k">if</span> <span class="n">sprint</span><span class="o">.</span><span class="n">duration</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">sprint</span><span class="o">.</span><span class="n">duration</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">:</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>                <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>                    <span class="s2">"La duración del sprint debe estar entre 1 y 30 días."</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Como solo hemos añadido métodos (no campos nuevos), con <code>--dev=all</code> basta con recargar la página. Si no se aplica, <strong>actualiza el módulo</strong>.</p>
+<h3 id="verificacion">Verificación</h3>
+<ol>
+<li>Crea una tarea con fecha de fin anterior a la de inicio: debe aparecer el mensaje y no guardarse</li>
+<li>Crea un sprint con duración 40: debe aparecer el mensaje</li>
+<li>Corrige el dato y comprueba que ya se guarda</li>
+</ol>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/16_EjemploExcpecionValidacion.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/16_EjemploExcpecionValidacion.png" width="75%"></a>
+<br>
+<figcaption>Mensaje de error de validación</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Solo se comprueba al guardar esos campos</p>
+<p><code>@api.constrains</code> solo se ejecuta al <strong>crear</strong> el registro o al <strong>modificar</strong> alguno de los campos del decorador. Los registros que ya tenías guardados <strong>no se revisan</strong> al actualizar el módulo: por ejemplo, un sprint antiguo con duración 0 no dará error hasta que alguien cambie su duración.</p>
+<p>Además, solo admite campos del propio modelo: <code>@api.constrains('sprint_id.name')</code> <strong>no</strong> funciona.</p>
+</div>
+<h2 id="restricciones-en-la-base-de-datos-modelsconstraint">Restricciones en la Base de Datos: <code>models.Constraint</code></h2>
+<p>Algunas reglas sencillas las puede comprobar directamente <strong>PostgreSQL</strong>, sin escribir ningún método. La más habitual es que un valor <strong>no se repita</strong>: por ejemplo, que no haya dos sprints con el mismo nombre.</p>
+<p>En <code>models/sprint.py</code>, dentro de la clase y justo después de <code>_description</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Sprint</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.sprint'</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Sprint de un proyecto'</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">_name_unique</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">Constraint</span><span class="p">(</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="s1">'UNIQUE(name)'</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="s2">"Ya existe un sprint con ese nombre."</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Explicación</strong>:</p>
+<ul>
+<li><code>_name_unique</code>: nombre de la restricción (empieza por guion bajo). Odoo crea en PostgreSQL un índice llamado <code>tasks_sergio_sprint_name_unique</code></li>
+<li><code>'UNIQUE(name)'</code>: la regla en SQL: el campo <code>name</code> no se puede repetir</li>
+<li>El segundo parámetro es el mensaje que verá el usuario</li>
+</ul>
+<p>También se pueden usar reglas <code>CHECK</code>, por ejemplo <code>models.Constraint('CHECK(duration &gt; 0)', "...")</code>.</p>
+<p>Como la restricción se crea en la base de datos, hay que <strong>actualizar el módulo</strong>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Si ya hay datos repetidos, la restricción no se crea</p>
+<p>Si al actualizar ya existen dos sprints con el mismo nombre, PostgreSQL no puede crear la restricción. <strong>El módulo se actualiza sin mostrar ningún error en pantalla</strong>, pero en el log aparece:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ERROR ... odoo.schema: Constraint not added: could not create unique index "tasks_sergio_sprint_name_unique"
+</span></code></pre></div>
+<p>y la restricción <strong>no existe</strong>. Solución: cambia el nombre de los sprints repetidos y <strong>vuelve a actualizar</strong> el módulo.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title"><code>_sql_constraints</code> ya no funciona</p>
+<p>En apuntes y ejemplos de versiones anteriores verás:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">_sql_constraints</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'name_uniq'</span><span class="p">,</span> <span class="s1">'unique(name)'</span><span class="p">,</span> <span class="s1">'Ya existe...'</span><span class="p">)]</span>
+</span></code></pre></div>
+<p>En Odoo 20 esta forma <strong>se ignora</strong>: solo aparece un aviso en el log y la restricción no se crea. Usa siempre <code>models.Constraint</code>.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>@api.constrains</code></th>
+<th><code>models.Constraint</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dónde se comprueba</td>
+<td>En Python, al guardar</td>
+<td>En PostgreSQL</td>
+</tr>
+<tr>
+<td>Qué puede comprobar</td>
+<td>Cualquier regla</td>
+<td>Reglas simples: <code>UNIQUE</code>, <code>CHECK</code></td>
+</tr>
+<tr>
+<td>Ideal para</td>
+<td>Reglas de negocio (fechas, rangos, relaciones)</td>
+<td>Valores que no se pueden repetir</td>
+</tr>
+</tbody>
+</table>
+<h2 id="valores-por-defecto">Valores por Defecto</h2>
+<p>Un <strong>valor por defecto</strong> es el valor con el que aparece un campo cuando se <strong>crea</strong> un registro nuevo. Se indica con el parámetro <code>default</code>.</p>
+<ul>
+<li>Se asigna <strong>una sola vez</strong>, al crear el registro</li>
+<li>El usuario <strong>puede cambiarlo</strong></li>
+<li>Ahorra trabajo y evita errores al introducir datos</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Valor por defecto</th>
+<th>Campo computado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cuándo se calcula</strong></td>
+<td>Solo al crear</td>
+<td>Cuando cambian sus dependencias</td>
+</tr>
+<tr>
+<td><strong>¿El usuario puede cambiarlo?</strong></td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Parámetro</strong></td>
+<td><code>default=</code></td>
+<td><code>compute=</code></td>
+</tr>
+<tr>
+<td><strong>¿Se guarda en BD?</strong></td>
+<td>Sí, como cualquier campo</td>
+<td>Solo con <code>store=True</code></td>
+</tr>
+</tbody>
+</table>
+<p>Hay cuatro formas de indicar un valor por defecto. Las vemos de más sencilla a más completa.</p>
+<h3 id="1-un-valor-fijo">1. Un Valor Fijo</h3>
+<p>En <code>models/sprint.py</code>, los sprints durarán 14 días salvo que se indique otra cosa:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">duration</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Integer</span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Duración (días)"</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">default</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">help</span><span class="o">=</span><span class="s2">"Número de días que dura el sprint"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Y en <code>models/task.py</code>, las tareas serán de prioridad media:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">priority</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Selection</span><span class="p">(</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">selection</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>        <span class="p">(</span><span class="s1">'low'</span><span class="p">,</span> <span class="s1">'Baja'</span><span class="p">),</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>        <span class="p">(</span><span class="s1">'medium'</span><span class="p">,</span> <span class="s1">'Media'</span><span class="p">),</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        <span class="p">(</span><span class="s1">'high'</span><span class="p">,</span> <span class="s1">'Alta'</span><span class="p">),</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="p">],</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Prioridad"</span><span class="p">,</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">default</span><span class="o">=</span><span class="s1">'medium'</span><span class="p">,</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">help</span><span class="o">=</span><span class="s2">"Prioridad de la tarea"</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">El tipo del valor debe coincidir con el del campo</p>
+<ul>
+<li><code>Integer</code> / <code>Float</code>: un número (<code>default=14</code>, no <code>default="14"</code>)</li>
+<li><code>Boolean</code>: <code>True</code> o <code>False</code></li>
+<li><code>Selection</code>: el <strong>valor</strong> de la opción (<code>'medium'</code>), no la etiqueta (<code>'Media'</code>)</li>
+</ul>
+</div>
+<h3 id="2-una-funcion-sin-parentesis">2. Una Función (sin Paréntesis)</h3>
+<p>Para que la fecha de inicio de una tarea nueva sea <strong>el momento actual</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">start_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de inicio"</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">default</span><span class="o">=</span><span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de inicio de la tarea"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Fíjate en que ponemos <code>fields.Datetime.now</code> <strong>sin paréntesis</strong>: le pasamos a Odoo la <strong>función</strong>, y Odoo la ejecuta cada vez que se crea una tarea.</p>
+<div class="admonition danger">
+<p class="admonition-title">Error típico: poner paréntesis</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># MAL: se ejecuta UNA sola vez, al arrancar Odoo</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">start_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">())</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># BIEN: Odoo la ejecuta cada vez que se crea un registro</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">start_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Con paréntesis, todas las tareas tendrían la fecha y hora en que se arrancó el servidor. Además, el error no se nota en clase (arrancas Odoo y pruebas enseguida): aparece días después.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Para campos <code>Date</code> (sin hora)</p>
+<p>Usa <code>default=fields.Date.context_today</code>: devuelve el día de hoy según la zona horaria del usuario.</p>
+</div>
+<h3 id="3-una-funcion-lambda">3. Una Función <code>lambda</code></h3>
+<p>Cuando el valor depende del <strong>entorno</strong> (por ejemplo, del usuario que está conectado), usamos una función <code>lambda</code>: una función de una sola línea que recibe <code>self</code>.</p>
+<p>Vamos a añadir a las tareas un <strong>responsable</strong>, que por defecto será el usuario que la crea. En <code>models/task.py</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">user_id</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2one</span><span class="p">(</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="s1">'res.users'</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Responsable"</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">default</span><span class="o">=</span><span class="k">lambda</span> <span class="bp">self</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">user</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">help</span><span class="o">=</span><span class="s2">"Persona responsable de la tarea"</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Explicación</strong>:</p>
+<ul>
+<li><code>'res.users'</code>: el modelo de <strong>usuarios</strong> de Odoo. Podemos relacionarnos con modelos de Odoo igual que con los nuestros</li>
+<li><code>self.env</code>: el <strong>entorno</strong> de Odoo: da acceso al usuario conectado, a la base de datos y a todos los modelos</li>
+<li><code>self.env.user</code>: el usuario conectado</li>
+<li>A diferencia del creador del registro (<code>create_uid</code>, que Odoo ya guarda solo), el responsable <strong>se puede cambiar</strong></li>
+</ul>
+<p>Añade <code>user_id</code> al formulario de tareas (<code>views/task_views.xml</code>) y <strong>actualiza el módulo</strong> (campo nuevo).</p>
+<h3 id="4-una-funcion-con-busqueda">4. Una Función con Búsqueda</h3>
+<p>La forma más completa: un método del modelo que <strong>busca</strong> el valor. Queremos que una tarea nueva se asigne automáticamente al <strong>sprint en curso</strong> (el que ha empezado y todavía no ha terminado).</p>
+<p>En <code>models/task.py</code>, el método debe ir <strong>antes</strong> del campo que lo usa:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_default_sprint</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>        <span class="n">sprint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'tasks_sergio.sprint'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>            <span class="p">[(</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="s1">'&lt;='</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()),</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>             <span class="p">(</span><span class="s1">'end_date'</span><span class="p">,</span> <span class="s1">'&gt;='</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">())],</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>            <span class="n">order</span><span class="o">=</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        <span class="k">return</span> <span class="n">sprint</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">sprint_id</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2one</span><span class="p">(</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>        <span class="s1">'tasks_sergio.sprint'</span><span class="p">,</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Sprint"</span><span class="p">,</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>        <span class="n">ondelete</span><span class="o">=</span><span class="s1">'set null'</span><span class="p">,</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>        <span class="n">default</span><span class="o">=</span><span class="n">_default_sprint</span><span class="p">,</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Sprint al que pertenece esta tarea"</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Explicación</strong>:</p>
+<ul>
+<li><code>self.env['tasks_sergio.sprint']</code>: accedemos al modelo de sprints desde el de tareas</li>
+<li><code>.search([...])</code>: busca registros que cumplan las condiciones. Cada condición es una tupla <code>(campo, operador, valor)</code>, y todas deben cumplirse</li>
+<li><code>order='start_date', limit=1</code>: si hay varios, nos quedamos con el que empezó antes</li>
+<li>Si no encuentra ninguno, devuelve un conjunto vacío y la tarea queda <strong>sin sprint</strong></li>
+<li><code>default=_default_sprint</code>: <strong>sin comillas</strong> y <strong>sin paréntesis</strong> (al revés que <code>compute</code>, que va entre comillas)</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Las condiciones de búsqueda (dominios)</p>
+<p>Esta lista de tuplas se llama <strong>dominio</strong> y la usaremos mucho (filtros, búsquedas, acciones). Tienes los operadores disponibles en la chuleta <a href="../r3_dominios_contexto_orm/">R3. Dominios, contexto y ORM rápido</a>.</p>
+</div>
+<h3 id="verificacion_1">Verificación</h3>
+<ol>
+<li>Crea un sprint que haya empezado hace unos días (duración 14)</li>
+<li>Crea una tarea nueva <strong>sin tocar nada</strong>: la fecha de inicio es ahora, la prioridad es media, el responsable eres tú y el sprint es el que está en curso</li>
+<li>Cambia esos valores: debe dejarte</li>
+<li>Crea un sprint nuevo: la duración aparece con 14</li>
+</ol>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/17_EjemploValoresDefecto.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/17_EjemploValoresDefecto.png" width="75%"></a>
+<br>
+<figcaption>Campos con valores por defecto pre-rellenados</figcaption>
+</figure>
+<h2 id="mensajes-de-log">Mensajes de Log</h2>
+<p>El <strong>log</strong> es el registro de lo que va haciendo el servidor. Además de los errores, nosotros también podemos escribir mensajes en él para saber qué está pasando. Odoo usa el módulo estándar de Python <code>logging</code>.</p>
+<h3 id="configurar-el-logger">Configurar el Logger</h3>
+<p>Al principio de <code>models/task.py</code>, después de los imports:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">models</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+</span></code></pre></div>
+<ul>
+<li><code>logging.getLogger(__name__)</code>: crea un <em>logger</em> con el nombre del fichero actual. En el log aparecerá como <code>odoo.addons.tasks_sergio.models.task</code>, así que sabremos exactamente <strong>de qué fichero</strong> viene cada mensaje (otra ventaja de tener un fichero por modelo)</li>
+<li><code>_logger</code>: la variable que usaremos en todo el fichero</li>
+</ul>
+<h3 id="niveles-de-log">Niveles de Log</h3>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Uso</th>
+<th>¿Se ve por defecto?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_logger.debug()</code></td>
+<td>Detalles para depurar</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>_logger.info()</code></td>
+<td>Eventos normales importantes</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>_logger.warning()</code></td>
+<td>Situaciones anormales, pero no graves</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>_logger.error()</code></td>
+<td>Una operación ha fallado</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<h3 id="usar-el-logger">Usar el Logger</h3>
+<p>Vamos a avisar en el log cuando se crea una tarea y <strong>no hay ningún sprint en curso</strong>. Completamos <code>_default_sprint</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_default_sprint</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>        <span class="n">sprint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'tasks_sergio.sprint'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>            <span class="p">[(</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="s1">'&lt;='</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()),</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>             <span class="p">(</span><span class="s1">'end_date'</span><span class="p">,</span> <span class="s1">'&gt;='</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">())],</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>            <span class="n">order</span><span class="o">=</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">sprint</span><span class="p">:</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>            <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"No hay ningún sprint en curso: la tarea se crea sin sprint"</span><span class="p">)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>        <span class="k">return</span> <span class="n">sprint</span>
+</span></code></pre></div>
+<h3 id="ver-los-logs">Ver los Logs</h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>docker<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>odoo_sergio
+</span></code></pre></div>
+<p>Para ver solo los mensajes de nuestro módulo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>docker<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>odoo_sergio<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>tasks_sergio
+</span></code></pre></div>
+<p>(<code>Ctrl + C</code> para salir.) Crea una tarea nueva cuando no haya ningún sprint en curso y verás:</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/18_salida_log_warning.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/18_salida_log_warning.png" width="95%"></a>
+<br>
+<figcaption>Salida de log con el Warning provocado en el código</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué <code>2&gt;&amp;1</code>?</p>
+<p>Odoo escribe el log por la <strong>salida de errores</strong>, y <code>grep</code> solo lee la salida normal. <code>2&gt;&amp;1</code> junta las dos para que <code>grep</code> pueda filtrarlo todo.</p>
+</div>
+<details class="tip">
+<summary>Ampliación: ver también los mensajes <code>debug</code></summary>
+<p>Por defecto no se muestran los mensajes <code>debug</code>. Para verlos, añade en <code>data/odoo_config/odoo.conf</code>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="na">log_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">debug</span>
+</span></code></pre></div>
+<p>y reinicia el contenedor (<code>docker compose restart</code>). Ojo: el log se llenará de mensajes internos de Odoo. Cuando termines, quita la línea y vuelve a reiniciar.</p>
+<p>Si encadenas varios <code>grep</code>, añade <code>--line-buffered</code> a todos menos al último para que los mensajes salgan al momento:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>docker<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>odoo_sergio<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>--line-buffered<span class="w"> </span>tasks_sergio<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>WARNING
+</span></code></pre></div>
+</details>
+<div class="admonition tip">
+<p class="admonition-title">Buenas prácticas</p>
+<ol>
+<li><strong>Mensajes claros para el usuario</strong>: que digan qué está mal y, si se puede, cómo arreglarlo. Mejor "La duración del sprint debe estar entre 1 y 30 días" que "Error en los datos"</li>
+<li><strong>Usa la excepción adecuada</strong>: <code>ValidationError</code> para datos incorrectos, <code>UserError</code> para acciones que no tienen sentido. Nunca <code>raise Exception(...)</code></li>
+<li><strong>Unicidad con <code>models.Constraint</code></strong>, no buscando duplicados a mano</li>
+<li><strong>Valores por defecto con funciones sin paréntesis</strong> (<code>fields.Datetime.now</code>, <code>fields.Date.context_today</code>)</li>
+<li><strong>No escribas datos sensibles en el log</strong> (contraseñas, datos personales)</li>
+</ol>
+</div>
+<details class="note">
+<summary>Código completo de la sesión</summary>
+<p><strong><code>models/task.py</code></strong>
+</p><div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">models</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="n">_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">Task</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.task'</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Tarea de un proyecto'</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">,</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Introduzca el nombre de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span>
+</span><span id="__span-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">,</span>
+</span><span id="__span-18-20"><a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Breve descripción de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-21"><a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>
+</span><span id="__span-18-22"><a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-18-23"><a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de inicio"</span><span class="p">,</span>
+</span><span id="__span-18-24"><a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-18-25"><a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>        <span class="n">default</span><span class="o">=</span><span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">,</span>
+</span><span id="__span-18-26"><a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de inicio de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-27"><a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a>
+</span><span id="__span-18-28"><a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>    <span class="n">end_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-18-29"><a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de fin"</span><span class="p">,</span>
+</span><span id="__span-18-30"><a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de finalización de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-31"><a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a>
+</span><span id="__span-18-32"><a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a>    <span class="n">is_done</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Boolean</span><span class="p">(</span>
+</span><span id="__span-18-33"><a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Finalizada"</span><span class="p">,</span>
+</span><span id="__span-18-34"><a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Indica si la tarea ha sido finalizada o no"</span><span class="p">)</span>
+</span><span id="__span-18-35"><a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a>
+</span><span id="__span-18-36"><a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a>    <span class="n">priority</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Selection</span><span class="p">(</span>
+</span><span id="__span-18-37"><a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a>        <span class="n">selection</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-18-38"><a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a>            <span class="p">(</span><span class="s1">'low'</span><span class="p">,</span> <span class="s1">'Baja'</span><span class="p">),</span>
+</span><span id="__span-18-39"><a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a>            <span class="p">(</span><span class="s1">'medium'</span><span class="p">,</span> <span class="s1">'Media'</span><span class="p">),</span>
+</span><span id="__span-18-40"><a id="__codelineno-18-40" name="__codelineno-18-40" href="#__codelineno-18-40"></a>            <span class="p">(</span><span class="s1">'high'</span><span class="p">,</span> <span class="s1">'Alta'</span><span class="p">),</span>
+</span><span id="__span-18-41"><a id="__codelineno-18-41" name="__codelineno-18-41" href="#__codelineno-18-41"></a>        <span class="p">],</span>
+</span><span id="__span-18-42"><a id="__codelineno-18-42" name="__codelineno-18-42" href="#__codelineno-18-42"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Prioridad"</span><span class="p">,</span>
+</span><span id="__span-18-43"><a id="__codelineno-18-43" name="__codelineno-18-43" href="#__codelineno-18-43"></a>        <span class="n">default</span><span class="o">=</span><span class="s1">'medium'</span><span class="p">,</span>
+</span><span id="__span-18-44"><a id="__codelineno-18-44" name="__codelineno-18-44" href="#__codelineno-18-44"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Prioridad de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-45"><a id="__codelineno-18-45" name="__codelineno-18-45" href="#__codelineno-18-45"></a>
+</span><span id="__span-18-46"><a id="__codelineno-18-46" name="__codelineno-18-46" href="#__codelineno-18-46"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_default_sprint</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-18-47"><a id="__codelineno-18-47" name="__codelineno-18-47" href="#__codelineno-18-47"></a>        <span class="n">sprint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s1">'tasks_sergio.sprint'</span><span class="p">]</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+</span><span id="__span-18-48"><a id="__codelineno-18-48" name="__codelineno-18-48" href="#__codelineno-18-48"></a>            <span class="p">[(</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="s1">'&lt;='</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()),</span>
+</span><span id="__span-18-49"><a id="__codelineno-18-49" name="__codelineno-18-49" href="#__codelineno-18-49"></a>             <span class="p">(</span><span class="s1">'end_date'</span><span class="p">,</span> <span class="s1">'&gt;='</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="o">.</span><span class="n">now</span><span class="p">())],</span>
+</span><span id="__span-18-50"><a id="__codelineno-18-50" name="__codelineno-18-50" href="#__codelineno-18-50"></a>            <span class="n">order</span><span class="o">=</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-18-51"><a id="__codelineno-18-51" name="__codelineno-18-51" href="#__codelineno-18-51"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">sprint</span><span class="p">:</span>
+</span><span id="__span-18-52"><a id="__codelineno-18-52" name="__codelineno-18-52" href="#__codelineno-18-52"></a>            <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"No hay ningún sprint en curso: la tarea se crea sin sprint"</span><span class="p">)</span>
+</span><span id="__span-18-53"><a id="__codelineno-18-53" name="__codelineno-18-53" href="#__codelineno-18-53"></a>        <span class="k">return</span> <span class="n">sprint</span>
+</span><span id="__span-18-54"><a id="__codelineno-18-54" name="__codelineno-18-54" href="#__codelineno-18-54"></a>
+</span><span id="__span-18-55"><a id="__codelineno-18-55" name="__codelineno-18-55" href="#__codelineno-18-55"></a>    <span class="n">sprint_id</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2one</span><span class="p">(</span>
+</span><span id="__span-18-56"><a id="__codelineno-18-56" name="__codelineno-18-56" href="#__codelineno-18-56"></a>        <span class="s1">'tasks_sergio.sprint'</span><span class="p">,</span>
+</span><span id="__span-18-57"><a id="__codelineno-18-57" name="__codelineno-18-57" href="#__codelineno-18-57"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Sprint"</span><span class="p">,</span>
+</span><span id="__span-18-58"><a id="__codelineno-18-58" name="__codelineno-18-58" href="#__codelineno-18-58"></a>        <span class="n">ondelete</span><span class="o">=</span><span class="s1">'set null'</span><span class="p">,</span>
+</span><span id="__span-18-59"><a id="__codelineno-18-59" name="__codelineno-18-59" href="#__codelineno-18-59"></a>        <span class="n">default</span><span class="o">=</span><span class="n">_default_sprint</span><span class="p">,</span>
+</span><span id="__span-18-60"><a id="__codelineno-18-60" name="__codelineno-18-60" href="#__codelineno-18-60"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Sprint al que pertenece esta tarea"</span><span class="p">)</span>
+</span><span id="__span-18-61"><a id="__codelineno-18-61" name="__codelineno-18-61" href="#__codelineno-18-61"></a>
+</span><span id="__span-18-62"><a id="__codelineno-18-62" name="__codelineno-18-62" href="#__codelineno-18-62"></a>    <span class="n">technology_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2many</span><span class="p">(</span>
+</span><span id="__span-18-63"><a id="__codelineno-18-63" name="__codelineno-18-63" href="#__codelineno-18-63"></a>        <span class="s1">'tasks_sergio.technology'</span><span class="p">,</span>
+</span><span id="__span-18-64"><a id="__codelineno-18-64" name="__codelineno-18-64" href="#__codelineno-18-64"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Tecnologías"</span><span class="p">,</span>
+</span><span id="__span-18-65"><a id="__codelineno-18-65" name="__codelineno-18-65" href="#__codelineno-18-65"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Tecnologías que se usan en esta tarea"</span><span class="p">)</span>
+</span><span id="__span-18-66"><a id="__codelineno-18-66" name="__codelineno-18-66" href="#__codelineno-18-66"></a>
+</span><span id="__span-18-67"><a id="__codelineno-18-67" name="__codelineno-18-67" href="#__codelineno-18-67"></a>    <span class="n">user_id</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2one</span><span class="p">(</span>
+</span><span id="__span-18-68"><a id="__codelineno-18-68" name="__codelineno-18-68" href="#__codelineno-18-68"></a>        <span class="s1">'res.users'</span><span class="p">,</span>
+</span><span id="__span-18-69"><a id="__codelineno-18-69" name="__codelineno-18-69" href="#__codelineno-18-69"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Responsable"</span><span class="p">,</span>
+</span><span id="__span-18-70"><a id="__codelineno-18-70" name="__codelineno-18-70" href="#__codelineno-18-70"></a>        <span class="n">default</span><span class="o">=</span><span class="k">lambda</span> <span class="bp">self</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">user</span><span class="p">,</span>
+</span><span id="__span-18-71"><a id="__codelineno-18-71" name="__codelineno-18-71" href="#__codelineno-18-71"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Persona responsable de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-72"><a id="__codelineno-18-72" name="__codelineno-18-72" href="#__codelineno-18-72"></a>
+</span><span id="__span-18-73"><a id="__codelineno-18-73" name="__codelineno-18-73" href="#__codelineno-18-73"></a>    <span class="n">code</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span>
+</span><span id="__span-18-74"><a id="__codelineno-18-74" name="__codelineno-18-74" href="#__codelineno-18-74"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Código"</span><span class="p">,</span>
+</span><span id="__span-18-75"><a id="__codelineno-18-75" name="__codelineno-18-75" href="#__codelineno-18-75"></a>        <span class="n">compute</span><span class="o">=</span><span class="s2">"_compute_code"</span><span class="p">,</span>
+</span><span id="__span-18-76"><a id="__codelineno-18-76" name="__codelineno-18-76" href="#__codelineno-18-76"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Código generado automáticamente a partir del sprint"</span><span class="p">)</span>
+</span><span id="__span-18-77"><a id="__codelineno-18-77" name="__codelineno-18-77" href="#__codelineno-18-77"></a>
+</span><span id="__span-18-78"><a id="__codelineno-18-78" name="__codelineno-18-78" href="#__codelineno-18-78"></a>    <span class="nd">@api</span><span class="o">.</span><span class="n">depends</span><span class="p">(</span><span class="s1">'sprint_id.name'</span><span class="p">)</span>
+</span><span id="__span-18-79"><a id="__codelineno-18-79" name="__codelineno-18-79" href="#__codelineno-18-79"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_code</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-18-80"><a id="__codelineno-18-80" name="__codelineno-18-80" href="#__codelineno-18-80"></a>        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-18-81"><a id="__codelineno-18-81" name="__codelineno-18-81" href="#__codelineno-18-81"></a>            <span class="k">if</span> <span class="ow">not</span> <span class="n">task</span><span class="o">.</span><span class="n">_origin</span><span class="o">.</span><span class="n">id</span><span class="p">:</span>
+</span><span id="__span-18-82"><a id="__codelineno-18-82" name="__codelineno-18-82" href="#__codelineno-18-82"></a>                <span class="n">task</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="__span-18-83"><a id="__codelineno-18-83" name="__codelineno-18-83" href="#__codelineno-18-83"></a>            <span class="k">elif</span> <span class="ow">not</span> <span class="n">task</span><span class="o">.</span><span class="n">sprint_id</span><span class="p">:</span>
+</span><span id="__span-18-84"><a id="__codelineno-18-84" name="__codelineno-18-84" href="#__codelineno-18-84"></a>                <span class="n">task</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="s2">"TSK_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">_origin</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-18-85"><a id="__codelineno-18-85" name="__codelineno-18-85" href="#__codelineno-18-85"></a>            <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-18-86"><a id="__codelineno-18-86" name="__codelineno-18-86" href="#__codelineno-18-86"></a>                <span class="n">task</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">sprint_id</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">_origin</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-18-87"><a id="__codelineno-18-87" name="__codelineno-18-87" href="#__codelineno-18-87"></a>
+</span><span id="__span-18-88"><a id="__codelineno-18-88" name="__codelineno-18-88" href="#__codelineno-18-88"></a>    <span class="nd">@api</span><span class="o">.</span><span class="n">constrains</span><span class="p">(</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="s1">'end_date'</span><span class="p">)</span>
+</span><span id="__span-18-89"><a id="__codelineno-18-89" name="__codelineno-18-89" href="#__codelineno-18-89"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_check_dates</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-18-90"><a id="__codelineno-18-90" name="__codelineno-18-90" href="#__codelineno-18-90"></a>        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-18-91"><a id="__codelineno-18-91" name="__codelineno-18-91" href="#__codelineno-18-91"></a>            <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">end_date</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">end_date</span> <span class="o">&lt;</span> <span class="n">task</span><span class="o">.</span><span class="n">start_date</span><span class="p">:</span>
+</span><span id="__span-18-92"><a id="__codelineno-18-92" name="__codelineno-18-92" href="#__codelineno-18-92"></a>                <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span>
+</span><span id="__span-18-93"><a id="__codelineno-18-93" name="__codelineno-18-93" href="#__codelineno-18-93"></a>                    <span class="s2">"La fecha de fin de la tarea no puede ser anterior a la de inicio."</span><span class="p">)</span>
+</span></code></pre></div><p></p>
+<p><strong><code>models/sprint.py</code></strong>
+</p><div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">models</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">Sprint</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.sprint'</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Sprint de un proyecto'</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>    <span class="n">_name_unique</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">Constraint</span><span class="p">(</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>        <span class="s1">'UNIQUE(name)'</span><span class="p">,</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>        <span class="s2">"Ya existe un sprint con ese nombre."</span><span class="p">)</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span>
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">,</span>
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-19-18"><a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Introduzca el nombre del sprint"</span><span class="p">)</span>
+</span><span id="__span-19-19"><a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a>
+</span><span id="__span-19-20"><a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span>
+</span><span id="__span-19-21"><a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">,</span>
+</span><span id="__span-19-22"><a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Breve descripción del sprint"</span><span class="p">)</span>
+</span><span id="__span-19-23"><a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a>
+</span><span id="__span-19-24"><a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-19-25"><a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de inicio"</span><span class="p">,</span>
+</span><span id="__span-19-26"><a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-19-27"><a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de inicio del sprint"</span><span class="p">)</span>
+</span><span id="__span-19-28"><a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a>
+</span><span id="__span-19-29"><a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a>    <span class="n">duration</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Integer</span><span class="p">(</span>
+</span><span id="__span-19-30"><a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Duración (días)"</span><span class="p">,</span>
+</span><span id="__span-19-31"><a id="__codelineno-19-31" name="__codelineno-19-31" href="#__codelineno-19-31"></a>        <span class="n">default</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
+</span><span id="__span-19-32"><a id="__codelineno-19-32" name="__codelineno-19-32" href="#__codelineno-19-32"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Número de días que dura el sprint"</span><span class="p">)</span>
+</span><span id="__span-19-33"><a id="__codelineno-19-33" name="__codelineno-19-33" href="#__codelineno-19-33"></a>
+</span><span id="__span-19-34"><a id="__codelineno-19-34" name="__codelineno-19-34" href="#__codelineno-19-34"></a>    <span class="n">end_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-19-35"><a id="__codelineno-19-35" name="__codelineno-19-35" href="#__codelineno-19-35"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de fin"</span><span class="p">,</span>
+</span><span id="__span-19-36"><a id="__codelineno-19-36" name="__codelineno-19-36" href="#__codelineno-19-36"></a>        <span class="n">compute</span><span class="o">=</span><span class="s2">"_compute_end_date"</span><span class="p">,</span>
+</span><span id="__span-19-37"><a id="__codelineno-19-37" name="__codelineno-19-37" href="#__codelineno-19-37"></a>        <span class="n">store</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-19-38"><a id="__codelineno-19-38" name="__codelineno-19-38" href="#__codelineno-19-38"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Se calcula sumando la duración a la fecha de inicio"</span><span class="p">)</span>
+</span><span id="__span-19-39"><a id="__codelineno-19-39" name="__codelineno-19-39" href="#__codelineno-19-39"></a>
+</span><span id="__span-19-40"><a id="__codelineno-19-40" name="__codelineno-19-40" href="#__codelineno-19-40"></a>    <span class="n">task_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">One2many</span><span class="p">(</span>
+</span><span id="__span-19-41"><a id="__codelineno-19-41" name="__codelineno-19-41" href="#__codelineno-19-41"></a>        <span class="s1">'tasks_sergio.task'</span><span class="p">,</span>
+</span><span id="__span-19-42"><a id="__codelineno-19-42" name="__codelineno-19-42" href="#__codelineno-19-42"></a>        <span class="s1">'sprint_id'</span><span class="p">,</span>
+</span><span id="__span-19-43"><a id="__codelineno-19-43" name="__codelineno-19-43" href="#__codelineno-19-43"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Tareas del sprint"</span><span class="p">)</span>
+</span><span id="__span-19-44"><a id="__codelineno-19-44" name="__codelineno-19-44" href="#__codelineno-19-44"></a>
+</span><span id="__span-19-45"><a id="__codelineno-19-45" name="__codelineno-19-45" href="#__codelineno-19-45"></a>    <span class="nd">@api</span><span class="o">.</span><span class="n">depends</span><span class="p">(</span><span class="s1">'start_date'</span><span class="p">,</span> <span class="s1">'duration'</span><span class="p">)</span>
+</span><span id="__span-19-46"><a id="__codelineno-19-46" name="__codelineno-19-46" href="#__codelineno-19-46"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_end_date</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-19-47"><a id="__codelineno-19-47" name="__codelineno-19-47" href="#__codelineno-19-47"></a>        <span class="k">for</span> <span class="n">sprint</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-19-48"><a id="__codelineno-19-48" name="__codelineno-19-48" href="#__codelineno-19-48"></a>            <span class="k">if</span> <span class="n">sprint</span><span class="o">.</span><span class="n">start_date</span> <span class="ow">and</span> <span class="n">sprint</span><span class="o">.</span><span class="n">duration</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-19-49"><a id="__codelineno-19-49" name="__codelineno-19-49" href="#__codelineno-19-49"></a>                <span class="n">sprint</span><span class="o">.</span><span class="n">end_date</span> <span class="o">=</span> <span class="n">sprint</span><span class="o">.</span><span class="n">start_date</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">sprint</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span>
+</span><span id="__span-19-50"><a id="__codelineno-19-50" name="__codelineno-19-50" href="#__codelineno-19-50"></a>            <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-19-51"><a id="__codelineno-19-51" name="__codelineno-19-51" href="#__codelineno-19-51"></a>                <span class="n">sprint</span><span class="o">.</span><span class="n">end_date</span> <span class="o">=</span> <span class="n">sprint</span><span class="o">.</span><span class="n">start_date</span>
+</span><span id="__span-19-52"><a id="__codelineno-19-52" name="__codelineno-19-52" href="#__codelineno-19-52"></a>
+</span><span id="__span-19-53"><a id="__codelineno-19-53" name="__codelineno-19-53" href="#__codelineno-19-53"></a>    <span class="nd">@api</span><span class="o">.</span><span class="n">constrains</span><span class="p">(</span><span class="s1">'duration'</span><span class="p">)</span>
+</span><span id="__span-19-54"><a id="__codelineno-19-54" name="__codelineno-19-54" href="#__codelineno-19-54"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_check_duration</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-19-55"><a id="__codelineno-19-55" name="__codelineno-19-55" href="#__codelineno-19-55"></a>        <span class="k">for</span> <span class="n">sprint</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="__span-19-56"><a id="__codelineno-19-56" name="__codelineno-19-56" href="#__codelineno-19-56"></a>            <span class="k">if</span> <span class="n">sprint</span><span class="o">.</span><span class="n">duration</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">sprint</span><span class="o">.</span><span class="n">duration</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">:</span>
+</span><span id="__span-19-57"><a id="__codelineno-19-57" name="__codelineno-19-57" href="#__codelineno-19-57"></a>                <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span>
+</span><span id="__span-19-58"><a id="__codelineno-19-58" name="__codelineno-19-58" href="#__codelineno-19-58"></a>                    <span class="s2">"La duración del sprint debe estar entre 1 y 30 días."</span><span class="p">)</span>
+</span></code></pre></div><p></p>
+<p><strong><code>views/task_views.xml</code></strong>
+</p><div class="language-xml highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nt">&lt;odoo&gt;</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">  </span><span class="cm">&lt;!-- ==================== TAREAS ==================== --&gt;</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_view_list"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">    </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.task.list<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">    </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">    </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">      </span><span class="nt">&lt;list&gt;</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">        </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"code"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">        </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">        </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"priority"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">        </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"sprint_id"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="w">        </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"is_done"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="w">      </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="w">    </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="w">  </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-17"><a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>
+</span><span id="__span-20-18"><a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_view_form"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-19"><a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="w">    </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.task.form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-20"><a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a><span class="w">    </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-21"><a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a><span class="w">    </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-22"><a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a><span class="w">      </span><span class="nt">&lt;form&gt;</span>
+</span><span id="__span-20-23"><a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a><span class="w">        </span><span class="nt">&lt;sheet&gt;</span>
+</span><span id="__span-20-24"><a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a><span class="w">          </span><span class="nt">&lt;group&gt;</span>
+</span><span id="__span-20-25"><a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"code"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-26"><a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-27"><a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-28"><a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"priority"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-29"><a id="__codelineno-20-29" name="__codelineno-20-29" href="#__codelineno-20-29"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"start_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-30"><a id="__codelineno-20-30" name="__codelineno-20-30" href="#__codelineno-20-30"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"end_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-31"><a id="__codelineno-20-31" name="__codelineno-20-31" href="#__codelineno-20-31"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"is_done"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-32"><a id="__codelineno-20-32" name="__codelineno-20-32" href="#__codelineno-20-32"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"sprint_id"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-33"><a id="__codelineno-20-33" name="__codelineno-20-33" href="#__codelineno-20-33"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"user_id"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-34"><a id="__codelineno-20-34" name="__codelineno-20-34" href="#__codelineno-20-34"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"technology_ids"</span><span class="w"> </span><span class="na">widget=</span><span class="s">"many2many_tags"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-35"><a id="__codelineno-20-35" name="__codelineno-20-35" href="#__codelineno-20-35"></a><span class="w">          </span><span class="nt">&lt;/group&gt;</span>
+</span><span id="__span-20-36"><a id="__codelineno-20-36" name="__codelineno-20-36" href="#__codelineno-20-36"></a><span class="w">        </span><span class="nt">&lt;/sheet&gt;</span>
+</span><span id="__span-20-37"><a id="__codelineno-20-37" name="__codelineno-20-37" href="#__codelineno-20-37"></a><span class="w">      </span><span class="nt">&lt;/form&gt;</span>
+</span><span id="__span-20-38"><a id="__codelineno-20-38" name="__codelineno-20-38" href="#__codelineno-20-38"></a><span class="w">    </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-39"><a id="__codelineno-20-39" name="__codelineno-20-39" href="#__codelineno-20-39"></a><span class="w">  </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-40"><a id="__codelineno-20-40" name="__codelineno-20-40" href="#__codelineno-20-40"></a>
+</span><span id="__span-20-41"><a id="__codelineno-20-41" name="__codelineno-20-41" href="#__codelineno-20-41"></a><span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_action"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-42"><a id="__codelineno-20-42" name="__codelineno-20-42" href="#__codelineno-20-42"></a><span class="w">    </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Tareas<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-43"><a id="__codelineno-20-43" name="__codelineno-20-43" href="#__codelineno-20-43"></a><span class="w">    </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-44"><a id="__codelineno-20-44" name="__codelineno-20-44" href="#__codelineno-20-44"></a><span class="w">    </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>list,form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-45"><a id="__codelineno-20-45" name="__codelineno-20-45" href="#__codelineno-20-45"></a><span class="w">  </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-46"><a id="__codelineno-20-46" name="__codelineno-20-46" href="#__codelineno-20-46"></a><span class="nt">&lt;/odoo&gt;</span>
+</span></code></pre></div><p></p>
+</details>
+<hr>
+<h2 id="tu-turno-gestor-de-cocina">🧩 Tu Turno: Gestor de Cocina</h2>
+<p>Ahora vas a añadir validaciones, valores por defecto y mensajes de log al proyecto de cocina. Recuerda que, desde el apartado anterior, cada modelo tiene su fichero: trabaja en <code>models/dish.py</code> y <code>models/menu.py</code>.</p>
+<h3 id="objetivos-y-contexto">Objetivos y Contexto</h3>
+<ul>
+<li><strong>Validaciones</strong> para que no se puedan guardar platos ni menús con datos incorrectos</li>
+<li><strong>Valores por defecto</strong> para que crear platos y menús sea más rápido</li>
+<li>Un <strong>mensaje de log</strong> que avise de un problema de configuración</li>
+</ul>
+<h3 id="pasos-a-realizar">Pasos a Realizar</h3>
+<ol>
+<li>
+<p><strong>Importar lo necesario</strong></p>
+<p>En <code>models/dish.py</code> y <code>models/menu.py</code>, importa <code>ValidationError</code>. En <code>models/dish.py</code> configura además el logger (<code>import logging</code> y <code>_logger = logging.getLogger(__name__)</code>).</p>
+</li>
+<li>
+<p><strong>Validar el precio del plato</strong></p>
+<p>Con <code>@api.constrains('price')</code>: el precio debe ser <strong>mayor que cero</strong>.</p>
+</li>
+<li>
+<p><strong>Validar el tiempo de preparación</strong></p>
+<p>Si se ha indicado (no es 0), debe estar <strong>entre 1 y 240 minutos</strong>.</p>
+<p>Pista: <code>if dish.preparation_time and not 1 &lt;= dish.preparation_time &lt;= 240:</code></p>
+</li>
+<li>
+<p><strong>Validar el descuento</strong></p>
+<p>El descuento que añadiste en el apartado anterior debe estar <strong>entre 0 y 100</strong>.</p>
+</li>
+<li>
+<p><strong>Validar las fechas del menú</strong></p>
+<p>Si hay fecha de fin, no puede ser anterior a la fecha de inicio.</p>
+</li>
+<li>
+<p><strong>Un menú activo debe tener platos</strong></p>
+<p>Con <code>@api.constrains('is_active', 'dish_ids')</code>: si el menú está activo y no tiene ningún plato, lanza un <code>ValidationError</code>.</p>
+<p>Pista: un Many2many vacío es falso: <code>if menu.is_active and not menu.dish_ids:</code></p>
+</li>
+<li>
+<p><strong>Nombre de plato único</strong></p>
+<p>Con <code>models.Constraint</code>, impide que haya dos platos con el mismo nombre. Si ya tienes platos repetidos, cámbiales el nombre antes de actualizar (y revisa el log).</p>
+</li>
+<li>
+<p><strong>Categoría por defecto «Sin clasificar»</strong></p>
+<ul>
+<li>Crea desde Odoo la categoría <strong>Sin clasificar</strong></li>
+<li>En el modelo Plato, crea un método <code>_default_category</code> que busque la categoría con ese nombre (<code>limit=1</code>) y úsalo como <code>default</code> de <code>category_id</code></li>
+<li>Si no la encuentra, escribe en el log un <code>_logger.warning</code> que lo indique</li>
+</ul>
+<p>Pista: el dominio es <code>[('name', '=', 'Sin clasificar')]</code></p>
+</li>
+<li>
+<p><strong>Fecha de inicio del menú: hoy</strong></p>
+<p>Usa <code>default=fields.Date.context_today</code> (sin paréntesis).</p>
+</li>
+<li>
+<p><strong>Responsable del menú</strong></p>
+<p>Añade al Menú un campo <code>user_id</code> (Many2one a <code>res.users</code>, «Responsable») que por defecto sea el usuario conectado.</p>
+</li>
+<li>
+<p><strong>Actualizar las vistas</strong></p>
+<p>Añade <code>user_id</code> al formulario de Menú. Actualiza el módulo.</p>
+</li>
+</ol>
+<h3 id="verificaciones-y-resultado-esperado">Verificaciones y Resultado Esperado</h3>
+<p>Intenta guardar cada uno de estos datos: <strong>todos deben fallar</strong> con un mensaje claro.</p>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Mensaje esperado (más o menos)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plato con precio -5 €</td>
+<td>El precio del plato debe ser mayor que cero</td>
+</tr>
+<tr>
+<td>Plato con 300 minutos de preparación</td>
+<td>El tiempo de preparación debe estar entre 1 y 240 minutos</td>
+</tr>
+<tr>
+<td>Plato con un 150 % de descuento</td>
+<td>El descuento debe estar entre 0 y 100</td>
+</tr>
+<tr>
+<td>Dos platos llamados «Pizza Margarita»</td>
+<td>Ya existe un plato con ese nombre</td>
+</tr>
+<tr>
+<td>Menú que termina antes de empezar</td>
+<td>La fecha de fin del menú no puede ser anterior a la de inicio</td>
+</tr>
+<tr>
+<td>Menú activo sin platos</td>
+<td>Un menú activo debe tener al menos un plato</td>
+</tr>
+<tr>
+<td>Quitar todos los platos de un menú activo</td>
+<td>Un menú activo debe tener al menos un plato</td>
+</tr>
+</tbody>
+</table>
+<p>Y comprueba que:</p>
+<ul>
+<li>Un plato nuevo aparece con la categoría <strong>Sin clasificar</strong> y marcado como disponible</li>
+<li>Si borras (o renombras) la categoría Sin clasificar y creas un plato, aparece el aviso en el log</li>
+<li>Un menú nuevo aparece con la fecha de hoy y contigo como responsable</li>
+<li>Puedes cambiar todos estos valores</li>
+</ul>
+<div class="admonition question">
+<p class="admonition-title">Preguntas para Reflexionar</p>
+<ol>
+<li>¿Por qué la unicidad del nombre se hace con <code>models.Constraint</code> y el rango del descuento con <code>@api.constrains</code>? ¿Se podría hacer el descuento con un <code>CHECK</code>?</li>
+<li>Si un plato ya guardado tiene un descuento de 150 % (de antes de añadir la validación), ¿cuándo dará error?</li>
+<li>¿Qué pasaría si escribieras <code>default=fields.Date.context_today()</code> con paréntesis?</li>
+<li>¿Qué diferencia hay entre el campo <code>user_id</code> (Responsable) y el campo <code>create_uid</code> que Odoo añade solo?</li>
+</ol>
+</div>
+<h2 id="enlaces-de-interes">Enlaces de interés</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html#constraints-and-indexes">Documentación oficial: Constraints (<code>@api.constrains</code> y <code>models.Constraint</code>) en la referencia del ORM (Odoo 20)</a></li>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html#module-odoo.exceptions">Documentación oficial: Excepciones en la referencia del ORM (Odoo 20)</a></li>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/tutorials/server_framework_101/10_constraints.html">Documentación oficial: Server framework 101 - Constraints (Odoo 20)</a></li>
+<li><a href="https://docs.python.org/3/library/logging.html">Documentación de Python: logging</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie">
+        
+          
+          <a href="../06_03_campos_computados/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Campos computados">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Campos computados
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../06_05_campos_computados_relacionales/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Campos computados relacionales">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Campos computados relacionales
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sergio Rey Martínez - DAM - SGE - 2025/26
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.indexes", "navigation.footer", "navigation.instant", "navigation.instant.progress", "toc.follow", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

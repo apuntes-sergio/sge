@@ -1,0 +1,3287 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Añadir campos básicos y crear relaciones entre modelos en Odoo 20">
+      
+      
+        <meta name="author" content="Sergio Rey Martínez">
+      
+      
+        <link rel="canonical" href="https://sergio-apuntes.github.io/sge/06_02_campos_basico_relacionales/">
+      
+      
+        <link rel="prev" href="../06_01_creacion_modelo_basico/">
+      
+      
+        <link rel="next" href="../06_03_campos_computados/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.42">
+    
+    
+      
+        <title>Campos básicos y relacionales - Apuntes Sistemas de Gestión Empresarial</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CDejaVu+Sans+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"DejaVu Sans Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#campos-basicos-y-relacionales" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Apuntes Sistemas de Gestión Empresarial" class="md-header__button md-logo" aria-label="Apuntes Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Apuntes Sistemas de Gestión Empresarial
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Campos básicos y relacionales
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange" aria-label="Cambiar a modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange" aria-label="Cambiar a modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Apuntes Sistemas de Gestión Empresarial" class="md-nav__button md-logo" aria-label="Apuntes Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    Apuntes Sistemas de Gestión Empresarial
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1">
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href=".." class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Presentación
+  </span>
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            Presentación
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1 ERP
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            1 ERP
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_01_IntroduccionERP/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1. Introducción a la Gestión Empresarial
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_02_Sistemas_Informacion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2. Informática en la Gestión Empresarial
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_03_Sistemas_Clave/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.3. Sistemas Clave en la Empresa
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_04_ERP_CRM/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.4. ERP-CRM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_05_ERP_actuales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.5. Historia y características de los ERP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_06_ERP_Libres_Privativos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.6. Elección de ERP. Aspectos a tener en cuenta.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_07_CRM_Actuales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.7. CRM Actual
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_08_Modelos_Servicio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.8. Modelos de Servicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_09_Terminolog%C3%ADa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.8. Terminología ERP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2 Python
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            2 Python
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_01_IntroduccionPython/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Python
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_02_ControlFlujo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Estructuras condicionales y control de flujo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_03_EstructurasDatos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Estructuras de datos o colecciones en Python
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_04_FuncionesExcepciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Funciones y manejo de excepciones
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_05_ModulosPaquetes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gestión de módulos, paquetes y entornos virtuales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_06_ProgramacionOrientadaObjetos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programación Orientada a Objetos (POO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3 Git
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            3 Git
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_01_introduccion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Git
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_02_ramas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ramas en Git
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_03_remotos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Repositorios remotos. Github.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4 Docker
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            4 Docker
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_01_introduccion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_02_docker_basico/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Docker básico
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_03_imagenes_docker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Imágenes Docker
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_04_redes_volumenes_docker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Redes y Volúmenes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_05_docker_compose/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Orquestación de contenedores con Docker Compose
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    5 Introducción a Odoo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            5 Introducción a Odoo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_01_introduccion_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Odoo.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_02_instalacion_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Instalación de Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_03_arquitectura_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Arquitectura de Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_04_primer_modulo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Primer Módulo en Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    6 Desarrollo módulos paso a paso
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            6 Desarrollo módulos paso a paso
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_01_creacion_modelo_basico/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Creación de un modelo básico, vistas, menús y acciones
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Campos básicos y relacionales
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Campos básicos y relacionales
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#campos-basicos-y-parametros" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos Básicos y Parámetros
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos Básicos y Parámetros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-campos-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tipos de Campos Básicos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametros-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parámetros Comunes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-de-campos-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejemplo de Campos Básicos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actualizando-las-vistas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Actualizando las Vistas
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relaciones-entre-modelos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Relaciones Entre Modelos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Relaciones Entre Modelos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#esquema-de-este-apartado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Esquema de este apartado
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-relacionales-many2one" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos Relacionales: Many2one
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos Relacionales: Many2one">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crear-el-modelo-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear el Modelo Sprint
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crear-la-relacion-many2one" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear la Relación Many2one
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-relacionales-one2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos Relacionales: One2many
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos Relacionales: One2many">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crear-la-relacion-one2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear la Relación One2many
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vistas-y-menu-para-los-sprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vistas y Menú para los Sprints
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-relacionales-many2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos Relacionales: Many2many
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos Relacionales: Many2many">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#caso-de-uso-tecnologias" class="md-nav__link">
+    <span class="md-ellipsis">
+      Caso de Uso: Tecnologías
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crear-el-modelo-tecnologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear el Modelo Tecnología
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crear-la-relacion-many2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear la Relación Many2many
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vistas-y-menu-para-las-tecnologias" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vistas y Menú para las Tecnologías
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#widgets-para-many2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Widgets para Many2many
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-turno-gestor-de-cocina" class="md-nav__link">
+    <span class="md-ellipsis">
+      🧩 Tu Turno: Gestor de Cocina
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Tu Turno: Gestor de Cocina">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivos-y-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objetivos y Contexto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pasos-a-realizar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pasos a Realizar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificaciones-y-resultado-esperado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificaciones y Resultado Esperado
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enlaces-de-interes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enlaces de interés
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_03_campos_computados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos computados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_04_validaciones_valores_defecto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validaciones y valores por defecto
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_05_campos_computados_relacionales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos computados relacionales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_06_herencia_modelos_vistas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Herencia de modelos y vistas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_07_mejorando_vistas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mejorando las vistas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_08_botones_estados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Botones y Estados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_09_asistentes_wizards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asistentes (Wizards)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_10_grupos_seguridad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grupos y Seguridad
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Referencia Odoo 20
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Referencia Odoo 20
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r1_campos_modelos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R1. Campos y modelos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r2_vistas_widgets/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R2. Vistas y widgets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r3_dominios_contexto_orm/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R3. Dominios, contexto y ORM rápido
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r4_odoo20_vs_anteriores/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R4. Odoo 20 frente a versiones anteriores
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#campos-basicos-y-parametros" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos Básicos y Parámetros
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos Básicos y Parámetros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-campos-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tipos de Campos Básicos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametros-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parámetros Comunes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-de-campos-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejemplo de Campos Básicos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actualizando-las-vistas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Actualizando las Vistas
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relaciones-entre-modelos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Relaciones Entre Modelos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Relaciones Entre Modelos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#esquema-de-este-apartado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Esquema de este apartado
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-relacionales-many2one" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos Relacionales: Many2one
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos Relacionales: Many2one">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crear-el-modelo-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear el Modelo Sprint
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crear-la-relacion-many2one" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear la Relación Many2one
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-relacionales-one2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos Relacionales: One2many
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos Relacionales: One2many">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crear-la-relacion-one2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear la Relación One2many
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vistas-y-menu-para-los-sprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vistas y Menú para los Sprints
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos-relacionales-many2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos Relacionales: Many2many
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos Relacionales: Many2many">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#caso-de-uso-tecnologias" class="md-nav__link">
+    <span class="md-ellipsis">
+      Caso de Uso: Tecnologías
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crear-el-modelo-tecnologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear el Modelo Tecnología
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crear-la-relacion-many2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear la Relación Many2many
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vistas-y-menu-para-las-tecnologias" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vistas y Menú para las Tecnologías
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#widgets-para-many2many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Widgets para Many2many
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-turno-gestor-de-cocina" class="md-nav__link">
+    <span class="md-ellipsis">
+      🧩 Tu Turno: Gestor de Cocina
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Tu Turno: Gestor de Cocina">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivos-y-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objetivos y Contexto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pasos-a-realizar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pasos a Realizar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificaciones-y-resultado-esperado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificaciones y Resultado Esperado
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enlaces-de-interes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enlaces de interés
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="campos-basicos-y-relacionales">Campos Básicos y Relacionales</h1>
+<p>Seguimos con el ejemplo creado en la sección anterior. En este apartado veremos cómo añadir distintos <strong>campos básicos</strong> y <strong>relaciones</strong> a nuestros modelos en Odoo. No nos centraremos en vistas avanzadas, sino en entender la relación entre modelos y cómo mostrar estos campos en vistas sencillas.</p>
+<p>Partimos de un modelo <code>tasks_sergio.task</code> con dos campos: <code>name</code> y <code>description</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Documentación de desarrollo ORM</p>
+<p>Puedes consultar la <a href="https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html#reference-orm-fields">referencia de campos del ORM de Odoo 20</a> para más información sobre los campos disponibles y todos sus parámetros.</p>
+</div>
+<h2 id="campos-basicos-y-parametros">Campos Básicos y Parámetros</h2>
+<h3 id="tipos-de-campos-basicos">Tipos de Campos Básicos</h3>
+<p>Estos son los tipos de campo que más vamos a utilizar:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Para qué sirve</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fields.Char</code></td>
+<td>Texto corto (una línea)</td>
+<td>Nombre de una tarea</td>
+</tr>
+<tr>
+<td><code>fields.Text</code></td>
+<td>Texto largo (varias líneas)</td>
+<td>Descripción</td>
+</tr>
+<tr>
+<td><code>fields.Html</code></td>
+<td>Texto con formato (negrita, listas...)</td>
+<td>Notas con formato</td>
+</tr>
+<tr>
+<td><code>fields.Integer</code></td>
+<td>Número entero</td>
+<td>Minutos de preparación</td>
+</tr>
+<tr>
+<td><code>fields.Float</code></td>
+<td>Número decimal</td>
+<td>Horas estimadas, un precio sencillo</td>
+</tr>
+<tr>
+<td><code>fields.Monetary</code></td>
+<td>Importe en una moneda (necesita un campo de moneda)</td>
+<td>Importe de una factura</td>
+</tr>
+<tr>
+<td><code>fields.Boolean</code></td>
+<td>Verdadero o falso (casilla)</td>
+<td>¿Está finalizada?</td>
+</tr>
+<tr>
+<td><code>fields.Date</code></td>
+<td>Fecha (sin hora)</td>
+<td>Fecha de entrega</td>
+</tr>
+<tr>
+<td><code>fields.Datetime</code></td>
+<td>Fecha y hora</td>
+<td>Inicio de una tarea</td>
+</tr>
+<tr>
+<td><code>fields.Selection</code></td>
+<td>Una opción de una lista fija</td>
+<td>Prioridad: baja, media o alta</td>
+</tr>
+<tr>
+<td><code>fields.Image</code></td>
+<td>Imagen</td>
+<td>Logo de una tecnología</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parametros-comunes">Parámetros Comunes</h3>
+<p>Al crear un campo, puedes añadir parámetros que modifican su comportamiento:</p>
+<ul>
+<li><strong>string</strong>: Etiqueta que se muestra en la interfaz. Si no se indica, Odoo la genera a partir del nombre del campo (<code>start_date</code> → "Start Date"), por eso siempre la indicamos en castellano</li>
+<li><strong>required</strong>: Hace el campo obligatorio</li>
+<li><strong>readonly</strong>: Hace el campo de solo lectura (no editable desde la interfaz)</li>
+<li><strong>help</strong>: Mensaje de ayuda que aparece al pasar el cursor sobre la etiqueta del campo</li>
+</ul>
+<p>Recuerda lo que vimos en el apartado anterior: al añadir campos nuevos al modelo hay que <strong>actualizar el módulo</strong> (Aplicaciones → ⋮ → <strong>Actualizar</strong>). Reiniciar no es suficiente.</p>
+<h3 id="ejemplo-de-campos-basicos">Ejemplo de Campos Básicos</h3>
+<p>Vamos a añadir los siguientes campos al modelo de tareas:</p>
+<ul>
+<li><code>start_date</code>: fecha y hora de inicio, tipo <code>Datetime</code></li>
+<li><code>end_date</code>: fecha y hora de fin, tipo <code>Datetime</code></li>
+<li><code>is_done</code>: si la tarea está finalizada, tipo <code>Boolean</code></li>
+<li><code>priority</code>: prioridad de la tarea, tipo <code>Selection</code></li>
+</ul>
+<p>Además, añadiremos parámetros a todos los campos (tanto a los nuevos como a los existentes) para mejorar la usabilidad.</p>
+<div class="admonition tip">
+<p class="admonition-title">¿Y la fecha de creación?</p>
+<p>No hace falta crear un campo para la fecha de creación de la tarea: como vimos en el apartado anterior, Odoo ya añade automáticamente a todos los modelos los campos <code>create_date</code> (fecha de creación) y <code>write_date</code> (fecha de última modificación).</p>
+</div>
+<details class="note">
+<summary>models.py</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Task</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.task'</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Tarea de un proyecto'</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Introduzca el nombre de la tarea"</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Breve descripción de la tarea"</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de inicio"</span><span class="p">,</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de inicio de la tarea"</span><span class="p">)</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">end_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de fin"</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de finalización de la tarea"</span><span class="p">)</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="n">is_done</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Boolean</span><span class="p">(</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Finalizada"</span><span class="p">,</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Indica si la tarea ha sido finalizada o no"</span><span class="p">)</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="n">priority</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Selection</span><span class="p">(</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>        <span class="n">selection</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>            <span class="p">(</span><span class="s1">'low'</span><span class="p">,</span> <span class="s1">'Baja'</span><span class="p">),</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>            <span class="p">(</span><span class="s1">'medium'</span><span class="p">,</span> <span class="s1">'Media'</span><span class="p">),</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>            <span class="p">(</span><span class="s1">'high'</span><span class="p">,</span> <span class="s1">'Alta'</span><span class="p">),</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>        <span class="p">],</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Prioridad"</span><span class="p">,</span>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Prioridad de la tarea"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+<p>El campo <strong>Selection</strong> merece una explicación. Recibe una lista de opciones, y cada opción es una pareja <code>(valor, etiqueta)</code>:</p>
+<ul>
+<li>El <strong>valor</strong> (<code>'low'</code>, <code>'medium'</code>, <code>'high'</code>) es lo que se guarda en la base de datos y lo que usaremos en el código Python. Por eso lo escribimos en inglés y en minúsculas.</li>
+<li>La <strong>etiqueta</strong> (<code>'Baja'</code>, <code>'Media'</code>, <code>'Alta'</code>) es lo que ve el usuario en el desplegable.</li>
+</ul>
+<p>Una vez añadidos, <strong>actualizamos el módulo</strong> y comprobamos que todo funciona bien:</p>
+<ol>
+<li>Comprueba que aparecen los nuevos campos en el formulario</li>
+<li>Verifica que sale la ayuda al pasar el cursor sobre la etiqueta</li>
+<li>Comprueba que los campos obligatorios no te dejan guardar si están vacíos</li>
+<li>Comprueba que la prioridad se muestra como un desplegable con las tres opciones</li>
+</ol>
+<h3 id="actualizando-las-vistas">Actualizando las Vistas</h3>
+<p>Si no definimos una vista de formulario, Odoo genera una automáticamente con todos los campos, pero suele ser muy básica y poco organizada.</p>
+<p>Para personalizarla, vamos a editar el archivo <code>views/views.xml</code> y definir explícitamente qué campos queremos mostrar y cómo organizarlos.</p>
+<p><strong>Estrategia</strong>: copiar la vista <code>list</code> existente y adaptarla para crear una vista <code>form</code>:</p>
+<ul>
+<li>Cambiar el <code>id</code> (<code>task_view_form</code>) y el <code>name</code> (<code>tasks_sergio.task.form</code>)</li>
+<li>Cambiar <code>&lt;list&gt;</code> por <code>&lt;form&gt;</code></li>
+<li>Añadir <code>&lt;sheet&gt;</code> (la "hoja" blanca del formulario) y <code>&lt;group&gt;</code> para organizar los campos con su etiqueta</li>
+<li>Seleccionar qué campos mostrar en cada vista</li>
+</ul>
+<details class="note">
+<summary>views/views.xml (vistas de tareas)</summary>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cm">&lt;!-- Vista de lista --&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_view_list"</span><span class="nt">&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.task.list<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">&lt;list&gt;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"priority"</span><span class="nt">/&gt;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"is_done"</span><span class="nt">/&gt;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="cm">&lt;!-- Vista de formulario --&gt;</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_view_form"</span><span class="nt">&gt;</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.task.form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="nt">&lt;form&gt;</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">      </span><span class="nt">&lt;sheet&gt;</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">        </span><span class="nt">&lt;group&gt;</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"priority"</span><span class="nt">/&gt;</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"start_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"end_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"is_done"</span><span class="nt">/&gt;</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">        </span><span class="nt">&lt;/group&gt;</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">      </span><span class="nt">&lt;/sheet&gt;</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">    </span><span class="nt">&lt;/form&gt;</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">  </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="nt">&lt;/record&gt;</span>
+</span></code></pre></div>
+</details>
+<p>Observa que no todos los campos aparecen en todas las vistas. En este ejemplo:</p>
+<ul>
+<li><strong>Vista lista</strong>: 3 campos (nombre, prioridad y finalizada)</li>
+<li><strong>Vista formulario</strong>: todos los campos</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Nombre del modelo</p>
+<p>Es fundamental que el valor del campo <code>model</code> coincida exactamente con el <code>_name</code> del modelo Python. Si te equivocas, la actualización del módulo fallará.</p>
+</div>
+<p>Como hemos añadido una vista nueva (un registro XML nuevo), <strong>actualizamos el módulo</strong>. Comprueba que todo funciona correctamente y que puedes introducir valores en todos los campos.</p>
+<h2 id="relaciones-entre-modelos">Relaciones Entre Modelos</h2>
+<p>Las relaciones entre modelos (y por tanto entre tablas de la base de datos) se simplifican mucho gracias al <strong>ORM</strong>. Odoo proporciona tres tipos de campos relacionales:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Uso</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Many2one</strong></td>
+<td>Muchos a uno</td>
+<td>Muchas tareas → 1 sprint</td>
+</tr>
+<tr>
+<td><strong>One2many</strong></td>
+<td>Uno a muchos</td>
+<td>1 sprint → muchas tareas</td>
+</tr>
+<tr>
+<td><strong>Many2many</strong></td>
+<td>Muchos a muchos</td>
+<td>Tareas ↔ Tecnologías</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Gestión automática</p>
+<p>El ORM se encarga de crear las claves foráneas y, en el caso de las relaciones <strong>Many2many</strong>, también la tabla intermedia. No tienes que escribir nada de SQL.</p>
+</div>
+<p>Recuerda la convención de nombres del apartado anterior: los campos <strong>Many2one</strong> terminan en <code>_id</code> y los <strong>One2many</strong> y <strong>Many2many</strong> en <code>_ids</code>. Así, solo con leer el nombre del campo, sabemos si contiene un registro o varios.</p>
+<h3 id="esquema-de-este-apartado">Esquema de este apartado</h3>
+<p>Antes de programar, veamos qué parte del esquema entidad-relación del módulo vamos a construir hoy: <strong>Tarea</strong>, <strong>Sprint</strong> y <strong>Tecnología</strong>. Dentro de cada entidad aparecen los campos relacionales que crearemos, con su tipo:</p>
+<pre class="mermaid"><code>erDiagram
+    Sprint |o--o{ Tarea : "planifica"
+    Tarea }o--o{ Tecnología : "usa"
+    Sprint {
+        One2many task_ids
+    }
+    Tarea {
+        Many2one sprint_id
+        Many2many technology_ids
+    }
+    Tecnología {
+        Many2many task_ids
+    }</code></pre>
+<p>La cardinalidad de cada relación nos dice qué tipo de campo necesitamos en cada lado:</p>
+<table>
+<thead>
+<tr>
+<th>Relación</th>
+<th>Campo en Tarea</th>
+<th>Campo en el otro modelo</th>
+<th>¿Qué crea en la base de datos?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprint 1 — N Tarea</td>
+<td><code>sprint_id</code> (<strong>Many2one</strong>)</td>
+<td><code>task_ids</code> (<strong>One2many</strong>) en Sprint</td>
+<td>Una columna <code>sprint_id</code> en la tabla de tareas. El One2many no crea columna: es la vista inversa del Many2one</td>
+</tr>
+<tr>
+<td>Tarea N — M Tecnología</td>
+<td><code>technology_ids</code> (<strong>Many2many</strong>)</td>
+<td><code>task_ids</code> (<strong>Many2many</strong>) en Tecnología</td>
+<td>Una tabla intermedia con los ids de las dos</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Regla práctica</p>
+<p>La clave foránea siempre va en el lado <strong>muchos</strong>: cada tarea guarda el sprint al que pertenece, no al revés. Por eso el <strong>Many2one</strong> es el que crea la columna y el <strong>One2many</strong> necesita saber qué Many2one tiene que «mirar».</p>
+</div>
+<h2 id="campos-relacionales-many2one">Campos Relacionales: Many2one</h2>
+<p>Vamos a crear una relación <strong>Many2one</strong> entre tareas y sprints. Primero necesitamos entender qué es un sprint:</p>
+<div class="admonition note">
+<p class="admonition-title">Sprints y Tareas</p>
+<p>Un <strong>sprint</strong> es un ciclo de trabajo corto y repetitivo, típicamente de 1 a 4 semanas, en el que:</p>
+<ul>
+<li>Se planifican tareas específicas (historias de usuario, bugs, mejoras)</li>
+<li>Se ejecutan esas tareas con un objetivo claro</li>
+<li>Se revisa el trabajo realizado al final del sprint</li>
+<li>Se reflexiona sobre cómo mejorar en el siguiente sprint</li>
+</ul>
+<p>Un sprint contiene varias tareas (también llamadas issues, tickets o historias de usuario), que son las unidades de trabajo que deben completarse dentro del sprint.</p>
+</div>
+<h3 id="crear-el-modelo-sprint">Crear el Modelo Sprint</h3>
+<p>Vamos a crear un nuevo modelo <code>tasks_sergio.sprint</code> con los siguientes campos:</p>
+<ul>
+<li><code>name</code></li>
+<li><code>description</code></li>
+<li><code>start_date</code></li>
+<li><code>end_date</code></li>
+</ul>
+<p>Lo añadimos en el mismo fichero <code>models/models.py</code>, a continuación de la clase <code>Task</code>.</p>
+<p>Intenta generar el código tú mismo antes de mirar la solución. Es muy sencillo porque la mayoría de los campos son iguales a los del modelo de tareas.</p>
+<details class="note">
+<summary>Modelo Sprint en models.py</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Sprint</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.sprint'</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Sprint de un proyecto'</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Introduzca el nombre del sprint"</span><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">,</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Breve descripción del sprint"</span><span class="p">)</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de inicio"</span><span class="p">,</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de inicio del sprint"</span><span class="p">)</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">end_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de fin"</span><span class="p">,</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de finalización del sprint"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+<p>Como todo modelo nuevo, necesita su línea de <strong>permisos</strong>. Sin ella, nadie podrá verlo:</p>
+<details class="note">
+<summary>security/ir.access.csv</summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>id,name,model_id,group_id/id,operation,domain
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>access_task_user,tasks_sergio.task user,tasks_sergio.task,base.group_user,crud,
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>access_sprint_user,tasks_sergio.sprint user,tasks_sergio.sprint,base.group_user,crud,
+</span></code></pre></div>
+</details>
+<div class="admonition warning">
+<p class="admonition-title">Antes de continuar</p>
+<p><strong>Actualiza el módulo</strong> para asegurarte de que el nuevo modelo se crea correctamente en la base de datos. Puedes comprobarlo en <strong>Ajustes → Técnico → Estructura de la base de datos → Modelos</strong>.</p>
+</div>
+<h3 id="crear-la-relacion-many2one">Crear la Relación Many2one</h3>
+<p>Una vez tenemos el modelo Sprint, podemos relacionarlo con las tareas. Añadimos un campo <code>sprint_id</code> en el modelo <code>Task</code>:</p>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo de creación de campo Many2one</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">sprint_id</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2one</span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="s1">'tasks_sergio.sprint'</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Sprint"</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">ondelete</span><span class="o">=</span><span class="s1">'set null'</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">help</span><span class="o">=</span><span class="s2">"Sprint al que pertenece esta tarea"</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<p><strong>Explicación de los parámetros</strong>:</p>
+<ul>
+<li><code>sprint_id</code>: Nombre del campo en el modelo actual. En la base de datos será una columna <code>sprint_id</code> con el <code>id</code> del sprint (una clave foránea)</li>
+<li><code>fields.Many2one(...)</code>: Define una relación de muchos a uno</li>
+<li><code>'tasks_sergio.sprint'</code>: Modelo destino de la relación (su <code>_name</code>)</li>
+<li><code>string="Sprint"</code>: Etiqueta en la interfaz de usuario</li>
+<li><code>ondelete='set null'</code>: Qué pasa con la tarea si se elimina su sprint</li>
+<li><code>help</code>: Texto de ayuda</li>
+</ul>
+<p><strong>Opciones de <code>ondelete</code></strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set null</code></td>
+<td>El campo de la tarea se queda vacío y la tarea se conserva. Es el valor por defecto</td>
+</tr>
+<tr>
+<td><code>cascade</code></td>
+<td>Al eliminar el sprint se eliminan también sus tareas</td>
+</tr>
+<tr>
+<td><code>restrict</code></td>
+<td>Impide eliminar un sprint que tenga tareas</td>
+</tr>
+</tbody>
+</table>
+<p>Con esta simple línea, el <strong>ORM</strong> gestiona automáticamente toda la relación entre los modelos.</p>
+<p>Para verlo, añadimos el campo a las vistas de tareas: en la vista lista y en el formulario.</p>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"sprint_id"</span><span class="nt">/&gt;</span>
+</span></code></pre></div>
+<p><strong>Actualiza el módulo</strong> y observa que:</p>
+<ul>
+<li>Ya tienes el nuevo campo <strong>Sprint</strong> en el formulario de tareas</li>
+<li>Puedes seleccionar un sprint existente en un desplegable</li>
+<li>Puedes crear nuevos sprints directamente desde el formulario de tareas, escribiendo un nombre nuevo y pulsando <strong>Crear</strong></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">¿Cómo sabe Odoo qué texto mostrar del sprint?</p>
+<p>En el desplegable y en la lista, Odoo muestra el campo <code>name</code> del sprint. Por eso es tan importante que <strong>todos</strong> nuestros modelos tengan un campo <code>name</code>. Si un modelo no lo tuviera, Odoo mostraría algo poco útil como <code>tasks_sergio.sprint,1</code>. Cuando el campo que identifica el registro tiene otro nombre, se le puede indicar a Odoo con el atributo <code>_rec_name</code> del modelo (por ejemplo, <code>_rec_name = 'code'</code>).</p>
+</div>
+<h2 id="campos-relacionales-one2many">Campos Relacionales: One2many</h2>
+<p>La relación <strong>One2many</strong> es la inversa de <strong>Many2one</strong>. Permite que desde un registro "padre" (el sprint) podamos ver y gestionar todos sus registros "hijos" (las tareas).</p>
+<p>En la práctica, esto significa que desde el formulario de un sprint podremos ver todas las tareas que le pertenecen.</p>
+<h3 id="crear-la-relacion-one2many">Crear la Relación One2many</h3>
+<p>Añadimos un campo <code>task_ids</code> en el modelo <code>Sprint</code>:</p>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo de creación de campo One2many</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">task_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">One2many</span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="s1">'tasks_sergio.task'</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s1">'sprint_id'</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Tareas del sprint"</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<p><strong>Explicación de los parámetros</strong>:</p>
+<ul>
+<li><code>task_ids</code>: Nombre del campo en el modelo actual</li>
+<li><code>'tasks_sergio.task'</code>: Modelo relacionado (tareas)</li>
+<li><code>'sprint_id'</code>: <strong>Campo inverso</strong> en el modelo de tareas (el Many2one que creamos antes)</li>
+<li><code>string="Tareas del sprint"</code>: Etiqueta en la interfaz</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Campo inverso obligatorio</p>
+<p>El segundo parámetro (<code>'sprint_id'</code>) es <strong>imprescindible</strong> y debe coincidir exactamente con el nombre del campo Many2one en el modelo de tareas. Si no existe o está mal escrito, la actualización dará error.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Un One2many no crea ninguna columna</p>
+<p>Si revisas la tabla <code>tasks_sergio_sprint</code> en la base de datos, verás que <strong>no</strong> tiene ninguna columna <code>task_ids</code>. La información ya está guardada en la columna <code>sprint_id</code> de la tabla de tareas: el One2many es solo una forma cómoda de consultarla desde el otro lado.</p>
+</div>
+<h3 id="vistas-y-menu-para-los-sprints">Vistas y Menú para los Sprints</h3>
+<p>Para poder trabajar con los sprints, necesitamos sus vistas, su acción y su opción de menú. Es exactamente lo mismo que hicimos para las tareas, así que aquí tienes el código base para copiarlo y centrarnos en lo nuevo: el campo <code>task_ids</code> en el formulario.</p>
+<details class="note">
+<summary>Código base: vistas, acción y menú de sprints</summary>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cm">&lt;!-- Vista de lista de sprints --&gt;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"sprint_view_list"</span><span class="nt">&gt;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.sprint.list<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.sprint<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="nt">&lt;list&gt;</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"start_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"end_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">    </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">  </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="cm">&lt;!-- Vista de formulario de sprints --&gt;</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"sprint_view_form"</span><span class="nt">&gt;</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.sprint.form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.sprint<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="w">    </span><span class="nt">&lt;form&gt;</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">      </span><span class="nt">&lt;sheet&gt;</span>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="w">        </span><span class="nt">&lt;group&gt;</span>
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"start_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"end_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="w">        </span><span class="nt">&lt;/group&gt;</span>
+</span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="w">        </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"task_ids"</span><span class="nt">/&gt;</span>
+</span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="w">      </span><span class="nt">&lt;/sheet&gt;</span>
+</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a><span class="w">    </span><span class="nt">&lt;/form&gt;</span>
+</span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="w">  </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>
+</span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="cm">&lt;!-- Acción de sprints --&gt;</span>
+</span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="w"> </span><span class="na">id=</span><span class="s">"sprint_action"</span><span class="nt">&gt;</span>
+</span><span id="__span-7-35"><a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Sprints<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-7-36"><a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>tasks_sergio.sprint<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-7-37"><a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>list,form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-7-38"><a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a><span class="nt">&lt;/record&gt;</span>
+</span></code></pre></div>
+<p>Y en la zona de menús, debajo del menú de tareas:</p>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Sprints"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_sprints"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_management"</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">          </span><span class="na">action=</span><span class="s">"sprint_action"</span><span class="w"> </span><span class="na">sequence=</span><span class="s">"20"</span><span class="nt">/&gt;</span>
+</span></code></pre></div>
+<p>Añade también <code>sequence="10"</code> al menú de Tareas para que aparezca el primero.</p>
+</details>
+<p>Fíjate en que el campo <code>task_ids</code> lo hemos puesto <strong>fuera</strong> del <code>&lt;group&gt;</code>: así ocupa todo el ancho del formulario y se muestra como una tabla con las tareas del sprint.</p>
+<p>Gracias a esta definición, desde el formulario de un sprint podemos:</p>
+<ul>
+<li>Ver todas las tareas relacionadas</li>
+<li>Crear nuevas tareas directamente (<strong>Añadir una línea</strong>)</li>
+<li>Editar o eliminar tareas existentes</li>
+</ul>
+<p>Ejemplo visual de la relación:</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/13_EjemploOne2Many.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/13_EjemploOne2Many.png" width="75%"></a>
+<br>
+<figcaption>Ejemplo de relación One2many: desde un Sprint se ven todas sus Tareas</figcaption>
+</figure>
+<h2 id="campos-relacionales-many2many">Campos Relacionales: Many2many</h2>
+<p>Los <strong>campos relacionales Many2many</strong> permiten establecer una relación de muchos a muchos entre dos modelos. Esto significa que un registro de un modelo puede estar vinculado a varios registros de otro modelo, y viceversa.</p>
+<p><strong>Ejemplo</strong>: Un estudiante puede estar inscrito en varios cursos, y cada curso puede tener varios estudiantes.</p>
+<h3 id="caso-de-uso-tecnologias">Caso de Uso: Tecnologías</h3>
+<p>Vamos a crear un modelo <strong>Tecnología</strong> que liste las diferentes tecnologías que pueden usarse en una tarea (Python, Java, JavaScript, PostgreSQL, etc.). De esta forma:</p>
+<ul>
+<li>Una tarea puede requerir muchas tecnologías</li>
+<li>Cada tecnología puede usarse en muchas tareas</li>
+</ul>
+<h3 id="crear-el-modelo-tecnologia">Crear el Modelo Tecnología</h3>
+<p>Crea un modelo <code>tasks_sergio.technology</code> con los siguientes campos:</p>
+<ul>
+<li><code>name</code></li>
+<li><code>description</code></li>
+<li><code>image</code>: el logo de la tecnología, de 256x256 píxeles como máximo</li>
+</ul>
+<details class="note">
+<summary>Modelo Tecnología en models.py</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Technology</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.technology'</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Tecnología'</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Nombre de la tecnología"</span><span class="p">)</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">,</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Breve descripción de la tecnología"</span><span class="p">)</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Logo"</span><span class="p">,</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="n">max_width</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>        <span class="n">max_height</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Logo de la tecnología"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+<div class="admonition note">
+<p class="admonition-title">Campo Image</p>
+<p>Los parámetros <code>max_width</code> y <code>max_height</code> redimensionan automáticamente la imagen si es mayor. Odoo no guarda la imagen en la tabla del modelo, sino como un <strong>adjunto</strong> en el <em>filestore</em> (la carpeta de datos de Odoo, en nuestro caso el volumen <code>odoo-data</code>).</p>
+</div>
+<p>No te olvides de añadir su línea de permisos en <code>security/ir.access.csv</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>access_technology_user,tasks_sergio.technology user,tasks_sergio.technology,base.group_user,crud,
+</span></code></pre></div>
+<h3 id="crear-la-relacion-many2many">Crear la Relación Many2many</h3>
+<p>Ahora creamos un campo en cada modelo para establecer la relación en los dos sentidos.</p>
+<p><strong>En el modelo Task</strong>:</p>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo de creación de campo Many2many. Tecnologías</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">technology_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2many</span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="s1">'tasks_sergio.technology'</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Tecnologías"</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">help</span><span class="o">=</span><span class="s2">"Tecnologías que se usan en esta tarea"</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<p><strong>En el modelo Technology</strong> (relación inversa):</p>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo de creación de campo Many2many. Tareas</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">task_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2many</span><span class="p">(</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="s1">'tasks_sergio.task'</span><span class="p">,</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Tareas"</span><span class="p">,</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">help</span><span class="o">=</span><span class="s2">"Tareas en las que se usa esta tecnología"</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<p>Así de sencillo. Al actualizar el módulo, Odoo crea automáticamente una <strong>tabla intermedia</strong> con un nombre formado por las dos tablas en orden alfabético, <code>tasks_sergio_task_tasks_sergio_technology_rel</code>, con dos columnas: <code>tasks_sergio_task_id</code> y <code>tasks_sergio_technology_id</code>. Como el nombre se genera igual desde los dos modelos, ambos campos comparten la misma tabla y la relación funciona en los dos sentidos: si añades Python a una tarea, la tarea aparecerá en la ficha de Python.</p>
+<details class="tip">
+<summary>Ampliación: indicar la tabla intermedia explícitamente</summary>
+<p>Si quieres controlar el nombre de la tabla intermedia y de sus columnas, o si necesitas <strong>dos</strong> relaciones Many2many distintas entre los mismos modelos (en ese caso es obligatorio, porque si no compartirían tabla), puedes indicarlos con parámetros:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># En Task</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">technology_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2many</span><span class="p">(</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">comodel_name</span><span class="o">=</span><span class="s1">'tasks_sergio.technology'</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">relation</span><span class="o">=</span><span class="s1">'task_technology_rel'</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">column1</span><span class="o">=</span><span class="s1">'task_id'</span><span class="p">,</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">column2</span><span class="o">=</span><span class="s1">'technology_id'</span><span class="p">,</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Tecnologías"</span><span class="p">)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1"># En Technology</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="n">task_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2many</span><span class="p">(</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="n">comodel_name</span><span class="o">=</span><span class="s1">'tasks_sergio.task'</span><span class="p">,</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    <span class="n">relation</span><span class="o">=</span><span class="s1">'task_technology_rel'</span><span class="p">,</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    <span class="n">column1</span><span class="o">=</span><span class="s1">'technology_id'</span><span class="p">,</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="n">column2</span><span class="o">=</span><span class="s1">'task_id'</span><span class="p">,</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    <span class="n">string</span><span class="o">=</span><span class="s2">"Tareas"</span><span class="p">)</span>
+</span></code></pre></div>
+<ul>
+<li><code>comodel_name</code>: Modelo con el que se relaciona</li>
+<li><code>relation</code>: Nombre de la tabla intermedia en la base de datos</li>
+<li><code>column1</code>: Columna de la tabla intermedia que apunta al modelo <strong>actual</strong></li>
+<li><code>column2</code>: Columna que apunta al <strong>otro</strong> modelo</li>
+</ul>
+<p>Fíjate en que <code>relation</code> es <strong>idéntico</strong> en los dos modelos, y que <code>column1</code> y <code>column2</code> están <strong>intercambiados</strong>: cada modelo indica primero su propia columna.</p>
+<p>Puedes comprobar la tabla desde psql con <code>\d task_technology_rel</code>.</p>
+</details>
+<h3 id="vistas-y-menu-para-las-tecnologias">Vistas y Menú para las Tecnologías</h3>
+<p>De nuevo, te damos el código base de las vistas, la acción y el menú:</p>
+<details class="note">
+<summary>Código base: vistas, acción y menú de tecnologías</summary>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="cm">&lt;!-- Vista de lista de tecnologías --&gt;</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"technology_view_list"</span><span class="nt">&gt;</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.technology.list<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.technology<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="nt">&lt;list&gt;</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">  </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="cm">&lt;!-- Vista de formulario de tecnologías --&gt;</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"technology_view_form"</span><span class="nt">&gt;</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.technology.form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.technology<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="w">    </span><span class="nt">&lt;form&gt;</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="w">      </span><span class="nt">&lt;sheet&gt;</span>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="w">        </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"image"</span><span class="w"> </span><span class="na">widget=</span><span class="s">"image"</span><span class="w"> </span><span class="na">class=</span><span class="s">"oe_avatar"</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="w">        </span><span class="nt">&lt;group&gt;</span>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-24"><a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"task_ids"</span><span class="w"> </span><span class="na">widget=</span><span class="s">"many2many_tags"</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-25"><a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a><span class="w">        </span><span class="nt">&lt;/group&gt;</span>
+</span><span id="__span-14-26"><a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a><span class="w">      </span><span class="nt">&lt;/sheet&gt;</span>
+</span><span id="__span-14-27"><a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a><span class="w">    </span><span class="nt">&lt;/form&gt;</span>
+</span><span id="__span-14-28"><a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a><span class="w">  </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-14-29"><a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-14-30"><a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a>
+</span><span id="__span-14-31"><a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a><span class="cm">&lt;!-- Acción de tecnologías --&gt;</span>
+</span><span id="__span-14-32"><a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="w"> </span><span class="na">id=</span><span class="s">"technology_action"</span><span class="nt">&gt;</span>
+</span><span id="__span-14-33"><a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Tecnologías<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-14-34"><a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>tasks_sergio.technology<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-14-35"><a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>list,form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-14-36"><a id="__codelineno-14-36" name="__codelineno-14-36" href="#__codelineno-14-36"></a><span class="nt">&lt;/record&gt;</span>
+</span></code></pre></div>
+<p>Y en la zona de menús:</p>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tecnologías"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_technologies"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_management"</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">          </span><span class="na">action=</span><span class="s">"technology_action"</span><span class="w"> </span><span class="na">sequence=</span><span class="s">"30"</span><span class="nt">/&gt;</span>
+</span></code></pre></div>
+<p>El widget <code>image</code> con la clase <code>oe_avatar</code> muestra el logo como una imagen pequeña en la esquina superior derecha del formulario.</p>
+</details>
+<p>Y en el formulario de tareas añadimos el campo <code>technology_ids</code>.</p>
+<h3 id="widgets-para-many2many">Widgets para Many2many</h3>
+<p>Al añadir el campo en la vista, puedes usar diferentes <strong>widgets</strong> para cambiar su apariencia:</p>
+<p><strong>Widget por defecto</strong> (una tabla con los registros relacionados):
+</p><div class="language-xml highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"technology_ids"</span><span class="nt">/&gt;</span>
+</span></code></pre></div><p></p>
+<p><strong>Widget de etiquetas</strong> (recomendado para Many2many):
+</p><div class="language-xml highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"technology_ids"</span><span class="w"> </span><span class="na">widget=</span><span class="s">"many2many_tags"</span><span class="nt">/&gt;</span>
+</span></code></pre></div><p></p>
+<p>El widget <code>many2many_tags</code> muestra cada tecnología como una etiqueta (<em>tag</em>), siendo más visual y compacto. Pruébalos los dos en el formulario de tareas y quédate con el de etiquetas.</p>
+<div class="admonition tip">
+<p class="admonition-title">Más widgets disponibles</p>
+<p>Puedes consultar todos los <a href="https://www.odoo.com/documentation/20.0/developer/reference/frontend/javascript_reference.html#reference-js-widgets">widgets de campo disponibles en la documentación oficial</a>. Veremos más en el apartado de mejora de vistas.</p>
+</div>
+<p>Gracias a esta configuración, es posible seleccionar y gestionar fácilmente las tecnologías asociadas a una tarea desde su formulario, y ver desde cada tecnología en qué tareas se usa.</p>
+<details class="note">
+<summary>Código completo de la sesión</summary>
+<p><strong><code>models/models.py</code></strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Task</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.task'</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Tarea de un proyecto'</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">,</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Introduzca el nombre de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">,</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Breve descripción de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de inicio"</span><span class="p">,</span>
+</span><span id="__span-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-18-20"><a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de inicio de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-21"><a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>
+</span><span id="__span-18-22"><a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>    <span class="n">end_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-18-23"><a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de fin"</span><span class="p">,</span>
+</span><span id="__span-18-24"><a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de finalización de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-25"><a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>
+</span><span id="__span-18-26"><a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a>    <span class="n">is_done</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Boolean</span><span class="p">(</span>
+</span><span id="__span-18-27"><a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Finalizada"</span><span class="p">,</span>
+</span><span id="__span-18-28"><a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Indica si la tarea ha sido finalizada o no"</span><span class="p">)</span>
+</span><span id="__span-18-29"><a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>
+</span><span id="__span-18-30"><a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a>    <span class="n">priority</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Selection</span><span class="p">(</span>
+</span><span id="__span-18-31"><a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a>        <span class="n">selection</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-18-32"><a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a>            <span class="p">(</span><span class="s1">'low'</span><span class="p">,</span> <span class="s1">'Baja'</span><span class="p">),</span>
+</span><span id="__span-18-33"><a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a>            <span class="p">(</span><span class="s1">'medium'</span><span class="p">,</span> <span class="s1">'Media'</span><span class="p">),</span>
+</span><span id="__span-18-34"><a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a>            <span class="p">(</span><span class="s1">'high'</span><span class="p">,</span> <span class="s1">'Alta'</span><span class="p">),</span>
+</span><span id="__span-18-35"><a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a>        <span class="p">],</span>
+</span><span id="__span-18-36"><a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Prioridad"</span><span class="p">,</span>
+</span><span id="__span-18-37"><a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Prioridad de la tarea"</span><span class="p">)</span>
+</span><span id="__span-18-38"><a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a>
+</span><span id="__span-18-39"><a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a>    <span class="n">sprint_id</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2one</span><span class="p">(</span>
+</span><span id="__span-18-40"><a id="__codelineno-18-40" name="__codelineno-18-40" href="#__codelineno-18-40"></a>        <span class="s1">'tasks_sergio.sprint'</span><span class="p">,</span>
+</span><span id="__span-18-41"><a id="__codelineno-18-41" name="__codelineno-18-41" href="#__codelineno-18-41"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Sprint"</span><span class="p">,</span>
+</span><span id="__span-18-42"><a id="__codelineno-18-42" name="__codelineno-18-42" href="#__codelineno-18-42"></a>        <span class="n">ondelete</span><span class="o">=</span><span class="s1">'set null'</span><span class="p">,</span>
+</span><span id="__span-18-43"><a id="__codelineno-18-43" name="__codelineno-18-43" href="#__codelineno-18-43"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Sprint al que pertenece esta tarea"</span><span class="p">)</span>
+</span><span id="__span-18-44"><a id="__codelineno-18-44" name="__codelineno-18-44" href="#__codelineno-18-44"></a>
+</span><span id="__span-18-45"><a id="__codelineno-18-45" name="__codelineno-18-45" href="#__codelineno-18-45"></a>    <span class="n">technology_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2many</span><span class="p">(</span>
+</span><span id="__span-18-46"><a id="__codelineno-18-46" name="__codelineno-18-46" href="#__codelineno-18-46"></a>        <span class="s1">'tasks_sergio.technology'</span><span class="p">,</span>
+</span><span id="__span-18-47"><a id="__codelineno-18-47" name="__codelineno-18-47" href="#__codelineno-18-47"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Tecnologías"</span><span class="p">,</span>
+</span><span id="__span-18-48"><a id="__codelineno-18-48" name="__codelineno-18-48" href="#__codelineno-18-48"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Tecnologías que se usan en esta tarea"</span><span class="p">)</span>
+</span><span id="__span-18-49"><a id="__codelineno-18-49" name="__codelineno-18-49" href="#__codelineno-18-49"></a>
+</span><span id="__span-18-50"><a id="__codelineno-18-50" name="__codelineno-18-50" href="#__codelineno-18-50"></a>
+</span><span id="__span-18-51"><a id="__codelineno-18-51" name="__codelineno-18-51" href="#__codelineno-18-51"></a><span class="k">class</span><span class="w"> </span><span class="nc">Sprint</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-18-52"><a id="__codelineno-18-52" name="__codelineno-18-52" href="#__codelineno-18-52"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.sprint'</span>
+</span><span id="__span-18-53"><a id="__codelineno-18-53" name="__codelineno-18-53" href="#__codelineno-18-53"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Sprint de un proyecto'</span>
+</span><span id="__span-18-54"><a id="__codelineno-18-54" name="__codelineno-18-54" href="#__codelineno-18-54"></a>
+</span><span id="__span-18-55"><a id="__codelineno-18-55" name="__codelineno-18-55" href="#__codelineno-18-55"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span>
+</span><span id="__span-18-56"><a id="__codelineno-18-56" name="__codelineno-18-56" href="#__codelineno-18-56"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">,</span>
+</span><span id="__span-18-57"><a id="__codelineno-18-57" name="__codelineno-18-57" href="#__codelineno-18-57"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-18-58"><a id="__codelineno-18-58" name="__codelineno-18-58" href="#__codelineno-18-58"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Introduzca el nombre del sprint"</span><span class="p">)</span>
+</span><span id="__span-18-59"><a id="__codelineno-18-59" name="__codelineno-18-59" href="#__codelineno-18-59"></a>
+</span><span id="__span-18-60"><a id="__codelineno-18-60" name="__codelineno-18-60" href="#__codelineno-18-60"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span>
+</span><span id="__span-18-61"><a id="__codelineno-18-61" name="__codelineno-18-61" href="#__codelineno-18-61"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">,</span>
+</span><span id="__span-18-62"><a id="__codelineno-18-62" name="__codelineno-18-62" href="#__codelineno-18-62"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Breve descripción del sprint"</span><span class="p">)</span>
+</span><span id="__span-18-63"><a id="__codelineno-18-63" name="__codelineno-18-63" href="#__codelineno-18-63"></a>
+</span><span id="__span-18-64"><a id="__codelineno-18-64" name="__codelineno-18-64" href="#__codelineno-18-64"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-18-65"><a id="__codelineno-18-65" name="__codelineno-18-65" href="#__codelineno-18-65"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de inicio"</span><span class="p">,</span>
+</span><span id="__span-18-66"><a id="__codelineno-18-66" name="__codelineno-18-66" href="#__codelineno-18-66"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-18-67"><a id="__codelineno-18-67" name="__codelineno-18-67" href="#__codelineno-18-67"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de inicio del sprint"</span><span class="p">)</span>
+</span><span id="__span-18-68"><a id="__codelineno-18-68" name="__codelineno-18-68" href="#__codelineno-18-68"></a>
+</span><span id="__span-18-69"><a id="__codelineno-18-69" name="__codelineno-18-69" href="#__codelineno-18-69"></a>    <span class="n">end_date</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span>
+</span><span id="__span-18-70"><a id="__codelineno-18-70" name="__codelineno-18-70" href="#__codelineno-18-70"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Fecha de fin"</span><span class="p">,</span>
+</span><span id="__span-18-71"><a id="__codelineno-18-71" name="__codelineno-18-71" href="#__codelineno-18-71"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Fecha y hora de finalización del sprint"</span><span class="p">)</span>
+</span><span id="__span-18-72"><a id="__codelineno-18-72" name="__codelineno-18-72" href="#__codelineno-18-72"></a>
+</span><span id="__span-18-73"><a id="__codelineno-18-73" name="__codelineno-18-73" href="#__codelineno-18-73"></a>    <span class="n">task_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">One2many</span><span class="p">(</span>
+</span><span id="__span-18-74"><a id="__codelineno-18-74" name="__codelineno-18-74" href="#__codelineno-18-74"></a>        <span class="s1">'tasks_sergio.task'</span><span class="p">,</span>
+</span><span id="__span-18-75"><a id="__codelineno-18-75" name="__codelineno-18-75" href="#__codelineno-18-75"></a>        <span class="s1">'sprint_id'</span><span class="p">,</span>
+</span><span id="__span-18-76"><a id="__codelineno-18-76" name="__codelineno-18-76" href="#__codelineno-18-76"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Tareas del sprint"</span><span class="p">)</span>
+</span><span id="__span-18-77"><a id="__codelineno-18-77" name="__codelineno-18-77" href="#__codelineno-18-77"></a>
+</span><span id="__span-18-78"><a id="__codelineno-18-78" name="__codelineno-18-78" href="#__codelineno-18-78"></a>
+</span><span id="__span-18-79"><a id="__codelineno-18-79" name="__codelineno-18-79" href="#__codelineno-18-79"></a><span class="k">class</span><span class="w"> </span><span class="nc">Technology</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-18-80"><a id="__codelineno-18-80" name="__codelineno-18-80" href="#__codelineno-18-80"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.technology'</span>
+</span><span id="__span-18-81"><a id="__codelineno-18-81" name="__codelineno-18-81" href="#__codelineno-18-81"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Tecnología'</span>
+</span><span id="__span-18-82"><a id="__codelineno-18-82" name="__codelineno-18-82" href="#__codelineno-18-82"></a>
+</span><span id="__span-18-83"><a id="__codelineno-18-83" name="__codelineno-18-83" href="#__codelineno-18-83"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span>
+</span><span id="__span-18-84"><a id="__codelineno-18-84" name="__codelineno-18-84" href="#__codelineno-18-84"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">,</span>
+</span><span id="__span-18-85"><a id="__codelineno-18-85" name="__codelineno-18-85" href="#__codelineno-18-85"></a>        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-18-86"><a id="__codelineno-18-86" name="__codelineno-18-86" href="#__codelineno-18-86"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Nombre de la tecnología"</span><span class="p">)</span>
+</span><span id="__span-18-87"><a id="__codelineno-18-87" name="__codelineno-18-87" href="#__codelineno-18-87"></a>
+</span><span id="__span-18-88"><a id="__codelineno-18-88" name="__codelineno-18-88" href="#__codelineno-18-88"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span>
+</span><span id="__span-18-89"><a id="__codelineno-18-89" name="__codelineno-18-89" href="#__codelineno-18-89"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">,</span>
+</span><span id="__span-18-90"><a id="__codelineno-18-90" name="__codelineno-18-90" href="#__codelineno-18-90"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Breve descripción de la tecnología"</span><span class="p">)</span>
+</span><span id="__span-18-91"><a id="__codelineno-18-91" name="__codelineno-18-91" href="#__codelineno-18-91"></a>
+</span><span id="__span-18-92"><a id="__codelineno-18-92" name="__codelineno-18-92" href="#__codelineno-18-92"></a>    <span class="n">image</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span>
+</span><span id="__span-18-93"><a id="__codelineno-18-93" name="__codelineno-18-93" href="#__codelineno-18-93"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Logo"</span><span class="p">,</span>
+</span><span id="__span-18-94"><a id="__codelineno-18-94" name="__codelineno-18-94" href="#__codelineno-18-94"></a>        <span class="n">max_width</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+</span><span id="__span-18-95"><a id="__codelineno-18-95" name="__codelineno-18-95" href="#__codelineno-18-95"></a>        <span class="n">max_height</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+</span><span id="__span-18-96"><a id="__codelineno-18-96" name="__codelineno-18-96" href="#__codelineno-18-96"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Logo de la tecnología"</span><span class="p">)</span>
+</span><span id="__span-18-97"><a id="__codelineno-18-97" name="__codelineno-18-97" href="#__codelineno-18-97"></a>
+</span><span id="__span-18-98"><a id="__codelineno-18-98" name="__codelineno-18-98" href="#__codelineno-18-98"></a>    <span class="n">task_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Many2many</span><span class="p">(</span>
+</span><span id="__span-18-99"><a id="__codelineno-18-99" name="__codelineno-18-99" href="#__codelineno-18-99"></a>        <span class="s1">'tasks_sergio.task'</span><span class="p">,</span>
+</span><span id="__span-18-100"><a id="__codelineno-18-100" name="__codelineno-18-100" href="#__codelineno-18-100"></a>        <span class="n">string</span><span class="o">=</span><span class="s2">"Tareas"</span><span class="p">,</span>
+</span><span id="__span-18-101"><a id="__codelineno-18-101" name="__codelineno-18-101" href="#__codelineno-18-101"></a>        <span class="n">help</span><span class="o">=</span><span class="s2">"Tareas en las que se usa esta tecnología"</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong><code>security/ir.access.csv</code></strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>id,name,model_id,group_id/id,operation,domain
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>access_task_user,tasks_sergio.task user,tasks_sergio.task,base.group_user,crud,
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>access_sprint_user,tasks_sergio.sprint user,tasks_sergio.sprint,base.group_user,crud,
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>access_technology_user,tasks_sergio.technology user,tasks_sergio.technology,base.group_user,crud,
+</span></code></pre></div>
+<p><strong><code>views/views.xml</code></strong></p>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nt">&lt;odoo&gt;</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="nt">&lt;data&gt;</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="cm">&lt;!-- ==================== TAREAS ==================== --&gt;</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_view_list"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.task.list<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">        </span><span class="nt">&lt;list&gt;</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"priority"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"sprint_id"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"is_done"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="w">        </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="w">      </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>
+</span><span id="__span-20-17"><a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_view_form"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-18"><a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.task.form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-19"><a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-20"><a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-21"><a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a><span class="w">        </span><span class="nt">&lt;form&gt;</span>
+</span><span id="__span-20-22"><a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a><span class="w">          </span><span class="nt">&lt;sheet&gt;</span>
+</span><span id="__span-20-23"><a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a><span class="w">            </span><span class="nt">&lt;group&gt;</span>
+</span><span id="__span-20-24"><a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-25"><a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-26"><a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"priority"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-27"><a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"start_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-28"><a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"end_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-29"><a id="__codelineno-20-29" name="__codelineno-20-29" href="#__codelineno-20-29"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"is_done"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-30"><a id="__codelineno-20-30" name="__codelineno-20-30" href="#__codelineno-20-30"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"sprint_id"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-31"><a id="__codelineno-20-31" name="__codelineno-20-31" href="#__codelineno-20-31"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"technology_ids"</span><span class="w"> </span><span class="na">widget=</span><span class="s">"many2many_tags"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-32"><a id="__codelineno-20-32" name="__codelineno-20-32" href="#__codelineno-20-32"></a><span class="w">            </span><span class="nt">&lt;/group&gt;</span>
+</span><span id="__span-20-33"><a id="__codelineno-20-33" name="__codelineno-20-33" href="#__codelineno-20-33"></a><span class="w">          </span><span class="nt">&lt;/sheet&gt;</span>
+</span><span id="__span-20-34"><a id="__codelineno-20-34" name="__codelineno-20-34" href="#__codelineno-20-34"></a><span class="w">        </span><span class="nt">&lt;/form&gt;</span>
+</span><span id="__span-20-35"><a id="__codelineno-20-35" name="__codelineno-20-35" href="#__codelineno-20-35"></a><span class="w">      </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-36"><a id="__codelineno-20-36" name="__codelineno-20-36" href="#__codelineno-20-36"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-37"><a id="__codelineno-20-37" name="__codelineno-20-37" href="#__codelineno-20-37"></a>
+</span><span id="__span-20-38"><a id="__codelineno-20-38" name="__codelineno-20-38" href="#__codelineno-20-38"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_action"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-39"><a id="__codelineno-20-39" name="__codelineno-20-39" href="#__codelineno-20-39"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Tareas<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-40"><a id="__codelineno-20-40" name="__codelineno-20-40" href="#__codelineno-20-40"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-41"><a id="__codelineno-20-41" name="__codelineno-20-41" href="#__codelineno-20-41"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>list,form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-42"><a id="__codelineno-20-42" name="__codelineno-20-42" href="#__codelineno-20-42"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-43"><a id="__codelineno-20-43" name="__codelineno-20-43" href="#__codelineno-20-43"></a>
+</span><span id="__span-20-44"><a id="__codelineno-20-44" name="__codelineno-20-44" href="#__codelineno-20-44"></a><span class="w">    </span><span class="cm">&lt;!-- ==================== SPRINTS ==================== --&gt;</span>
+</span><span id="__span-20-45"><a id="__codelineno-20-45" name="__codelineno-20-45" href="#__codelineno-20-45"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"sprint_view_list"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-46"><a id="__codelineno-20-46" name="__codelineno-20-46" href="#__codelineno-20-46"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.sprint.list<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-47"><a id="__codelineno-20-47" name="__codelineno-20-47" href="#__codelineno-20-47"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.sprint<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-48"><a id="__codelineno-20-48" name="__codelineno-20-48" href="#__codelineno-20-48"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-49"><a id="__codelineno-20-49" name="__codelineno-20-49" href="#__codelineno-20-49"></a><span class="w">        </span><span class="nt">&lt;list&gt;</span>
+</span><span id="__span-20-50"><a id="__codelineno-20-50" name="__codelineno-20-50" href="#__codelineno-20-50"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-51"><a id="__codelineno-20-51" name="__codelineno-20-51" href="#__codelineno-20-51"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"start_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-52"><a id="__codelineno-20-52" name="__codelineno-20-52" href="#__codelineno-20-52"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"end_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-53"><a id="__codelineno-20-53" name="__codelineno-20-53" href="#__codelineno-20-53"></a><span class="w">        </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-20-54"><a id="__codelineno-20-54" name="__codelineno-20-54" href="#__codelineno-20-54"></a><span class="w">      </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-55"><a id="__codelineno-20-55" name="__codelineno-20-55" href="#__codelineno-20-55"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-56"><a id="__codelineno-20-56" name="__codelineno-20-56" href="#__codelineno-20-56"></a>
+</span><span id="__span-20-57"><a id="__codelineno-20-57" name="__codelineno-20-57" href="#__codelineno-20-57"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"sprint_view_form"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-58"><a id="__codelineno-20-58" name="__codelineno-20-58" href="#__codelineno-20-58"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.sprint.form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-59"><a id="__codelineno-20-59" name="__codelineno-20-59" href="#__codelineno-20-59"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.sprint<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-60"><a id="__codelineno-20-60" name="__codelineno-20-60" href="#__codelineno-20-60"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-61"><a id="__codelineno-20-61" name="__codelineno-20-61" href="#__codelineno-20-61"></a><span class="w">        </span><span class="nt">&lt;form&gt;</span>
+</span><span id="__span-20-62"><a id="__codelineno-20-62" name="__codelineno-20-62" href="#__codelineno-20-62"></a><span class="w">          </span><span class="nt">&lt;sheet&gt;</span>
+</span><span id="__span-20-63"><a id="__codelineno-20-63" name="__codelineno-20-63" href="#__codelineno-20-63"></a><span class="w">            </span><span class="nt">&lt;group&gt;</span>
+</span><span id="__span-20-64"><a id="__codelineno-20-64" name="__codelineno-20-64" href="#__codelineno-20-64"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-65"><a id="__codelineno-20-65" name="__codelineno-20-65" href="#__codelineno-20-65"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-66"><a id="__codelineno-20-66" name="__codelineno-20-66" href="#__codelineno-20-66"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"start_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-67"><a id="__codelineno-20-67" name="__codelineno-20-67" href="#__codelineno-20-67"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"end_date"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-68"><a id="__codelineno-20-68" name="__codelineno-20-68" href="#__codelineno-20-68"></a><span class="w">            </span><span class="nt">&lt;/group&gt;</span>
+</span><span id="__span-20-69"><a id="__codelineno-20-69" name="__codelineno-20-69" href="#__codelineno-20-69"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"task_ids"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-70"><a id="__codelineno-20-70" name="__codelineno-20-70" href="#__codelineno-20-70"></a><span class="w">          </span><span class="nt">&lt;/sheet&gt;</span>
+</span><span id="__span-20-71"><a id="__codelineno-20-71" name="__codelineno-20-71" href="#__codelineno-20-71"></a><span class="w">        </span><span class="nt">&lt;/form&gt;</span>
+</span><span id="__span-20-72"><a id="__codelineno-20-72" name="__codelineno-20-72" href="#__codelineno-20-72"></a><span class="w">      </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-73"><a id="__codelineno-20-73" name="__codelineno-20-73" href="#__codelineno-20-73"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-74"><a id="__codelineno-20-74" name="__codelineno-20-74" href="#__codelineno-20-74"></a>
+</span><span id="__span-20-75"><a id="__codelineno-20-75" name="__codelineno-20-75" href="#__codelineno-20-75"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="w"> </span><span class="na">id=</span><span class="s">"sprint_action"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-76"><a id="__codelineno-20-76" name="__codelineno-20-76" href="#__codelineno-20-76"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Sprints<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-77"><a id="__codelineno-20-77" name="__codelineno-20-77" href="#__codelineno-20-77"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>tasks_sergio.sprint<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-78"><a id="__codelineno-20-78" name="__codelineno-20-78" href="#__codelineno-20-78"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>list,form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-79"><a id="__codelineno-20-79" name="__codelineno-20-79" href="#__codelineno-20-79"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-80"><a id="__codelineno-20-80" name="__codelineno-20-80" href="#__codelineno-20-80"></a>
+</span><span id="__span-20-81"><a id="__codelineno-20-81" name="__codelineno-20-81" href="#__codelineno-20-81"></a><span class="w">    </span><span class="cm">&lt;!-- ==================== TECNOLOGÍAS ==================== --&gt;</span>
+</span><span id="__span-20-82"><a id="__codelineno-20-82" name="__codelineno-20-82" href="#__codelineno-20-82"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"technology_view_list"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-83"><a id="__codelineno-20-83" name="__codelineno-20-83" href="#__codelineno-20-83"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.technology.list<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-84"><a id="__codelineno-20-84" name="__codelineno-20-84" href="#__codelineno-20-84"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.technology<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-85"><a id="__codelineno-20-85" name="__codelineno-20-85" href="#__codelineno-20-85"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-86"><a id="__codelineno-20-86" name="__codelineno-20-86" href="#__codelineno-20-86"></a><span class="w">        </span><span class="nt">&lt;list&gt;</span>
+</span><span id="__span-20-87"><a id="__codelineno-20-87" name="__codelineno-20-87" href="#__codelineno-20-87"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-88"><a id="__codelineno-20-88" name="__codelineno-20-88" href="#__codelineno-20-88"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-89"><a id="__codelineno-20-89" name="__codelineno-20-89" href="#__codelineno-20-89"></a><span class="w">        </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-20-90"><a id="__codelineno-20-90" name="__codelineno-20-90" href="#__codelineno-20-90"></a><span class="w">      </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-91"><a id="__codelineno-20-91" name="__codelineno-20-91" href="#__codelineno-20-91"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-92"><a id="__codelineno-20-92" name="__codelineno-20-92" href="#__codelineno-20-92"></a>
+</span><span id="__span-20-93"><a id="__codelineno-20-93" name="__codelineno-20-93" href="#__codelineno-20-93"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"technology_view_form"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-94"><a id="__codelineno-20-94" name="__codelineno-20-94" href="#__codelineno-20-94"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.technology.form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-95"><a id="__codelineno-20-95" name="__codelineno-20-95" href="#__codelineno-20-95"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.technology<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-96"><a id="__codelineno-20-96" name="__codelineno-20-96" href="#__codelineno-20-96"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-97"><a id="__codelineno-20-97" name="__codelineno-20-97" href="#__codelineno-20-97"></a><span class="w">        </span><span class="nt">&lt;form&gt;</span>
+</span><span id="__span-20-98"><a id="__codelineno-20-98" name="__codelineno-20-98" href="#__codelineno-20-98"></a><span class="w">          </span><span class="nt">&lt;sheet&gt;</span>
+</span><span id="__span-20-99"><a id="__codelineno-20-99" name="__codelineno-20-99" href="#__codelineno-20-99"></a><span class="w">            </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"image"</span><span class="w"> </span><span class="na">widget=</span><span class="s">"image"</span><span class="w"> </span><span class="na">class=</span><span class="s">"oe_avatar"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-100"><a id="__codelineno-20-100" name="__codelineno-20-100" href="#__codelineno-20-100"></a><span class="w">            </span><span class="nt">&lt;group&gt;</span>
+</span><span id="__span-20-101"><a id="__codelineno-20-101" name="__codelineno-20-101" href="#__codelineno-20-101"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-102"><a id="__codelineno-20-102" name="__codelineno-20-102" href="#__codelineno-20-102"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-103"><a id="__codelineno-20-103" name="__codelineno-20-103" href="#__codelineno-20-103"></a><span class="w">              </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"task_ids"</span><span class="w"> </span><span class="na">widget=</span><span class="s">"many2many_tags"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-104"><a id="__codelineno-20-104" name="__codelineno-20-104" href="#__codelineno-20-104"></a><span class="w">            </span><span class="nt">&lt;/group&gt;</span>
+</span><span id="__span-20-105"><a id="__codelineno-20-105" name="__codelineno-20-105" href="#__codelineno-20-105"></a><span class="w">          </span><span class="nt">&lt;/sheet&gt;</span>
+</span><span id="__span-20-106"><a id="__codelineno-20-106" name="__codelineno-20-106" href="#__codelineno-20-106"></a><span class="w">        </span><span class="nt">&lt;/form&gt;</span>
+</span><span id="__span-20-107"><a id="__codelineno-20-107" name="__codelineno-20-107" href="#__codelineno-20-107"></a><span class="w">      </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-108"><a id="__codelineno-20-108" name="__codelineno-20-108" href="#__codelineno-20-108"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-109"><a id="__codelineno-20-109" name="__codelineno-20-109" href="#__codelineno-20-109"></a>
+</span><span id="__span-20-110"><a id="__codelineno-20-110" name="__codelineno-20-110" href="#__codelineno-20-110"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="w"> </span><span class="na">id=</span><span class="s">"technology_action"</span><span class="nt">&gt;</span>
+</span><span id="__span-20-111"><a id="__codelineno-20-111" name="__codelineno-20-111" href="#__codelineno-20-111"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Tecnologías<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-112"><a id="__codelineno-20-112" name="__codelineno-20-112" href="#__codelineno-20-112"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>tasks_sergio.technology<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-113"><a id="__codelineno-20-113" name="__codelineno-20-113" href="#__codelineno-20-113"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>list,form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-20-114"><a id="__codelineno-20-114" name="__codelineno-20-114" href="#__codelineno-20-114"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-20-115"><a id="__codelineno-20-115" name="__codelineno-20-115" href="#__codelineno-20-115"></a>
+</span><span id="__span-20-116"><a id="__codelineno-20-116" name="__codelineno-20-116" href="#__codelineno-20-116"></a><span class="w">    </span><span class="cm">&lt;!-- ==================== MENÚS ==================== --&gt;</span>
+</span><span id="__span-20-117"><a id="__codelineno-20-117" name="__codelineno-20-117" href="#__codelineno-20-117"></a><span class="w">    </span><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tareas Sergio"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_root"</span><span class="w"> </span><span class="na">sequence=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-118"><a id="__codelineno-20-118" name="__codelineno-20-118" href="#__codelineno-20-118"></a><span class="w">    </span><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Gestión"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_management"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_root"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-119"><a id="__codelineno-20-119" name="__codelineno-20-119" href="#__codelineno-20-119"></a><span class="w">    </span><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tareas"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_tasks"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_management"</span>
+</span><span id="__span-20-120"><a id="__codelineno-20-120" name="__codelineno-20-120" href="#__codelineno-20-120"></a><span class="w">              </span><span class="na">action=</span><span class="s">"task_action"</span><span class="w"> </span><span class="na">sequence=</span><span class="s">"10"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-121"><a id="__codelineno-20-121" name="__codelineno-20-121" href="#__codelineno-20-121"></a><span class="w">    </span><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Sprints"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_sprints"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_management"</span>
+</span><span id="__span-20-122"><a id="__codelineno-20-122" name="__codelineno-20-122" href="#__codelineno-20-122"></a><span class="w">              </span><span class="na">action=</span><span class="s">"sprint_action"</span><span class="w"> </span><span class="na">sequence=</span><span class="s">"20"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-123"><a id="__codelineno-20-123" name="__codelineno-20-123" href="#__codelineno-20-123"></a><span class="w">    </span><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tecnologías"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_technologies"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_management"</span>
+</span><span id="__span-20-124"><a id="__codelineno-20-124" name="__codelineno-20-124" href="#__codelineno-20-124"></a><span class="w">              </span><span class="na">action=</span><span class="s">"technology_action"</span><span class="w"> </span><span class="na">sequence=</span><span class="s">"30"</span><span class="nt">/&gt;</span>
+</span><span id="__span-20-125"><a id="__codelineno-20-125" name="__codelineno-20-125" href="#__codelineno-20-125"></a><span class="w">  </span><span class="nt">&lt;/data&gt;</span>
+</span><span id="__span-20-126"><a id="__codelineno-20-126" name="__codelineno-20-126" href="#__codelineno-20-126"></a><span class="nt">&lt;/odoo&gt;</span>
+</span></code></pre></div>
+</details>
+<hr>
+<h2 id="tu-turno-gestor-de-cocina">🧩 Tu Turno: Gestor de Cocina</h2>
+<p>Ahora vas a aplicar todo lo aprendido sobre campos básicos y relaciones al proyecto de cocina.</p>
+<h3 id="objetivos-y-contexto">Objetivos y Contexto</h3>
+<p>En esta sesión ampliarás el modelo <strong>Plato</strong> con más campos y crearás tres nuevos modelos relacionados:</p>
+<ul>
+<li><strong>Categorías</strong>: Tipo de plato (Entrante, Principal, Postre, Bebida...)</li>
+<li><strong>Menús</strong>: Agrupaciones de platos (menú del día, menú de fin de semana, menú degustación...)</li>
+<li><strong>Ingredientes</strong>: Ingredientes que contiene cada plato, indicando si son alérgenos</li>
+</ul>
+<p>Aplicarás los tres tipos de relaciones:</p>
+<ul>
+<li><strong>Many2one</strong>: Plato → Categoría (un plato es de una sola categoría)</li>
+<li><strong>One2many</strong>: Categoría → Platos (desde una categoría ves todos sus platos)</li>
+<li><strong>Many2many</strong>: Menú ↔ Platos (un menú tiene muchos platos y un plato puede estar en muchos menús)</li>
+<li><strong>Many2many</strong>: Plato ↔ Ingredientes</li>
+</ul>
+<h3 id="pasos-a-realizar">Pasos a Realizar</h3>
+<ol>
+<li>
+<p><strong>Ampliar el modelo Plato con nuevos campos básicos</strong></p>
+<ul>
+<li><code>price</code>: tipo <code>Float</code> (obligatorio)</li>
+<li><code>preparation_time</code>: tipo <code>Integer</code> (en minutos)</li>
+<li><code>available</code>: tipo <code>Boolean</code>. Añade el parámetro <code>default=True</code> para que los platos nuevos aparezcan marcados como disponibles (veremos los valores por defecto con detalle más adelante)</li>
+</ul>
+<p>Añade los parámetros <code>string</code> (en castellano) y <code>help</code> a todos los campos, y <code>required</code> donde corresponda. Actualiza el módulo.</p>
+</li>
+<li>
+<p><strong>Actualizar las vistas de Plato</strong></p>
+<ul>
+<li>Vista lista: <code>name</code>, <code>price</code>, <code>available</code></li>
+<li>Vista formulario: todos los campos organizados en un <code>&lt;group&gt;</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Crear el modelo Categoría</strong> (<code>kitchen_tunombre.category</code>)</p>
+<ul>
+<li><code>name</code>: Char (obligatorio)</li>
+<li>Añade su línea de permisos en <code>ir.access.csv</code> y actualiza</li>
+</ul>
+</li>
+<li>
+<p><strong>Crear la relación Many2one: Plato → Categoría</strong></p>
+<ul>
+<li>Campo <code>category_id</code> en el modelo Plato</li>
+<li><code>ondelete='set null'</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Crear la relación One2many: Categoría → Platos</strong></p>
+<ul>
+<li>Campo <code>dish_ids</code> en el modelo Categoría, usando el campo inverso <code>category_id</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Crear el modelo Menú</strong> (<code>kitchen_tunombre.menu</code>)</p>
+<ul>
+<li><code>name</code>: Char (obligatorio)</li>
+<li><code>description</code>: Text</li>
+<li><code>menu_type</code>: Selection con las opciones Diario (<code>daily</code>), Fin de semana (<code>weekend</code>) y Degustación (<code>tasting</code>)</li>
+<li><code>start_date</code>: Date (obligatorio)</li>
+<li><code>end_date</code>: Date</li>
+<li><code>is_active</code>: Boolean</li>
+</ul>
+</li>
+<li>
+<p><strong>Crear el modelo Ingrediente</strong> (<code>kitchen_tunombre.ingredient</code>)</p>
+<ul>
+<li><code>name</code>: Char (obligatorio)</li>
+<li><code>is_allergen</code>: Boolean</li>
+<li><code>description</code>: Text</li>
+</ul>
+</li>
+<li>
+<p><strong>Crear las relaciones Many2many</strong></p>
+<ul>
+<li>Menú ↔ Platos: <code>dish_ids</code> en Menú y <code>menu_ids</code> en Plato</li>
+<li>Plato ↔ Ingredientes: <code>ingredient_ids</code> en Plato y <code>dish_ids</code> en Ingrediente</li>
+</ul>
+</li>
+<li>
+<p><strong>Configurar permisos para los nuevos modelos</strong></p>
+<ul>
+<li>Añade en <code>ir.access.csv</code> una línea por cada modelo nuevo</li>
+</ul>
+</li>
+<li>
+<p><strong>Crear vistas, acciones y menús para los nuevos modelos</strong></p>
+<p>Estructura de menús sugerida:
+</p><div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Cocina
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>└── Carta
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    ├── Platos
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    ├── Categorías
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    ├── Menús
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>    └── Ingredientes
+</span></code></pre></div><p></p>
+</li>
+<li>
+<p><strong>Probar el widget many2many_tags</strong></p>
+<p>En la vista de Plato:
+</p><div class="language-xml highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"menu_ids"</span><span class="w"> </span><span class="na">widget=</span><span class="s">"many2many_tags"</span><span class="nt">/&gt;</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"ingredient_ids"</span><span class="w"> </span><span class="na">widget=</span><span class="s">"many2many_tags"</span><span class="nt">/&gt;</span>
+</span></code></pre></div><p></p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">¿Por qué <code>is_active</code> y no <code>active</code>?</p>
+<p>En Odoo, un campo que se llame exactamente <code>active</code> es <strong>especial</strong>: si vale <code>False</code>, el registro se considera <strong>archivado</strong> y desaparece de las listas y búsquedas. Como aquí solo queremos un indicador normal, lo llamamos <code>is_active</code>.</p>
+</div>
+<h3 id="verificaciones-y-resultado-esperado">Verificaciones y Resultado Esperado</h3>
+<p>Comprueba que:</p>
+<ul>
+<li>Los nuevos campos aparecen correctamente en los formularios</li>
+<li>Los campos obligatorios funcionan</li>
+<li>Puedes seleccionar una categoría desde un plato</li>
+<li>Desde una categoría ves todos sus platos</li>
+<li>Puedes añadir varios platos a un menú, y un mismo plato a varios menús</li>
+<li>Desde un plato ves en qué menús aparece</li>
+<li>Puedes asociar múltiples ingredientes a un plato</li>
+<li>Los menús e ingredientes se muestran como etiquetas en el formulario de Plato</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Por ejemplo, puedes utilizar estos datos de prueba</p>
+<p><strong>Categorías</strong>: Entrante, Principal, Postre</p>
+<p><strong>Ingredientes</strong>:</p>
+<ul>
+<li>Tomate (no alérgeno)</li>
+<li>Gluten (alérgeno)</li>
+<li>Huevo (alérgeno)</li>
+<li>Lechuga (no alérgeno)</li>
+</ul>
+<p><strong>Pizza Margarita actualizada</strong>:</p>
+<ul>
+<li>Precio: 12.50</li>
+<li>Tiempo de preparación: 15 minutos</li>
+<li>Categoría: Principal</li>
+<li>Disponible: Sí</li>
+<li>Ingredientes: Tomate, Gluten</li>
+</ul>
+<p><strong>Menús</strong>:</p>
+<ul>
+<li><strong>Menú de Mediodía</strong> (Diario, fecha de inicio: hoy): Ensalada César, Pizza Margarita, Tiramisú</li>
+<li><strong>Menú de Fin de Semana</strong> (Fin de semana): Pizza Margarita, Tiramisú</li>
+</ul>
+<p><strong>Resultado final</strong>: Cuatro modelos relacionados (Plato, Categoría, Menú e Ingrediente) con los tres tipos de relaciones funcionando correctamente.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Preguntas para Reflexionar</p>
+<ol>
+<li>¿Qué tablas nuevas aparecen en la base de datos? ¿Cuántas son tablas intermedias y cómo se llaman?</li>
+<li>¿Por qué el campo <code>dish_ids</code> de Categoría no crea ninguna columna en la tabla de categorías?</li>
+<li>¿Qué pasaría con los platos si borras una categoría con <code>ondelete='set null'</code>? ¿Y con <code>ondelete='restrict'</code>?</li>
+<li>¿Por qué la relación Menú ↔ Platos es Many2many y no Many2one?</li>
+</ol>
+</div>
+<h2 id="enlaces-de-interes">Enlaces de interés</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html#reference-orm-fields">Documentación oficial: Referencia de campos del ORM (Odoo 20)</a></li>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/tutorials/server_framework_101/03_basicmodel.html">Documentación oficial: Server framework 101 - Models and basic fields (Odoo 20)</a></li>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/tutorials/server_framework_101/07_relations.html">Documentación oficial: Server framework 101 - Relations between models (Odoo 20)</a></li>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/reference/frontend/javascript_reference.html#reference-js-widgets">Documentación oficial: Widgets de campo (Odoo 20)</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie">
+        
+          
+          <a href="../06_01_creacion_modelo_basico/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Creación de un modelo básico, vistas, menús y acciones">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Creación de un modelo básico, vistas, menús y acciones
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../06_03_campos_computados/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Campos computados">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Campos computados
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sergio Rey Martínez - DAM - SGE - 2025/26
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.indexes", "navigation.footer", "navigation.instant", "navigation.instant.progress", "toc.follow", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
