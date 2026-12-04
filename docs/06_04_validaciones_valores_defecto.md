@@ -101,9 +101,6 @@ Como solo hemos añadido métodos (no campos nuevos), con `--dev=all` basta con 
 2. Crea un sprint con duración 40: debe aparecer el mensaje
 3. Corrige el dato y comprueba que ya se guarda
 
-!!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-    `15_EjemploExcpecionValidacion.png`: formulario de una tarea con la fecha de fin anterior a la de inicio y la ventana de error «La fecha de fin de la tarea no puede ser anterior a la de inicio».
-
 <figure markdown="span" align="center">
   ![Image title](./imgs/ejemploT/16_EjemploExcpecionValidacion.png){ width="75%" }
   <figcaption>Mensaje de error de validación</figcaption>
@@ -301,9 +298,6 @@ En `models/task.py`, el método debe ir **antes** del campo que lo usa:
 2. Crea una tarea nueva **sin tocar nada**: la fecha de inicio es ahora, la prioridad es media, el responsable eres tú y el sprint es el que está en curso
 3. Cambia esos valores: debe dejarte
 4. Crea un sprint nuevo: la duración aparece con 14
-
-!!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-    `18_EjemploValoresDefecto.png`: formulario de una tarea nueva, sin tocar, con la fecha de inicio, la prioridad Media, el Responsable y el Sprint ya rellenos.
 
 <figure markdown="span" align="center">
   ![Image title](./imgs/ejemploT/17_EjemploValoresDefecto.png){ width="75%" }

@@ -15,6 +15,33 @@ Básicamente, los elementos que vamos a tener en cuenta para nuestro módulo son
 - **Tareas**: El desarrollo se basa en la realización de tareas
 - **Sprints**: Dividimos la fase de desarrollo en sprints temporales que agrupan una serie de tareas a realizar
 - **Desarrolladores**: Son las personas que realizan cada una de las tareas del proyecto
+- **Tecnologías**: Son los lenguajes, frameworks y herramientas que se usan en cada tarea y que domina cada desarrollador
+
+### Esquema entidad-relación
+
+Antes de escribir código conviene tener una visión del módulo completo. Este es el esquema al que llegaremos al final del tema:
+
+```mermaid
+erDiagram
+    Proyecto |o--o{ Sprint : "se divide en"
+    Proyecto |o--o{ Tarea : "agrupa"
+    Sprint |o--o{ Tarea : "planifica"
+    Tarea }o--o{ Tecnología : "usa"
+    Desarrollador |o--o{ Tarea : "realiza"
+    Desarrollador }o--o{ Tecnología : "domina"
+```
+
+Cada línea se lee en los dos sentidos. Por ejemplo, entre **Proyecto** y **Sprint**: un proyecto se divide en varios sprints, y cada sprint pertenece como mucho a un proyecto. Los símbolos de los extremos indican la cardinalidad:
+
+| Extremo | Significado |
+|---|---|
+| Círculo y pata de gallo | Ninguno o varios |
+| Raya y círculo | Como mucho uno, puede no tener ninguno |
+
+Así, entre **Tarea** y **Tecnología** hay pata de gallo en los dos extremos: una tarea usa varias tecnologías y una tecnología se usa en varias tareas. Es una relación **muchos a muchos**.
+
+No crearemos todo de golpe: iremos añadiendo las entidades y sus relaciones apartado a apartado. Los desarrolladores, además, no tendrán un modelo propio: serán los contactos de Odoo, ampliados desde el apartado de Herencia de Modelos y Vistas.
+
 
 En esta primera sesión nos centraremos solo en las **tareas**: crearemos el modelo, lo comprobaremos en la base de datos y lo haremos accesible desde un menú de Odoo.
 

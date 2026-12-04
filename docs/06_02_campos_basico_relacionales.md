@@ -184,6 +184,36 @@ Las relaciones entre modelos (y por tanto entre tablas de la base de datos) se s
 
 Recuerda la convención de nombres del apartado anterior: los campos **Many2one** terminan en `_id` y los **One2many** y **Many2many** en `_ids`. Así, solo con leer el nombre del campo, sabemos si contiene un registro o varios.
 
+### Esquema de este apartado
+
+Antes de programar, veamos qué parte del esquema entidad-relación del módulo vamos a construir hoy: **Tarea**, **Sprint** y **Tecnología**. Dentro de cada entidad aparecen los campos relacionales que crearemos, con su tipo:
+
+```mermaid
+erDiagram
+    Sprint |o--o{ Tarea : "planifica"
+    Tarea }o--o{ Tecnología : "usa"
+    Sprint {
+        One2many task_ids
+    }
+    Tarea {
+        Many2one sprint_id
+        Many2many technology_ids
+    }
+    Tecnología {
+        Many2many task_ids
+    }
+```
+
+La cardinalidad de cada relación nos dice qué tipo de campo necesitamos en cada lado:
+
+| Relación | Campo en Tarea | Campo en el otro modelo | ¿Qué crea en la base de datos? |
+|---|---|---|---|
+| Sprint 1 — N Tarea | `sprint_id` (**Many2one**) | `task_ids` (**One2many**) en Sprint | Una columna `sprint_id` en la tabla de tareas. El One2many no crea columna: es la vista inversa del Many2one |
+| Tarea N — M Tecnología | `technology_ids` (**Many2many**) | `task_ids` (**Many2many**) en Tecnología | Una tabla intermedia con los ids de las dos |
+
+!!! tip "Regla práctica"
+    La clave foránea siempre va en el lado **muchos**: cada tarea guarda el sprint al que pertenece, no al revés. Por eso el **Many2one** es el que crea la columna y el **One2many** necesita saber qué Many2one tiene que «mirar».
+
 ## Campos Relacionales: Many2one
 
 Vamos a crear una relación **Many2one** entre tareas y sprints. Primero necesitamos entender qué es un sprint:
