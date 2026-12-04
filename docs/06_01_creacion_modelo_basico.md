@@ -55,9 +55,6 @@ Debemos tener claro el nombre de nuestra aplicación, que será **tasks_sergio**
 
 Comprobamos que se ha generado toda la estructura:
 
-!!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-    Debe mostrar la carpeta `tasks_sergio` recién creada con su estructura (`controllers`, `demo`, `models`, `security`, `views`, `__init__.py`, `__manifest__.py`).
-
 <figure markdown="span" align="center">
   ![Image title](./imgs/ejemploT/01_Creación.png){ width="75%" }
   <figcaption>Creación de la estructura del módulo</figcaption>
@@ -96,9 +93,6 @@ Ahora configuramos el `__manifest__.py` para dar una descripción a nuestra apli
     ```
 
 A continuación, **instalamos** el módulo para comprobar que todo funciona: **Aplicaciones → Actualizar lista de aplicaciones**, buscamos "Tareas Sergio" y pulsamos **Activar**.
-
-!!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-    Debe mostrar el módulo "Tareas Sergio" instalado en la lista de aplicaciones.
 
 <figure markdown="span" align="center">
   ![Image title](./imgs/ejemploT/02_PrimeraInstalacion.png){ width="70%" }
@@ -207,9 +201,6 @@ Para comprobar los cambios realizados en la base de datos, tenemos tres opciones
 
 Para revisar los modelos desde el interfaz de Odoo, una vez en modo desarrollo, accedemos a **Ajustes → Técnico → Estructura de la base de datos → Modelos**:
 
-!!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-    Debe mostrar el menú **Ajustes → Técnico → Estructura de la base de datos** en Odoo 20.
-
 <figure markdown="span" align="center">
   ![Image title](./imgs/ejemploT/04_ModelosInterfazOdoo.png){ width="70%" }
   <figcaption>Revisión de base de datos desde Odoo</figcaption>
@@ -223,9 +214,6 @@ En Odoo, el nombre de la tabla que se crea en la base de datos se determina por 
 - Odoo reemplaza los puntos (`.`) por guiones bajos (`_`) para formar el nombre de la tabla
 
 Si buscamos el modelo que hemos creado, `tasks_sergio.task`, hacemos clic sobre él y podemos ver sus características así como los campos que tiene:
-
-!!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-    Debe mostrar la ficha del modelo `tasks_sergio.task` con sus campos (`name`, `description` y los automáticos).
 
 <figure markdown="span" align="center">
   ![Image title](./imgs/ejemploT/05_ModelosInterfazOdoo2.png){ width="60%" }
@@ -284,9 +272,6 @@ Como se puede ver en la figura anterior, además de los dos campos que hemos cre
     \q
     ```
 
-    !!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-        Debe mostrar la salida de `\d tasks_sergio_task` en psql.
-
     <figure markdown="span" align="center">
       ![Image title](./imgs/ejemploT/06_ModelosInterfazOdoo3.png){ width="90%" }
       <figcaption>Revisión de base de datos - Campos del modelo desde interfaz PostgreSQL</figcaption>
@@ -305,9 +290,6 @@ Como se puede ver en la figura anterior, además de los dos campos que hemos cre
     </figure>
 
     Si todo funciona bien, podemos ver también la tabla y su estructura:
-
-    !!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-        Debe mostrar la tabla `tasks_sergio_task` y sus columnas en DBeaver.
 
     <figure markdown="span" align="center">
       ![Image title](./imgs/ejemploT/08_dbeaver_Tabla.png){ width="80%" }
@@ -352,9 +334,6 @@ Después establecemos el **modelo**, que debe coincidir con el `_name` que hemos
 
 A continuación, añadimos el listado de campos que mostrará la vista. En este caso, solo tenemos dos campos creados: `name` y `description`. De nuevo, son los mismos que hemos establecido en el modelo.
 
-!!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-    Debe mostrar el bloque de la vista lista `task_view_list` en VSCode.
-
 <figure markdown="span" align="center">
   ![Image title](./imgs/ejemploT/09_DefiniendoVistas.png){ width="80%" }
   <figcaption>Definiendo la vista de un modelo</figcaption>
@@ -379,9 +358,6 @@ Este XML indica que es una vista de tipo **list** y que mostrará los campos esp
 
 !!! info "Revisando la vista definida"
     Como es un registro XML nuevo, **actualizamos el módulo**. Después podemos encontrar la vista en **Ajustes → Técnico → Interfaz de usuario → Vistas**, buscando `tasks_sergio`.
-
-    !!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-        Debe mostrar el listado de vistas filtrado por `tasks_sergio`.
 
     <figure markdown="span" align="center">
       ![Image title](./imgs/ejemploT/10_ListadoDeVistas.png){ width="80%" }
@@ -435,9 +411,6 @@ Por una parte tenemos el código:
     Odoo lee el XML de arriba a abajo, y un elemento solo puede hacer referencia a otro que ya se haya cargado antes. Por eso el orden es: **vistas → acciones → menús**. Si pones el menú antes que la acción a la que apunta, la actualización fallará.
 
 Y por otra, tenemos el esquema de cómo debe estar todo conectado:
-
-!!! danger "📸 IMAGEN PENDIENTE DE REHACER (Odoo 20)"
-    Diagrama a actualizar con los nuevos nombres: menú `menu_root` (Tareas Sergio) → `menu_management` (Gestión) → `menu_tasks` (Tareas) con `action="task_action"` → acción `task_action` con `res_model = tasks_sergio.task` → vista `task_view_list`.
 
 <figure markdown="span" align="center">
   ![Image title](./imgs/ejemploT/11_ManuOrganizacion.png){ width="80%" }
@@ -508,9 +481,6 @@ Si algo no aparece, comprueba lo siguiente:
 4. Verifica que el menú tiene una acción válida y que la acción apunta al modelo correcto
 
 O directamente, podemos ver que ya aparecen en el menú de la aplicación todos los elementos que hemos definido:
-
-!!! danger "📸 CAPTURA PENDIENTE DE REHACER (Odoo 20)"
-    Debe mostrar la aplicación funcionando: menú **Tareas Sergio → Gestión → Tareas** y la vista lista con alguna tarea creada.
 
 <figure markdown="span" align="center">
   ![Image title](./imgs/ejemploT/12_ManuVista.png){ width="80%" }
