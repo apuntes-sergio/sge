@@ -47,10 +47,10 @@ Recuerda lo que vimos en el apartado anterior: al añadir campos nuevos al model
 
 Vamos a añadir los siguientes campos al modelo de tareas:
 
-- `start_date`: fecha y hora de inicio, tipo `Datetime`
+- `start_date`: fecha y hora de inicio que debe ser un campo obligatorio, tipo `Datetime`
 - `end_date`: fecha y hora de fin, tipo `Datetime`
 - `is_done`: si la tarea está finalizada, tipo `Boolean`
-- `priority`: prioridad de la tarea, tipo `Selection`
+- `priority`: prioridad de la tarea, tipo `Selection`. El usuario debe elegir entre `Baja`, `Media` y `Baja`
 
 Además, añadiremos parámetros a todos los campos (tanto a los nuevos como a los existentes) para mejorar la usabilidad.
 
