@@ -65,6 +65,9 @@ def _compute_code(self):
             task.code = task.sprint_id.name.upper() + "_" + str(task.id)
 ```
 
+!!! tip "Nombre del método"
+    Por convención, los métodos de cálculo se llaman `_compute_<nombre del campo>`: `_compute_code`, `_compute_total`... Así se identifican de un vistazo.
+
 **Explicación del código**:
 
 - `self` no es una tarea, es un **conjunto de registros** (*recordset*): Odoo puede pedir el cálculo de muchas tareas a la vez. Por eso **siempre** recorremos `self` con un `for`
@@ -72,8 +75,21 @@ def _compute_code(self):
 - `task.sprint_id.name.upper()` es el nombre del sprint en mayúsculas
 - El método **siempre debe asignar un valor** al campo, en todos los casos (por eso hay un `if` y un `else`)
 
-!!! tip "Nombre del método"
-    Por convención, los métodos de cálculo se llaman `_compute_<nombre del campo>`: `_compute_code`, `_compute_total`... Así se identifican de un vistazo.
+!!! tip "¿Cuántos registros trae `self`?"
+    `self` es siempre un **conjunto de registros** (0, 1 o muchos); por eso recorremos con `for`. Cuáles trae depende de quién dispara el cálculo:
+
+    * **En el formulario, mientras editas:** solo ese registro. Suele ser un registro nuevo (aún sin `id` real) que vive en memoria.
+    * **En una vista de lista:** todos los registros visibles que necesiten el valor (por ejemplo, 80 tareas). Odoo los calcula en lote, con una sola llamada.
+    * **Con `store=True` y un cambio en una dependencia:** todos los registros afectados. Por ejemplo, si renombras un sprint, `self` trae todas sus tareas.
+    * **Al instalar o actualizar el módulo y añadir el campo almacenado:** todos los registros existentes de golpe.
+
+    Para comprobarlo, añade al método:
+
+    ```python
+    print("SELF", self, flush=True)
+    ```
+
+    y mira el log con `docker logs -f odoo_sergio`.
 
 Añadimos el campo a las vistas de lista y formulario de tareas, como cualquier otro campo:
 
@@ -96,7 +112,7 @@ Si probamos esta versión en Odoo 20, aparecen **dos problemas**:
 </figure>
 
 
-### Versión 2: `@api.depends` y `_origin`
+### Versión 2: Usando decorador `@api.depends` y `_origin`
 
 Arreglamos los dos problemas:
 
