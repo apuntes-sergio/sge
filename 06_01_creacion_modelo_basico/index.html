@@ -1,0 +1,2979 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ejemplo guiado de desarrollo de un módulo de gestión de tareas en Odoo 20">
+      
+      
+        <meta name="author" content="Sergio Rey Martínez">
+      
+      
+        <link rel="canonical" href="https://sergio-apuntes.github.io/sge/06_01_creacion_modelo_basico/">
+      
+      
+        <link rel="prev" href="../05_04_primer_modulo/">
+      
+      
+        <link rel="next" href="../06_02_campos_basico_relacionales/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.42">
+    
+    
+      
+        <title>Creación de un modelo básico, vistas, menús y acciones - Apuntes Sistemas de Gestión Empresarial</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CDejaVu+Sans+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"DejaVu Sans Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#creacion-de-un-modelo-basico" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Apuntes Sistemas de Gestión Empresarial" class="md-header__button md-logo" aria-label="Apuntes Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Apuntes Sistemas de Gestión Empresarial
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Creación de un modelo básico, vistas, menús y acciones
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange" aria-label="Cambiar a modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange" aria-label="Cambiar a modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Apuntes Sistemas de Gestión Empresarial" class="md-nav__button md-logo" aria-label="Apuntes Sistemas de Gestión Empresarial" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    Apuntes Sistemas de Gestión Empresarial
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1">
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href=".." class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Presentación
+  </span>
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            Presentación
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1 ERP
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            1 ERP
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_01_IntroduccionERP/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1. Introducción a la Gestión Empresarial
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_02_Sistemas_Informacion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2. Informática en la Gestión Empresarial
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_03_Sistemas_Clave/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.3. Sistemas Clave en la Empresa
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_04_ERP_CRM/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.4. ERP-CRM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_05_ERP_actuales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.5. Historia y características de los ERP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_06_ERP_Libres_Privativos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.6. Elección de ERP. Aspectos a tener en cuenta.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_07_CRM_Actuales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.7. CRM Actual
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_08_Modelos_Servicio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.8. Modelos de Servicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_09_Terminolog%C3%ADa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.8. Terminología ERP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2 Python
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            2 Python
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_01_IntroduccionPython/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Python
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_02_ControlFlujo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Estructuras condicionales y control de flujo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_03_EstructurasDatos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Estructuras de datos o colecciones en Python
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_04_FuncionesExcepciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Funciones y manejo de excepciones
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_05_ModulosPaquetes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gestión de módulos, paquetes y entornos virtuales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_06_ProgramacionOrientadaObjetos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programación Orientada a Objetos (POO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3 Git
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            3 Git
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_01_introduccion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Git
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_02_ramas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ramas en Git
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_03_remotos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Repositorios remotos. Github.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4 Docker
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            4 Docker
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_01_introduccion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_02_docker_basico/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Docker básico
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_03_imagenes_docker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Imágenes Docker
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_04_redes_volumenes_docker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Redes y Volúmenes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_05_docker_compose/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Orquestación de contenedores con Docker Compose
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    5 Introducción a Odoo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            5 Introducción a Odoo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_01_introduccion_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introducción a Odoo.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_02_instalacion_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Instalación de Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_03_arquitectura_odoo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Arquitectura de Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_04_primer_modulo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Primer Módulo en Odoo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    6 Desarrollo módulos paso a paso
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            6 Desarrollo módulos paso a paso
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Creación de un modelo básico, vistas, menús y acciones
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Creación de un modelo básico, vistas, menús y acciones
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introducción
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#esquema-entidad-relacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Esquema entidad-relación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convencion-de-nombres" class="md-nav__link">
+    <span class="md-ellipsis">
+      Convención de nombres
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-de-la-aplicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creación de la Aplicación
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación de la Aplicación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configurar-el-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurar el Manifest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-hacer-despues-de-cada-cambio" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Qué hacer después de cada cambio?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-del-modelo-de-tareas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creación del Modelo de Tareas
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación del Modelo de Tareas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anadir-el-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Añadir el Modelo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revision-de-la-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Revisión de la Base de Datos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revisión de la Base de Datos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#desde-el-interfaz-de-odoo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Desde el Interfaz de Odoo
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vistas-menu-y-acciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vistas, Menú y Acciones
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vistas, Menú y Acciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configurando-vistas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurando Vistas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      Acciones
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Menús
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Permisos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Permisos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#activar-los-permisos-en-el-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Activar los Permisos en el Manifest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacion-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificación Rápida
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-turno-gestor-de-cocina" class="md-nav__link">
+    <span class="md-ellipsis">
+      🧩 Tu Turno: Gestor de Cocina
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Tu Turno: Gestor de Cocina">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivos-y-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objetivos y Contexto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pasos-a-realizar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pasos a Realizar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificaciones
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-esperado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resultado Esperado
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enlaces-de-interes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enlaces de interés
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_02_campos_basico_relacionales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos básicos y relacionales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_03_campos_computados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos computados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_04_validaciones_valores_defecto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validaciones y valores por defecto
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_05_campos_computados_relacionales/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Campos computados relacionales
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_06_herencia_modelos_vistas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Herencia de modelos y vistas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_07_mejorando_vistas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mejorando las vistas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_08_botones_estados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Botones y Estados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_09_asistentes_wizards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asistentes (Wizards)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_10_grupos_seguridad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grupos y Seguridad
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Referencia Odoo 20
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Referencia Odoo 20
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r1_campos_modelos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R1. Campos y modelos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r2_vistas_widgets/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R2. Vistas y widgets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r3_dominios_contexto_orm/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R3. Dominios, contexto y ORM rápido
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r4_odoo20_vs_anteriores/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R4. Odoo 20 frente a versiones anteriores
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introducción
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#esquema-entidad-relacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Esquema entidad-relación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convencion-de-nombres" class="md-nav__link">
+    <span class="md-ellipsis">
+      Convención de nombres
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-de-la-aplicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creación de la Aplicación
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación de la Aplicación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configurar-el-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurar el Manifest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-hacer-despues-de-cada-cambio" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Qué hacer después de cada cambio?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-del-modelo-de-tareas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creación del Modelo de Tareas
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación del Modelo de Tareas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anadir-el-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Añadir el Modelo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revision-de-la-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Revisión de la Base de Datos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revisión de la Base de Datos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#desde-el-interfaz-de-odoo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Desde el Interfaz de Odoo
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vistas-menu-y-acciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vistas, Menú y Acciones
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vistas, Menú y Acciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configurando-vistas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurando Vistas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      Acciones
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Menús
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Permisos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Permisos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#activar-los-permisos-en-el-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Activar los Permisos en el Manifest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacion-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificación Rápida
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-turno-gestor-de-cocina" class="md-nav__link">
+    <span class="md-ellipsis">
+      🧩 Tu Turno: Gestor de Cocina
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Tu Turno: Gestor de Cocina">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivos-y-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objetivos y Contexto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pasos-a-realizar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pasos a Realizar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificaciones
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-esperado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resultado Esperado
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enlaces-de-interes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enlaces de interés
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="creacion-de-un-modelo-basico">Creación de un Modelo Básico</h1>
+<h2 id="introduccion">Introducción</h2>
+<p>En esta sección vamos a realizar de forma guiada un ejemplo de desarrollo de un módulo que nos permitirá gestionar la realización de proyectos de desarrollo informático.</p>
+<p>Básicamente, los elementos que vamos a tener en cuenta para nuestro módulo son los siguientes:</p>
+<ul>
+<li><strong>Proyectos</strong>: Cada desarrollo de una aplicación diferente será un proyecto</li>
+<li><strong>Tareas</strong>: El desarrollo se basa en la realización de tareas</li>
+<li><strong>Sprints</strong>: Dividimos la fase de desarrollo en sprints temporales que agrupan una serie de tareas a realizar</li>
+<li><strong>Desarrolladores</strong>: Son las personas que realizan cada una de las tareas del proyecto</li>
+<li><strong>Tecnologías</strong>: Son los lenguajes, frameworks y herramientas que se usan en cada tarea y que domina cada desarrollador</li>
+</ul>
+<h3 id="esquema-entidad-relacion">Esquema entidad-relación</h3>
+<p>Antes de escribir código conviene tener una visión del módulo completo. Este es el esquema al que llegaremos al final del tema:</p>
+<pre class="mermaid"><code>erDiagram
+    Proyecto |o--o{ Sprint : "se divide en"
+    Proyecto |o--o{ Tarea : "agrupa"
+    Sprint |o--o{ Tarea : "planifica"
+    Tarea }o--o{ Tecnología : "usa"
+    Desarrollador |o--o{ Tarea : "realiza"
+    Desarrollador }o--o{ Tecnología : "domina"</code></pre>
+<p>Cada línea se lee en los dos sentidos. Por ejemplo, entre <strong>Proyecto</strong> y <strong>Sprint</strong>: un proyecto se divide en varios sprints, y cada sprint pertenece como mucho a un proyecto. Los símbolos de los extremos indican la cardinalidad:</p>
+<table>
+<thead>
+<tr>
+<th>Extremo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Círculo y pata de gallo</td>
+<td>Ninguno o varios</td>
+</tr>
+<tr>
+<td>Raya y círculo</td>
+<td>Como mucho uno, puede no tener ninguno</td>
+</tr>
+</tbody>
+</table>
+<p>Así, entre <strong>Tarea</strong> y <strong>Tecnología</strong> hay pata de gallo en los dos extremos: una tarea usa varias tecnologías y una tecnología se usa en varias tareas. Es una relación <strong>muchos a muchos</strong>.</p>
+<p>No crearemos todo de golpe: iremos añadiendo las entidades y sus relaciones apartado a apartado. Los desarrolladores, además, no tendrán un modelo propio: serán los contactos de Odoo, ampliados desde el apartado de Herencia de Modelos y Vistas.</p>
+<p>En esta primera sesión nos centraremos solo en las <strong>tareas</strong>: crearemos el modelo, lo comprobaremos en la base de datos y lo haremos accesible desde un menú de Odoo.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo leer estos apuntes</p>
+<p>Cada apartado tiene una parte <strong>núcleo</strong>, que es la que hacemos en clase, y bloques de <strong>ampliación</strong>, marcados como desplegables, que puedes repasar en casa o si vas adelantado. Si te saltas una ampliación, podrás seguir sin problema con el siguiente apartado.</p>
+</div>
+<h3 id="convencion-de-nombres">Convención de nombres</h3>
+<p>Antes de escribir una sola línea vamos a fijar cómo vamos a nombrar las cosas. Seguiremos la misma convención que usan los módulos oficiales de Odoo, de forma que lo que aprendas aquí te sirva para leer el código de cualquier módulo:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Convención</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Módulo (carpeta)</td>
+<td><code>snake_case</code>, con tu nombre</td>
+<td><code>tasks_sergio</code></td>
+</tr>
+<tr>
+<td>Clase Python</td>
+<td><code>CamelCase</code>, en singular</td>
+<td><code>Task</code></td>
+</tr>
+<tr>
+<td>Nombre del modelo (<code>_name</code>)</td>
+<td><code>modulo.modelo</code>, en singular</td>
+<td><code>tasks_sergio.task</code></td>
+</tr>
+<tr>
+<td>Campo principal</td>
+<td><code>name</code></td>
+<td><code>name</code></td>
+</tr>
+<tr>
+<td>Campos</td>
+<td><code>snake_case</code>, en inglés</td>
+<td><code>description</code>, <code>start_date</code></td>
+</tr>
+<tr>
+<td>Relación a un registro (Many2one)</td>
+<td>terminado en <code>_id</code></td>
+<td><code>project_id</code></td>
+</tr>
+<tr>
+<td>Relación a varios registros (One2many, Many2many)</td>
+<td>terminado en <code>_ids</code></td>
+<td><code>task_ids</code></td>
+</tr>
+<tr>
+<td>Ids de XML</td>
+<td><code>modelo_view_tipo</code>, <code>modelo_action</code>...</td>
+<td><code>task_view_list</code>, <code>task_action</code></td>
+</tr>
+<tr>
+<td>Lo que ve el usuario (<code>string</code>, menús)</td>
+<td>En castellano</td>
+<td><code>string="Descripción"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">¿Por qué en inglés?</p>
+<p>Todo el núcleo de Odoo está en inglés: <code>name</code>, <code>state</code>, <code>user_id</code>, <code>partner_id</code>... Cuando más adelante heredemos modelos de Odoo, si nuestros campos están en castellano acabaremos con cosas como <code>nombre</code> y <code>name</code> en el mismo modelo. Lo que ve el usuario final sí lo escribimos en castellano mediante el atributo <code>string</code>.</p>
+</div>
+<h2 id="creacion-de-la-aplicacion">Creación de la Aplicación</h2>
+<p>Para comenzar, puesto que ya tenemos el sistema configurado, procedemos a la creación de la estructura de la aplicación mediante <strong>scaffold</strong>, tal y como hicimos en el apartado "Mi primer módulo".</p>
+<p>Debemos tener claro el nombre de nuestra aplicación, que será <strong>tasks_sergio</strong> en mi caso. Recuerda escribirlo ya en minúsculas y con guiones bajos: si escribes mayúsculas, <code>scaffold</code> las convierte y el nombre de la carpeta no será el que esperas.</p>
+<div class="admonition example">
+<p class="admonition-title">Creación de estructura mediante <code>scaffold</code> para nuestro nuevo módulo</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--user<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">:</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="s2">"</span><span class="w"> </span>odoo_sergio<span class="w"> </span>odoo<span class="w"> </span>scaffold<span class="w"> </span>tasks_sergio<span class="w"> </span>/mnt/extra-addons
+</span></code></pre></div>
+<p>Gracias a <code>--user "$(id -u):$(id -g)"</code> los ficheros se crean con tu usuario como propietario y podrás editarlos directamente desde VSCode. En Windows con Docker Desktop no hace falta: quita esa opción.</p>
+</div>
+<p>Comprobamos que se ha generado toda la estructura:</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/01_Creaci%C3%B3n.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/01_Creaci%C3%B3n.png" width="75%"></a>
+<br>
+<figcaption>Creación de la estructura del módulo</figcaption>
+</figure>
+<h3 id="configurar-el-manifest">Configurar el Manifest</h3>
+<p>Ahora configuramos el <code>__manifest__.py</code> para dar una descripción a nuestra aplicación. Fíjate en tres detalles:</p>
+<ul>
+<li><code>'application': True</code> hace que nuestro módulo aparezca como aplicación en el panel principal y en el filtro "Aplicaciones".</li>
+<li>La línea de seguridad apunta a <code>security/ir.access.csv</code>, que crearemos más adelante en este mismo apartado. De momento la dejamos <strong>comentada</strong>.</li>
+<li>Quitamos de <code>data</code> el fichero <code>views/templates.xml</code> y la sección <code>demo</code>, que de momento no vamos a usar.</li>
+</ul>
+<details class="note">
+<summary><code>__manifest__.py</code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s1">'name'</span><span class="p">:</span> <span class="s2">"Tareas Sergio"</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="s1">'summary'</span><span class="p">:</span> <span class="s2">"Gestión de tareas de proyectos de desarrollo"</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="s1">'description'</span><span class="p">:</span> <span class="s2">"""</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="s2">Gestión de proyectos de desarrollo: proyectos, sprints, tareas y desarrolladores.</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="s2">    """</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="s1">'author'</span><span class="p">:</span> <span class="s2">"Sergio"</span><span class="p">,</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="s1">'website'</span><span class="p">:</span> <span class="s2">"https://www.ejemplo.com"</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="s1">'category'</span><span class="p">:</span> <span class="s1">'Productivity'</span><span class="p">,</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="s1">'version'</span><span class="p">:</span> <span class="s1">'0.1'</span><span class="p">,</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="s1">'license'</span><span class="p">:</span> <span class="s1">'LGPL-3'</span><span class="p">,</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="s1">'application'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="s1">'depends'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'base'</span><span class="p">],</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="s1">'data'</span><span class="p">:</span> <span class="p">[</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        <span class="c1"># 'security/ir.access.csv',</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        <span class="s1">'views/views.xml'</span><span class="p">,</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="p">],</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<p>A continuación, <strong>instalamos</strong> el módulo para comprobar que todo funciona: <strong>Aplicaciones → Actualizar lista de aplicaciones</strong>, buscamos "Tareas Sergio" y pulsamos <strong>Activar</strong>.</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/02_PrimeraInstalacion.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/02_PrimeraInstalacion.png" width="70%"></a>
+<br>
+<figcaption>Comprobación de que la aplicación está instalada correctamente</figcaption>
+</figure>
+<details class="tip">
+<summary>Ampliación: añadir un logo a tu módulo</summary>
+<p>Estaría bien crear un logotipo para nuestra aplicación y así identificarla rápidamente:</p>
+<ol>
+<li>Crea la carpeta <code>static/description/</code> dentro de tu módulo (<code>data/addons/tasks_sergio/static/description/</code>). Como es una carpeta compartida con el contenedor, puedes hacerlo desde VSCode o desde el explorador de archivos.</li>
+<li>Coloca dentro una imagen PNG cuadrada llamada exactamente <code>icon.png</code>.</li>
+<li>Recarga la página de Aplicaciones.</li>
+</ol>
+<p>Odoo lee el icono cada vez que muestra el módulo, así que no hace falta reinstalar nada. Si cambias la imagen y sigues viendo la anterior, es la caché del navegador: recarga con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-r">R</kbd></span>.</p>
+</details>
+<h3 id="que-hacer-despues-de-cada-cambio">¿Qué hacer después de cada cambio?</h3>
+<p>Esta es una de las dudas más habituales al desarrollar en Odoo. Nuestro servidor arranca con <code>--dev=all</code>, que vigila los ficheros del módulo, y eso simplifica mucho las cosas:</p>
+<table>
+<thead>
+<tr>
+<th>Lo que has cambiado</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La lógica de un método Python (el código de dentro)</td>
+<td><strong>Nada</strong>: al guardar, el servidor se reinicia solo. Recarga la página</td>
+</tr>
+<tr>
+<td>Una vista que <strong>ya existía</strong> (añadir un campo a la lista, por ejemplo)</td>
+<td><strong>Nada</strong>: recarga la página</td>
+</tr>
+<tr>
+<td>Un <strong>modelo o campo nuevo</strong>, o los atributos de un campo</td>
+<td><strong>Actualizar el módulo</strong></td>
+</tr>
+<tr>
+<td>Un <strong>registro XML nuevo</strong> (vista, acción, menú), la <strong>seguridad</strong> o el <strong>manifest</strong></td>
+<td><strong>Actualizar el módulo</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Para <strong>actualizar el módulo</strong>: <strong>Aplicaciones</strong>, busca tu módulo, abre el menú <strong>⋮</strong> de su tarjeta y pulsa <strong>Actualizar</strong>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Reiniciar NO es actualizar</p>
+<p><code>docker compose restart odoo_sergio</code> reinicia el servidor, pero <strong>no actualiza la base de datos</strong>. Si has añadido un campo nuevo y solo reinicias, Odoo cargará el código Python con el campo nuevo, pero la tabla no tendrá esa columna, y al abrir la vista verás un error como este:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>psycopg2.errors.UndefinedColumn: column tasks_sergio_task.priority does not exist
+</span></code></pre></div>
+<p>La solución es simplemente <strong>actualizar el módulo</strong>. Reiniciar solo hace falta cuando el servidor se queda colgado tras un error grave.</p>
+</div>
+<details class="tip">
+<summary>Ampliación: actualizar desde el terminal</summary>
+<p>Si prefieres no salir del terminal, este comando hace lo mismo que el botón <strong>Actualizar</strong> (sustituye <code>nombre_bd</code> por el nombre de tu base de datos):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>odoo_sergio<span class="w"> </span>odoo<span class="w"> </span>-d<span class="w"> </span>nombre_bd<span class="w"> </span>-u<span class="w"> </span>tasks_sergio<span class="w"> </span>--stop-after-init<span class="w"> </span>--no-http
+</span></code></pre></div>
+</details>
+<p><strong>Ve poco a poco</strong>: tras cada modificación, actualiza y comprueba que todo funciona. <strong>Si hacemos muchos cambios a la vez sin actualizar ni verificar, nos encontraremos con errores arrastrados que serán muy difíciles de solucionar.</strong></p>
+<h2 id="creacion-del-modelo-de-tareas">Creación del Modelo de Tareas</h2>
+<p>Comenzaremos creando el modelo que contendrá la información de las <strong>tareas</strong> en las que se dividirá nuestro desarrollo.</p>
+<h3 id="anadir-el-modelo">Añadir el Modelo</h3>
+<p>Lo primero de todo será ir al fichero <code>models/models.py</code> y modificar el fichero existente para crear el modelo según nuestras necesidades.</p>
+<p>Recordad que tenemos por una parte <code>__init__.py</code>, donde se importan los modelos que hay en <code>./models</code>, y que aquí tenemos otro <code>models/__init__.py</code> que nos indica los ficheros de modelo concretos a importar, en este caso <code>models/models.py</code>.</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/03_ArquitecturaModelos.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/03_ArquitecturaModelos.png" width="60%"></a>
+<br>
+<figcaption>Arquitectura de importación de modelos</figcaption>
+</figure>
+<p>En principio, los campos que vamos a necesitar van a ser los siguientes:</p>
+<ul>
+<li>Nombre de la tarea, de tipo texto corto (<code>fields.Char()</code>)</li>
+<li>Descripción, de tipo texto largo (<code>fields.Text()</code>)</li>
+</ul>
+<p>Así pues, comencemos modificando el modelo. Siguiendo la convención:</p>
+<ul>
+<li>La clase se llama <code>Task</code>, en <code>CamelCase</code> y en singular.</li>
+<li>En <code>_name</code> indicamos el nombre técnico del modelo: el nombre del módulo, un punto y el nombre del modelo, <code>tasks_sergio.task</code>. Este es el nombre que usaremos para referirnos al modelo desde cualquier sitio (vistas, acciones, seguridad...).</li>
+<li>El campo principal se llama <code>name</code>. Odoo lo usa automáticamente para mostrar el registro (en los títulos de los formularios, en los desplegables de relaciones...).</li>
+<li>Con <code>string</code> indicamos la etiqueta que verá el usuario.</li>
+</ul>
+<details class="note">
+<summary>models.py</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Task</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.task'</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Tarea de un proyecto'</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span><span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">)</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">)</span>
+</span></code></pre></div>
+</details>
+<p>Intenta hacer esta parte sin mirar la solución.</p>
+<p>Como hemos añadido un <strong>modelo nuevo</strong>, ahora hay que <strong>actualizar el módulo</strong>.</p>
+<h3 id="revision-de-la-base-de-datos">Revisión de la Base de Datos</h3>
+<p>En Odoo, la estructura de las tablas creadas depende del modelo definido en el sistema. Odoo utiliza el <strong>ORM</strong> (Object-Relational Mapping) de Python para mapear clases a tablas en la base de datos PostgreSQL.</p>
+<p>Así pues, una vez actualizado el módulo, si no hemos tenido ningún problema, podemos comprobar cómo ha trabajado este <strong>ORM</strong> y cómo se ha creado el modelo. Por tanto, debe haber cambios en la base de datos.</p>
+<p>Vamos a revisar estos cambios y comprobar que todo cambio en el modelo repercute en un cambio en las tablas.</p>
+<p>Para comprobar los cambios realizados en la base de datos, tenemos tres opciones:</p>
+<ul>
+<li>Desde el propio interfaz de Odoo en modo desarrollo</li>
+<li>Desde la línea de comandos usando el interfaz de PostgreSQL</li>
+<li>Desde una herramienta de administración de base de datos con interfaz gráfico como <a href="https://dbeaver.io/">DBeaver</a></li>
+</ul>
+<h4 id="desde-el-interfaz-de-odoo">Desde el Interfaz de Odoo</h4>
+<p>Para revisar los modelos desde el interfaz de Odoo, una vez en modo desarrollo, accedemos a <strong>Ajustes → Técnico → Estructura de la base de datos → Modelos</strong>:</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/04_ModelosInterfazOdoo.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/04_ModelosInterfazOdoo.png" width="70%"></a>
+<br>
+<figcaption>Revisión de base de datos desde Odoo</figcaption>
+</figure>
+<p>Aquí podemos ver un listado de todos los modelos, tanto del propio sistema Odoo como de todas las aplicaciones que tenemos instaladas.</p>
+<p>En Odoo, el nombre de la tabla que se crea en la base de datos se determina por el atributo <code>_name</code> del modelo:</p>
+<ul>
+<li>Si defines <code>_name = 'tasks_sergio.task'</code>, la tabla se llamará <code>tasks_sergio_task</code></li>
+<li>Odoo reemplaza los puntos (<code>.</code>) por guiones bajos (<code>_</code>) para formar el nombre de la tabla</li>
+</ul>
+<p>Si buscamos el modelo que hemos creado, <code>tasks_sergio.task</code>, hacemos clic sobre él y podemos ver sus características así como los campos que tiene:</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/05_ModelosInterfazOdoo2.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/05_ModelosInterfazOdoo2.png" width="60%"></a>
+<br>
+<figcaption>Revisión de base de datos desde Odoo - Campos del modelo</figcaption>
+</figure>
+<p>Como se puede ver en la figura anterior, además de los dos campos que hemos creado para el modelo, Odoo crea automáticamente una serie de campos: <code>id</code>, <code>create_uid</code>, <code>create_date</code>, <code>write_uid</code> y <code>write_date</code>, que llevan el control de quién y cuándo creó o modificó por última vez cada registro, y <code>display_name</code>, que es el texto con el que se muestra el registro.</p>
+<details class="example">
+<summary>Ampliación: desde la línea de comandos (psql)</summary>
+<p>Como somos apasionados de los sistemas, nos gusta comprobar que todo funciona desde el terminal, por lo que podemos entrar en el interfaz de PostgreSQL y desde ahí revisar tanto la existencia de la tabla asociada al modelo como sus campos.</p>
+<p>Accedemos directamente al interfaz de comandos de PostgreSQL dentro del contenedor:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>postgres_sergio<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>odoo
+</span></code></pre></div>
+<p>Una vez en el interfaz, comprobamos las bases de datos existentes y cambiamos a la correspondiente:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="err">\</span><span class="n">l</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="err">\</span><span class="k">c</span><span class="w"> </span><span class="n">nombre_base_datos</span>
+</span></code></pre></div>
+<p>Buscamos la tabla con una de las siguientes opciones:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="err">\</span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="n">sergio</span><span class="o">*</span>
+</span></code></pre></div>
+<p>o con SQL:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_tables</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tablename</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'%sergio%'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>En el primer caso, el <code>*</code> (asterisco) sirve como comodín.</p>
+<p>Finalmente, listamos los campos de la tabla:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="err">\</span><span class="n">d</span><span class="w"> </span><span class="n">tasks_sergio_task</span>
+</span></code></pre></div>
+<p>o con SQL:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">column_name</span><span class="p">,</span><span class="w"> </span><span class="n">data_type</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">columns</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">table_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'tasks_sergio_task'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Para salir del interfaz de PostgreSQL:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="err">\</span><span class="n">q</span>
+</span></code></pre></div>
+<p></p><figure markdown="span" align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/06_ModelosInterfazOdoo3.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/06_ModelosInterfazOdoo3.png" width="90%"></a>
+  <figcaption>Revisión de base de datos - Campos del modelo desde interfaz PostgreSQL</figcaption>
+</figure><p></p>
+</details>
+<details class="example">
+<summary>Ampliación: desde DBeaver</summary>
+<p>También podemos utilizar esta aplicación de gestión de base de datos para acceder y comprobar las tablas y campos de nuestro modelo.</p>
+<p>Para ello, tras instalar la aplicación, creamos una nueva conexión a la base de datos. Como hemos expuesto el puerto del contenedor en la definición del <code>docker-compose.yml</code> (solo para nuestro equipo, <code>127.0.0.1</code>), podemos acceder como si se tratara de una base de datos en local: servidor <code>localhost</code>, puerto <code>5432</code>, usuario <code>odoo</code> y contraseña <code>odoo</code>.</p>
+<p>Creamos y configuramos una conexión:</p>
+<p></p><figure markdown="span" align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/07_dbeaver_Config.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/07_dbeaver_Config.png" width="75%"></a>
+  <figcaption>Configuración de conexión en DBeaver</figcaption>
+</figure><p></p>
+<p>Si todo funciona bien, podemos ver también la tabla y su estructura:</p>
+<p></p><figure markdown="span" align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/08_dbeaver_Tabla.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/08_dbeaver_Tabla.png" width="80%"></a>
+  <figcaption>Tabla y su estructura en DBeaver</figcaption>
+</figure><p></p>
+</details>
+<h2 id="vistas-menu-y-acciones">Vistas, Menú y Acciones</h2>
+<p>Ahora que ya tenemos el modelo definido y lo hemos revisado en la base de datos, es momento de continuar trabajando con nuestro módulo y hacer que sea visible desde el menú de Odoo.</p>
+<p>Para ello, tal y como hemos visto en el ejemplo de "Hola Mundo V3", tenemos que:</p>
+<ol>
+<li>Definir las vistas que queremos publicar</li>
+<li>Crear una acción que abra esas vistas</li>
+<li>Mostrar una opción en el menú que lance la acción</li>
+</ol>
+<h3 id="configurando-vistas">Configurando Vistas</h3>
+<p>De momento, este modelo no es accesible desde ningún sitio: no tenemos ninguna vista ni ningún menú. Odoo es capaz de generar unas vistas básicas si no definimos ninguna, pero vamos a ver cómo definir las nuestras para poder personalizarlas.</p>
+<p>Las vistas están en el directorio <code>views/</code>, en un documento XML.</p>
+<p>En el fichero <code>views/views.xml</code> que ha generado <code>scaffold</code> tenemos varios bloques comentados:</p>
+<ul>
+<li>Uno de vista (<code>ir.ui.view</code>)</li>
+<li>Uno de acción de ventana (<code>ir.actions.act_window</code>)</li>
+<li>Uno de acción de servidor (<code>ir.actions.server</code>), que no vamos a usar y podemos borrar</li>
+<li>Uno de menús (<code>menuitem</code>)</li>
+</ul>
+<p>Vamos a ir viéndolos poco a poco, porque se trata de ir definiendo cada uno de esos bloques.</p>
+<div class="admonition warning">
+<p class="admonition-title">Cuidado al descomentar</p>
+<p>Al descomentar los bloques, borra solo las líneas que contienen exactamente <code>&lt;!--</code> y <code>--&gt;</code> alrededor de cada bloque. Si queda un comentario abierto o se cruzan dos, el XML será inválido y el módulo no se actualizará.</p>
+</div>
+<p>Realmente, un bloque <code>&lt;record&gt;</code> implica que va a ser un <strong>registro en la base de datos</strong>. Este registro necesita saber en qué modelo se va a guardar: en el primer caso, en el modelo <code>ir.ui.view</code> (en Odoo, las vistas también son modelos).</p>
+<p>Así pues, comenzamos con el primer bloque y le ponemos un <code>id</code> único. Siguiendo la convención, <code>task_view_list</code>: es la vista de tipo <strong>lista</strong> (antes llamada <em>tree</em>) del modelo de tareas. No hace falta poner el nombre del módulo delante: Odoo lo añade automáticamente, y el identificador completo será <code>tasks_sergio.task_view_list</code>.</p>
+<p>Establecemos un nombre (no es lo más importante, pero hay que establecerlo). Por convención, <code>tasks_sergio.task.list</code>.</p>
+<p>Después establecemos el <strong>modelo</strong>, que debe coincidir con el <code>_name</code> que hemos establecido al definirlo: <code>tasks_sergio.task</code>. Esto es fundamental.</p>
+<p>A continuación, añadimos el listado de campos que mostrará la vista. En este caso, solo tenemos dos campos creados: <code>name</code> y <code>description</code>. De nuevo, son los mismos que hemos establecido en el modelo.</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/09_DefiniendoVistas.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/09_DefiniendoVistas.png" width="80%"></a>
+<br>
+<figcaption>Definiendo la vista de un modelo</figcaption>
+</figure>
+<p>Este XML indica que es una vista de tipo <strong>list</strong> y que mostrará los campos especificados del modelo. Estos campos deben existir en el fichero Python, como hemos visto antes.</p>
+<details class="note">
+<summary>Código de la vista</summary>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="cm">&lt;!-- Vista de lista --&gt;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_view_list"</span><span class="nt">&gt;</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.task.list<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="nt">&lt;list&gt;</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">    </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">  </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="nt">&lt;/record&gt;</span>
+</span></code></pre></div>
+</details>
+<div class="admonition info">
+<p class="admonition-title">Revisando la vista definida</p>
+<p>Como es un registro XML nuevo, <strong>actualizamos el módulo</strong>. Después podemos encontrar la vista en <strong>Ajustes → Técnico → Interfaz de usuario → Vistas</strong>, buscando <code>tasks_sergio</code>.</p>
+<p></p><figure markdown="span" align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/10_ListadoDeVistas.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/10_ListadoDeVistas.png" width="80%"></a>
+  <figcaption>Listado de vistas disponibles</figcaption>
+</figure><p></p>
+</div>
+<h3 id="acciones">Acciones</h3>
+<p>La vista aún es inaccesible porque no hay ningún menú que permita acceder a ella. Para relacionarlo y ver una lista de tareas, vamos a activar la acción correspondiente.</p>
+<p>Una <strong>acción</strong> permite abrir, cuando se relacione con una opción de menú, la vista correspondiente. Será un registro del modelo de acciones de ventana (<code>ir.actions.act_window</code>).</p>
+<p>Continuamos pues con el siguiente bloque de código, asignándole el <code>id</code> <code>task_action</code>. Le ponemos un nombre (que será el título que se vea en pantalla), indicamos el modelo sobre el que actúa (<code>res_model</code>) y el orden en el que queremos que se muestren las vistas: primero la <strong>list</strong> que acabamos de crear y después la <strong>form</strong>, que Odoo generará automáticamente porque no la hemos definido.</p>
+<details class="note">
+<summary>Código de la acción</summary>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="cm">&lt;!-- Acción de ventana --&gt;</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_action"</span><span class="nt">&gt;</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Tareas<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>list,form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nt">&lt;/record&gt;</span>
+</span></code></pre></div>
+</details>
+<p>Una acción relaciona un menú o botón con algo que se desencadena en el cliente y se convierte en una petición al servidor. En este caso, la acción se transforma en una petición que demanda al servidor las vistas <strong>list</strong> y <strong>form</strong> del modelo de tareas, y el servidor devolverá la vista <strong>list</strong> que hemos creado y una vista <strong>form</strong> generada automáticamente.</p>
+<h3 id="menus">Menús</h3>
+<p>Para que esta acción se pueda lanzar, el usuario necesita una opción de menú.</p>
+<p>Así que seguimos con el bloque de menús y vamos a crear una opción de menú principal, <code>Tareas Sergio</code>. De ella colgará un submenú llamado <code>Gestión</code>, y de este, otro llamado <code>Tareas</code>. La acción del menú <code>Tareas</code> será la que hemos definido antes, de forma que al pulsarlo se cargue la vista de tareas.</p>
+<p>El atributo <code>action</code> del menú es el <code>id</code> del <code>ir.actions.act_window</code> que hemos definido anteriormente.</p>
+<p>Por una parte tenemos el código:</p>
+<details class="note">
+<summary>Bloques de menú</summary>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="cm">&lt;!-- Menú principal --&gt;</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tareas Sergio"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_root"</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="cm">&lt;!-- Categorías del menú --&gt;</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Gestión"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_management"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_root"</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="cm">&lt;!-- Opciones que lanzan acciones --&gt;</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tareas"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_tasks"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_management"</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">          </span><span class="na">action=</span><span class="s">"task_action"</span><span class="nt">/&gt;</span>
+</span></code></pre></div>
+</details>
+<div class="admonition tip">
+<p class="admonition-title">El orden importa</p>
+<p>Odoo lee el XML de arriba a abajo, y un elemento solo puede hacer referencia a otro que ya se haya cargado antes. Por eso el orden es: <strong>vistas → acciones → menús</strong>. Si pones el menú antes que la acción a la que apunta, la actualización fallará.</p>
+</div>
+<p>Y por otra, tenemos el esquema de cómo debe estar todo conectado:</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/11_ManuOrganizacion.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/11_ManuOrganizacion.png" width="80%"></a>
+<br>
+<figcaption>Estructura de la configuración del menú</figcaption>
+</figure>
+<p>Ahora ya tenemos definido el menú, y antes de seguir conviene volver a <strong>actualizar el módulo</strong> para asegurarnos de que no tenemos ningún error y comprobar si sale o no el menú.</p>
+<p>Si revisamos, sigue sin salir nuestra aplicación en el menú tras haberlo definido. Esto se debe a los permisos, que abordamos en el siguiente punto.</p>
+<h2 id="permisos">Permisos</h2>
+<p>En Odoo, para que un usuario pueda <strong>ver un menú</strong> y <strong>acceder a listas o formularios</strong> de un modelo, debe tener <strong>permisos</strong> sobre ese modelo. Por defecto, un modelo nuevo no tiene ningún permiso, así que solo el superusuario interno de Odoo podría usarlo. Ni siquiera el usuario administrador lo verá.</p>
+<p>Los permisos se definen en un fichero CSV, <code>security/ir.access.csv</code>. El nombre del fichero no es casual: Odoo deduce de él en qué modelo se guardan los registros, que en este caso es <code>ir.access</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Novedad en Odoo 20</p>
+<p>Hasta Odoo 19, los permisos se definían en <code>ir.model.access.csv</code> (permisos por modelo) y las reglas de registro en <code>ir.rule</code>. En Odoo 20 ambos se fusionan en un único modelo, <code>ir.access</code>.</p>
+<ul>
+<li>Si encuentras tutoriales (o código generado por IA) con <code>ir.model.access.csv</code>, son de versiones anteriores. En Odoo 20 ese fichero provoca un error al instalar el módulo.</li>
+<li>Ojo: <code>scaffold</code> todavía genera un <code>security/ir.model.access.csv</code>. <strong>Bórralo</strong> y crea en su lugar <code>security/ir.access.csv</code>.</li>
+</ul>
+</div>
+<p>Cada línea del fichero define un permiso:</p>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo <code>security/ir.access.csv</code></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>id,name,model_id,group_id/id,operation,domain
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>access_task_user,tasks_sergio.task user,tasks_sergio.task,base.group_user,crud,
+</span></code></pre></div>
+</div>
+<p>Los campos son:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Identificador único de la línea. Por convención, <code>access_&lt;modelo&gt;_&lt;grupo&gt;</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Nombre descriptivo del permiso. Puede ser cualquiera</td>
+</tr>
+<tr>
+<td><code>model_id</code></td>
+<td>El modelo al que se aplica el permiso: directamente su <code>_name</code> (<code>tasks_sergio.task</code>)</td>
+</tr>
+<tr>
+<td><code>group_id/id</code></td>
+<td>El grupo de usuarios que recibe el permiso. <code>base.group_user</code> son los usuarios internos (todos los empleados)</td>
+</tr>
+<tr>
+<td><code>operation</code></td>
+<td>Las operaciones permitidas, con una letra por operación: <strong>c</strong>reate (crear), <strong>r</strong>ead (leer), <strong>u</strong>pdate (modificar) y <strong>d</strong>elete (borrar). <code>crud</code> son todas; <code>r</code> sería solo lectura</td>
+</tr>
+<tr>
+<td><code>domain</code></td>
+<td>Opcional. Permite limitar el permiso a algunos registros (por ejemplo, "solo mis tareas"). Lo veremos más adelante. Vacío significa todos los registros</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">¡Nunca dejes el grupo vacío!</p>
+<p>En versiones anteriores, un grupo vacío significaba "todos los usuarios". En Odoo 20 significa lo contrario: es una <strong>restricción</strong> que se aplica a todos. Si quieres dar permiso a todos los usuarios internos, usa siempre <code>base.group_user</code>.</p>
+</div>
+<p>¿Y por qué no veíamos el menú? Odoo solo muestra una opción de menú si el usuario puede <strong>leer</strong> el modelo de la acción a la que apunta. Sin permisos sobre <code>tasks_sergio.task</code>, el menú <code>Tareas</code> se oculta y, como <code>Gestión</code> y <code>Tareas Sergio</code> se quedan sin opciones visibles, también se ocultan.</p>
+<h3 id="activar-los-permisos-en-el-manifest">Activar los Permisos en el Manifest</h3>
+<p>Ahora descomentamos la línea de seguridad en <code>__manifest__.py</code>. Fíjate en que va <strong>la primera</strong>, antes de las vistas: por convención, primero se cargan los permisos, después las vistas y por último los menús.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="s1">'data'</span><span class="p">:</span> <span class="p">[</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="s1">'security/ir.access.csv'</span><span class="p">,</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="s1">'views/views.xml'</span><span class="p">,</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">],</span>
+</span></code></pre></div>
+<p>Como hemos cambiado el manifest y la seguridad, <strong>actualizamos el módulo</strong> y recargamos la página: ya aparece la opción de menú principal. Si la abrimos, tenemos <code>Gestión</code> y <code>Tareas</code>. Al pulsar en <code>Tareas</code> aparece la vista con los campos definidos. Si pulsamos en <strong>Nuevo</strong>, podemos crear tareas (con una vista formulario generada por defecto).</p>
+<h3 id="verificacion-rapida">Verificación Rápida</h3>
+<p>Si algo no aparece, comprueba lo siguiente:</p>
+<ol>
+<li>Activa el <strong>modo desarrollador</strong></li>
+<li>Ve a <strong>Ajustes → Técnico → Seguridad → Permisos de acceso</strong> y busca tu modelo: debe aparecer la línea que has definido en el CSV</li>
+<li>Comprueba que tu usuario pertenece al grupo indicado (los usuarios internos están en <code>base.group_user</code>)</li>
+<li>Verifica que el menú tiene una acción válida y que la acción apunta al modelo correcto</li>
+</ol>
+<p>O directamente, podemos ver que ya aparecen en el menú de la aplicación todos los elementos que hemos definido:</p>
+<figure align="center">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../imgs/ejemploT/12_ManuVista.png" data-desc-position="bottom"><img alt="Image title" src="../imgs/ejemploT/12_ManuVista.png" width="80%"></a>
+<br>
+<figcaption>Vista de menú y aplicación funcionando</figcaption>
+</figure>
+<p>En esta imagen estamos viendo la vista de tipo lista con los dos campos, y además se ha accedido al menú y se pueden ver los tres niveles que hemos definido: <strong>Tareas Sergio → Gestión → Tareas</strong>.</p>
+<p>De esta manera, hemos visto cómo crear un módulo con funcionalidad básica: un modelo, vistas, permisos, opciones de menú y cómo relacionarlo todo.</p>
+<details class="note">
+<summary>Código completo de la sesión</summary>
+<p><strong><code>models/models.py</code></strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">odoo</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Task</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="n">_name</span> <span class="o">=</span> <span class="s1">'tasks_sergio.task'</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">_description</span> <span class="o">=</span> <span class="s1">'Tarea de un proyecto'</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Char</span><span class="p">(</span><span class="n">string</span><span class="o">=</span><span class="s2">"Nombre"</span><span class="p">)</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="n">string</span><span class="o">=</span><span class="s2">"Descripción"</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong><code>security/ir.access.csv</code></strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>id,name,model_id,group_id/id,operation,domain
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>access_task_user,tasks_sergio.task user,tasks_sergio.task,base.group_user,crud,
+</span></code></pre></div>
+<p><strong><code>views/views.xml</code></strong></p>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nt">&lt;odoo&gt;</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="nt">&lt;data&gt;</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="cm">&lt;!-- Vista de lista --&gt;</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_view_list"</span><span class="nt">&gt;</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>tasks_sergio.task.list<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"arch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">        </span><span class="nt">&lt;list&gt;</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">          </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">        </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="w">      </span><span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a><span class="w">    </span><span class="cm">&lt;!-- Acción de ventana --&gt;</span>
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a><span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="w"> </span><span class="na">id=</span><span class="s">"task_action"</span><span class="nt">&gt;</span>
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Tareas<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-19-18"><a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>tasks_sergio.task<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-19-19"><a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a><span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>list,form<span class="nt">&lt;/field&gt;</span>
+</span><span id="__span-19-20"><a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a><span class="w">    </span><span class="nt">&lt;/record&gt;</span>
+</span><span id="__span-19-21"><a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>
+</span><span id="__span-19-22"><a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a><span class="w">    </span><span class="cm">&lt;!-- Menús --&gt;</span>
+</span><span id="__span-19-23"><a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a><span class="w">    </span><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tareas Sergio"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_root"</span><span class="nt">/&gt;</span>
+</span><span id="__span-19-24"><a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a><span class="w">    </span><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Gestión"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_management"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_root"</span><span class="nt">/&gt;</span>
+</span><span id="__span-19-25"><a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a><span class="w">    </span><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tareas"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_tasks"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"menu_management"</span>
+</span><span id="__span-19-26"><a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a><span class="w">              </span><span class="na">action=</span><span class="s">"task_action"</span><span class="nt">/&gt;</span>
+</span><span id="__span-19-27"><a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a><span class="w">  </span><span class="nt">&lt;/data&gt;</span>
+</span><span id="__span-19-28"><a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a><span class="nt">&lt;/odoo&gt;</span>
+</span></code></pre></div>
+</details>
+<div class="admonition tip">
+<p class="admonition-title">Que tu aplicación aparezca la primera</p>
+<p>Al pulsar el botón de aplicaciones (o en la pantalla de inicio), Odoo ordena las aplicaciones por el campo <strong>Secuencia</strong> (<code>sequence</code>) de su menú principal: cuanto más bajo, antes aparece. Por defecto vale <code>10</code>, así que nuestra aplicación queda mezclada con las demás.</p>
+<p>Para que aparezca la primera, añadimos el atributo <code>sequence</code> con un valor bajo al menú principal en <code>views/views.xml</code>:</p>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nt">&lt;menuitem</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tareas Sergio"</span><span class="w"> </span><span class="na">id=</span><span class="s">"menu_root"</span><span class="w"> </span><span class="na">sequence=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+</span></code></pre></div>
+<p>Después, <strong>actualizamos el módulo</strong> y recargamos la página.</p>
+<p>También puedes ver y cambiar este valor desde la interfaz, en modo desarrollador: <strong>Ajustes → Técnico → Interfaz de usuario → Elementos del menú</strong>, buscando "Tareas Sergio", y en su ficha, el campo <strong>Secuencia</strong>.</p>
+<p>Pero ojo: si solo lo cambias desde la interfaz, la próxima vez que actualices el módulo Odoo volverá a cargar el valor del XML y perderás el cambio. Por eso lo ponemos en el XML.</p>
+<p>Aquí tienes el bloque, ya indentado con 4 espacios para pegarlo dentro del tip:</p>
+<p><strong>¿Y en la pantalla de Aplicaciones?</strong> El listado de <strong>Aplicaciones</strong> (<code>/odoo/apps</code>) no usa el menú, sino la clave <code>sequence</code> del <code>__manifest__.py</code>. Odoo muestra primero los módulos que son aplicación (<code>'application': True</code>) y, entre ellos, ordena por <code>sequence</code> de menor a mayor. Si no la indicamos, vale <code>100</code>, y por eso los módulos oficiales (Ventas, CRM...), que usan valores bajos, salen antes que el nuestro.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="s1">'application'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="s1">'sequence'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></code></pre></div>
+<p>Tras cambiar el manifest, pulsa <strong>Aplicaciones → Actualizar lista de aplicaciones</strong> para que Odoo vuelva a leerlo.</p>
+</div>
+<hr>
+<h2 id="tu-turno-gestor-de-cocina">🧩 Tu Turno: Gestor de Cocina</h2>
+<p>Ahora que has visto cómo crear un módulo completo de gestión de tareas, es tu turno de aplicar estos mismos conceptos en un contexto diferente. Vamos a crear un <strong>Gestor de Cocina</strong> que seguirá la misma estructura técnica pero adaptada al mundo de la gastronomía.</p>
+<h3 id="objetivos-y-contexto">Objetivos y Contexto</h3>
+<p>Vas a desarrollar un sistema para gestionar la cocina de un restaurante: los platos de la carta, los menús del día o semanales, los ingredientes y los chefs.</p>
+<p>En esta primera sesión crearás el módulo básico con el modelo <strong>Plato</strong>, con dos campos sencillos (nombre y descripción), siguiendo los mismos pasos que acabamos de ver con el modelo de Tareas.</p>
+<p><strong>Especificaciones técnicas</strong>:</p>
+<ul>
+<li><strong>Módulo</strong>: <code>kitchen_tunombre</code></li>
+<li><strong>Modelo</strong>: Plato, con clase <code>Dish</code> y <code>_name</code> <code>kitchen_tunombre.dish</code></li>
+<li><strong>Campos</strong>: <code>name</code> (Char) y <code>description</code> (Text), con sus etiquetas en castellano</li>
+<li><strong>Menú</strong>: Cocina → Carta → Platos</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué «Carta» y no «Menú»?</p>
+<p>Más adelante tendremos un modelo <strong>Menú</strong> (menú del día, menú degustación...). Para no confundirlo con los menús de navegación de Odoo, a la sección de navegación la llamamos <strong>Carta</strong>.</p>
+</div>
+<h3 id="pasos-a-realizar">Pasos a Realizar</h3>
+<ol>
+<li>
+<p><strong>Crear el módulo con scaffold</strong>
+    </p><div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--user<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">:</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="s2">"</span><span class="w"> </span>odoo_tunombre<span class="w"> </span>odoo<span class="w"> </span>scaffold<span class="w"> </span>kitchen_tunombre<span class="w"> </span>/mnt/extra-addons
+</span></code></pre></div><p></p>
+</li>
+<li>
+<p><strong>Configurar el <code>__manifest__.py</code></strong></p>
+<ul>
+<li>Pon un nombre como "Cocina" y actualiza el resumen y la descripción</li>
+<li>Añade <code>'license': 'LGPL-3'</code> y <code>'application': True</code></li>
+<li>Quita <code>views/templates.xml</code> y la sección <code>demo</code></li>
+<li>Deja la línea de seguridad comentada de momento</li>
+<li>Instala el módulo para comprobar que todo funciona</li>
+</ul>
+</li>
+<li>
+<p><strong>Crear el modelo <code>Dish</code> en <code>models/models.py</code></strong></p>
+<ul>
+<li>Nombre de la clase: <code>Dish</code></li>
+<li><code>_name</code>: <code>'kitchen_tunombre.dish'</code></li>
+<li><code>_description</code>: "Plato de la carta"</li>
+<li>Campos: <code>name</code> y <code>description</code>, con <code>string</code> en castellano</li>
+<li>Actualiza el módulo</li>
+</ul>
+</li>
+<li>
+<p><strong>Verificar el modelo en la base de datos</strong></p>
+<ul>
+<li>Desde Odoo: <strong>Ajustes → Técnico → Estructura de la base de datos → Modelos</strong></li>
+<li>Busca tu modelo y verifica los campos</li>
+<li>Opcional: comprueba la tabla <code>kitchen_tunombre_dish</code> desde psql o DBeaver</li>
+</ul>
+</li>
+<li>
+<p><strong>Configurar la vista en <code>views/views.xml</code></strong></p>
+<ul>
+<li>Descomenta y modifica el bloque de vista tipo <code>list</code></li>
+<li>Usa como <code>id</code> <code>dish_view_list</code></li>
+<li>Indica correctamente el <code>model</code></li>
+<li>Añade los campos <code>name</code> y <code>description</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Configurar la acción</strong></p>
+<ul>
+<li>Descomenta el bloque <code>ir.actions.act_window</code> con <code>id</code> <code>dish_action</code></li>
+<li>Ponle como nombre "Platos"</li>
+<li>Indica el modelo correcto en <code>res_model</code></li>
+<li><code>view_mode</code>: <code>list,form</code></li>
+<li>Borra el bloque de la acción de servidor</li>
+</ul>
+</li>
+<li>
+<p><strong>Configurar los menús</strong></p>
+<ul>
+<li>Menú principal: "Cocina" (<code>menu_root</code>)</li>
+<li>Submenú: "Carta"</li>
+<li>Opción: "Platos" (vinculada a <code>dish_action</code>)</li>
+<li>Actualiza el módulo: ¿aparece el menú? ¿Por qué?</li>
+</ul>
+</li>
+<li>
+<p><strong>Configurar permisos</strong></p>
+<ul>
+<li>Borra <code>security/ir.model.access.csv</code></li>
+<li>Crea <code>security/ir.access.csv</code>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>id,name,model_id,group_id/id,operation,domain
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>access_dish_user,kitchen_tunombre.dish user,kitchen_tunombre.dish,base.group_user,crud,
+</span></code></pre></div></li>
+<li>Descomenta la línea de seguridad en el manifest (la primera de <code>data</code>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Actualizar y probar</strong></p>
+<ul>
+<li>Actualiza el módulo</li>
+<li>Verifica que aparece el menú</li>
+<li>Crea algunos platos de prueba</li>
+</ul>
+</li>
+</ol>
+<h3 id="verificaciones">Verificaciones</h3>
+<p>Antes de dar por terminado el ejercicio, comprueba que:</p>
+<ul>
+<li>El módulo se instala y se actualiza sin errores</li>
+<li>Aparece el menú "Cocina" en el panel de aplicaciones</li>
+<li>Al entrar en "Carta → Platos" aparece la vista de lista vacía</li>
+<li>Puedes crear nuevos platos con el botón <strong>Nuevo</strong></li>
+<li>El formulario muestra los campos Nombre y Descripción</li>
+<li>Puedes guardar platos y aparecen en la lista</li>
+</ul>
+<h3 id="resultado-esperado">Resultado Esperado</h3>
+<p>Al finalizar esta sesión deberías tener:</p>
+<ul>
+<li>Un módulo de Odoo instalado y funcionando</li>
+<li>Un modelo <code>Dish</code> con dos campos básicos</li>
+<li>Una vista de lista mostrando los platos</li>
+<li>Una vista de formulario (generada automáticamente) para crear y editar platos</li>
+<li>Un menú de navegación de tres niveles</li>
+<li>Permisos configurados correctamente con <code>ir.access.csv</code></li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Datos de Prueba Sugeridos</p>
+<p>Para probar tu módulo, crea al menos estos 3 platos:</p>
+<ol>
+<li>
+<p><strong>Ensalada César</strong></p>
+<ul>
+<li>Descripción: "Lechuga romana, pollo a la parrilla, queso parmesano y salsa césar"</li>
+</ul>
+</li>
+<li>
+<p><strong>Pizza Margarita</strong></p>
+<ul>
+<li>Descripción: "Tomate, mozzarella, albahaca fresca y aceite de oliva"</li>
+</ul>
+</li>
+<li>
+<p><strong>Tiramisú</strong></p>
+<ul>
+<li>Descripción: "Postre italiano con café, mascarpone y cacao"</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Consejos</p>
+<ul>
+<li>Haz commits frecuentes en Git mientras desarrollas, con mensajes que expliquen lo que has hecho</li>
+<li>Si algo no funciona, revisa los logs: <code>docker logs odoo_tunombre -f</code></li>
+<li>Recuerda: <strong>reiniciar no es actualizar</strong>. Si añades un campo, un modelo o un XML nuevo, actualiza el módulo</li>
+<li>Guarda capturas de pantalla de tu progreso</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Preguntas para Reflexionar</p>
+<p>Una vez terminado el ejercicio, reflexiona sobre:</p>
+<ol>
+<li>¿Qué diferencias técnicas hay entre tu módulo de Cocina y el de Gestión de Tareas?</li>
+<li>¿Por qué es importante la nomenclatura en <code>_name</code> del modelo? ¿Qué nombre tendrá la tabla en PostgreSQL?</li>
+<li>¿Qué pasa si no hay ninguna línea en <code>ir.access.csv</code> para tu modelo? ¿Y si dejas vacío el grupo?</li>
+<li>¿Cómo se relaciona el <code>id</code> de la acción con el atributo <code>action</code> del menú?</li>
+</ol>
+</div>
+<p>En la siguiente sesión añadiremos más campos al modelo de Platos (precio, tiempo de preparación, disponibilidad, etc.) y empezaremos a crear relaciones con otros modelos como Menús e Ingredientes.</p>
+<h2 id="enlaces-de-interes">Enlaces de interés</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/tutorials/server_framework_101/03_basicmodel.html">Documentación oficial: Server framework 101 - Models and basic fields (Odoo 20)</a></li>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/tutorials/server_framework_101/04_securityintro.html">Documentación oficial: Security - A brief introduction (Odoo 20)</a></li>
+<li><a href="https://www.odoo.com/documentation/20.0/developer/tutorials/server_framework_101/05_firstui.html">Documentación oficial: Actions, menus y vistas básicas (Odoo 20)</a></li>
+<li><a href="https://www.odoo.com/documentation/20.0/contributing/development/coding_guidelines.html">Documentación oficial: Coding guidelines (convenciones de nombres)</a></li>
+<li><a href="https://dbeaver.io/">DBeaver</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie">
+        
+          
+          <a href="../05_04_primer_modulo/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Primer Módulo en Odoo">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Primer Módulo en Odoo
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../06_02_campos_basico_relacionales/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Campos básicos y relacionales">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Campos básicos y relacionales
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sergio Rey Martínez - DAM - SGE - 2025/26
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.indexes", "navigation.footer", "navigation.instant", "navigation.instant.progress", "toc.follow", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
